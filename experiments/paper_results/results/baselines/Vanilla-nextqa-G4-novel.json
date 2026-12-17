@@ -1,0 +1,71 @@
+{
+  "dataset": "nextqa",
+  "method": "Vanilla",
+  "tasks": [
+    "CW",
+    "TN",
+    "TC",
+    "DL",
+    "DB",
+    "DC",
+    "DO",
+    "CH"
+  ],
+  "matrix": {
+    "CW": {},
+    "TN": {
+      "TN": 11.364051775575799
+    },
+    "TC": {
+      "TN": 12.901116519595634,
+      "TC": 21.484752192410042
+    },
+    "DL": {
+      "TN": 12.092343300018747,
+      "TC": 20.381675016121235,
+      "DL": 34.38218084920553
+    },
+    "DB": {
+      "TN": 8.432626720455726,
+      "TC": 14.083856281650267,
+      "DL": 8.514908408386066,
+      "DB": 65.8181989007621
+    },
+    "DC": {
+      "TN": 9.151684124351709,
+      "TC": 15.75944687671813,
+      "DL": 35.925518943668614,
+      "DB": 74.90832879061861,
+      "DC": 91.62234042553192
+    },
+    "DO": {
+      "TN": 11.809822158130851,
+      "TC": 21.068537875636068,
+      "DL": 36.04134024001415,
+      "DB": 64.39436634270137,
+      "DC": 92.81914893617021,
+      "DO": 56.178506645625944
+    },
+    "CH": {
+      "TN": 10.440396249437653,
+      "TC": 20.768477162285308,
+      "DL": 28.25349789607971,
+      "DB": 46.21161096047272,
+      "DC": 92.68617021276596,
+      "DO": 53.64653897166265,
+      "CH": 18.964542044701936
+    }
+  },
+  "subset": "novel",
+  "fold": "G4",
+  "seed": 6666,
+  "provenance": {
+    "source": "experiments/paper_results/logs/baseline_archive/paper-baselines-20261123.Jp3xMl/runs/Vanilla-nextqa-G4/complete.json",
+    "sha256": "768e3a9322cab184ab2b4899a77540daa28f63450d45995892d7abda87e3bd89",
+    "job": "2857433",
+    "backbone_sha256": "8e8b2a789e026b4fd39cd8c324ef76d7b20139cf8901ded31feb75bebe136a83",
+    "initial_state_sha256": "a2f8970226e0276ced218367a1b94f29da8597f91cbf13d09248020dc4cbf2e1",
+    "raw_certificate": "experiments/paper_results/logs/baseline_archive/paper-baselines-20261123.Jp3xMl/certificate-Vanilla-nextqa-G4.json",
+    "note": "Controlled Protocol A port; native full-weight optimization and dropout vs frozen Ours; ER separately updates on replay."
+  }
+}

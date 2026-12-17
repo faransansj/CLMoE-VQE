@@ -1,0 +1,40 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+# hostname=yonsei-ai-login3 captured=2026-11-23T20:11:19+09:00 (Slurm parent jobs; diagnostic capture only)
+# sacct -n -X -P -j 2857412,2857413,2857414,2857415,2671703,2671704,2692482,2692483,2758632,2758428,2757544,2758410,2831446,2831504,2855239,2855240 -o JobIDRaw,State,ExitCode,ElapsedRaw,AllocTRES,NodeList
+# scontrol show job -o 2857412
+sacct: error: slurm_persist_conn_open_without_init: failed to open persistent connection to host:localhost:6819: Connection refused
+sacct: error: Sending PersistInit msg: Connection refused
+sacct: error: Problem talking to the database: Connection refused
+JobId=2857412 JobName=pb-Vanilla-vqav2-std UserId=faransansj(10692) GroupId=ys_ms(10000) MCS_label=N/A Priority=1 Nice=10000 Account=ys_ms QOS=base_qos WCKey=* JobState=RUNNING Reason=None Dependency=(null) Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=01:05:35 TimeLimit=12:00:00 TimeMin=N/A SubmitTime=2026-11-23T19:05:39 EligibleTime=2026-11-23T19:05:39 AccrueTime=2026-11-23T19:05:39 StartTime=2026-11-23T19:05:44 EndTime=2026-11-24T07:05:44 Deadline=N/A PreemptEligibleTime=2026-11-23T19:05:44 PreemptTime=None SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-11-23T19:05:44 Scheduler=Backfill Partition=dell_rtx3090 AllocNode:Sid=login3:1708525 ReqNodeList=(null) ExcNodeList=node[05,24] NodeList=node23 BatchHost=node23 NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=4,mem=48G,node=1,billing=4,gres/gpu=1 AllocTRES=cpu=4,node=1,billing=4,gres/gpu=1,gres/gpu:rtx3090=1 Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=4 MinMemoryNode=48G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null) Command=/scratch2/faransansj/paper-baselines-20261123.Jp3xMl/package/baseline_worker.sbatch WorkDir=/scratch2/faransansj/paper-baselines-20261123.Jp3xMl StdErr=/scratch2/faransansj/paper-baselines-20261123.Jp3xMl/logs/pb-Vanilla-vqav2-std-2857412.log StdIn=/dev/null StdOut=/scratch2/faransansj/paper-baselines-20261123.Jp3xMl/logs/pb-Vanilla-vqav2-std-2857412.log Power= TresPerNode=gres/gpu:1 TresPerTask=cpu:4 
+# scontrol show job -o 2857413
+# scontrol show job -o 2857414
+slurm_load_jobs error: Invalid job id specified
+JobId=2857414 JobName=pb-ER-vqav2-std UserId=faransansj(10692) GroupId=ys_ms(10000) MCS_label=N/A Priority=1 Nice=10000 Account=ys_ms QOS=base_qos WCKey=* JobState=RUNNING Reason=None Dependency=(null) Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=01:05:04 TimeLimit=12:00:00 TimeMin=N/A SubmitTime=2026-11-23T19:05:39 EligibleTime=2026-11-23T19:05:39 AccrueTime=2026-11-23T19:05:39 StartTime=2026-11-23T19:06:15 EndTime=2026-11-24T07:06:15 Deadline=N/A PreemptEligibleTime=2026-11-23T19:06:15 PreemptTime=None SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-11-23T19:06:15 Scheduler=Backfill Partition=base_suma_rtx3090 AllocNode:Sid=login3:1708525 ReqNodeList=(null) ExcNodeList=node[05,24] NodeList=node01 BatchHost=node01 NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=4,mem=48G,node=1,billing=4,gres/gpu=1 AllocTRES=cpu=4,node=1,billing=4,gres/gpu=1,gres/gpu:rtx3090=1 Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=4 MinMemoryNode=48G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null) Command=/scratch2/faransansj/paper-baselines-20261123.Jp3xMl/package/baseline_worker.sbatch WorkDir=/scratch2/faransansj/paper-baselines-20261123.Jp3xMl StdErr=/scratch2/faransansj/paper-baselines-20261123.Jp3xMl/logs/pb-ER-vqav2-std-2857414.log StdIn=/dev/null StdOut=/scratch2/faransansj/paper-baselines-20261123.Jp3xMl/logs/pb-ER-vqav2-std-2857414.log Power= TresPerNode=gres/gpu:1 TresPerTask=cpu:4 
+# scontrol show job -o 2857415
+slurm_load_jobs error: Invalid job id specified
+# scontrol show job -o 2671703
+# scontrol show job -o 2671704
+slurm_load_jobs error: Invalid job id specified
+slurm_load_jobs error: Invalid job id specified
+# scontrol show job -o 2692482
+slurm_load_jobs error: Invalid job id specified
+# scontrol show job -o 2692483
+# scontrol show job -o 2758632
+slurm_load_jobs error: Invalid job id specified
+slurm_load_jobs error: Invalid job id specified
+# scontrol show job -o 2758428
+slurm_load_jobs error: Invalid job id specified
+# scontrol show job -o 2757544
+slurm_load_jobs error: Invalid job id specified
+# scontrol show job -o 2758410
+slurm_load_jobs error: Invalid job id specified
+# scontrol show job -o 2831446
+slurm_load_jobs error: Invalid job id specified
+# scontrol show job -o 2831504
+slurm_load_jobs error: Invalid job id specified
+# scontrol show job -o 2855239
+slurm_load_jobs error: Invalid job id specified
+# scontrol show job -o 2855240
+slurm_load_jobs error: Invalid job id specified

@@ -1,0 +1,125 @@
+{
+  "identity": {
+    "scope": "task1a_warm_comp",
+    "method": "warm_qv",
+    "attempt": "warm6666-20261202T111617Z",
+    "input_manifest": "18cf7b7af7f3fb5cfc9575de8a2293290dea522901a806f36f7e27c8e4625c33",
+    "program_sha256": {
+      "run.py": "b98ab05f873a4cd875f0dbb2a7ba8b978c8f52ad599d1ff7cab7472a5faab6d0",
+      "science.py": "d8d9cf70e04c37d1f5bc80fffd06fd36c0f169801b7d2da0e3267b7dab2a25ab"
+    }
+  },
+  "status": "verified",
+  "fold": "G0",
+  "profile": {
+    "dataset": "nextqa",
+    "protocol": "nextqa-composition",
+    "fold": "G0",
+    "scope": "full",
+    "module": "nextqa_ours",
+    "code_subdir": "VL-T5/nextqa",
+    "tasks": [
+      "CW",
+      "TN",
+      "TC",
+      "DL",
+      "DB",
+      "DC",
+      "DO",
+      "CH"
+    ],
+    "seed": 6666,
+    "comp_cate": "G0",
+    "epochs": 3,
+    "train_topk": -1,
+    "valid_topk": -1,
+    "m_size": 500,
+    "has_composition": true,
+    "expected_group_segments": 33,
+    "memory": false,
+    "lr": 0.001,
+    "mode": "expand",
+    "eval_split": "test",
+    "router_memory": 62,
+    "target_profile": "qv",
+    "initialization": "previous_qv"
+  },
+  "device": {
+    "minor": 1,
+    "uuid": "GPU-7576b72d-45ba-6626-5ca6-98d6a1601aef",
+    "used_mib": 17
+  },
+  "sha256": {
+    "admission.json": "76e722117e8212fd63f2acfa1efc6ddaeebafe5f0922078ee2cb51f828fe767d",
+    "launch-admission.json": "9ee6715d7ba5868b46e2023a9d89e9e900281286a6de20fe12f0fc7ad4bf4db5",
+    "population.json": "02f16e4b173fba59b238943efa4c58ad57f748f7b7ecbe7fd80fdcce9a18bc24",
+    "training.json": "98c152d9ce5806efb736b53cbed8468cc1ae5301abfdc7ba36f82071b53e0b26",
+    "strict-reload.json": "0b291148031d1386339e9c1a30cf14c87c794fa783901ea90316afbeb569e343",
+    "validation-selection.json": "3a0d621395bbe1a1ca7b9db6375fe5b9685cacc8425164e59565aa663a6c8ab6",
+    "val-decisions.jsonl.gz": "4a258bf9ddbbf15f2541eb0cc1114808d6b3d3466e656782e3c22ea3bb42f727",
+    "evaluation.json": "277c28cc0fb4ac4f19cd936913554ebdda85fcb74ac9e186db3bc17b02b4af2e",
+    "matrix.csv": "9063b4c5e1a076ae6da2481e21d42d8a3205cb76d6ead2c7c37b96cfcf8183eb",
+    "snap/ours_final.pth": "094b45f8df78e6fd7a33d72b84fbbbe4f4b11dbb118906b4b73020def43f40b1",
+    "train.log": "b8e57ae5f217a09dffcab34b48cab1c98bee56b2fd34925f730dfa34af70433b",
+    "validate.log": "f8d7ac50655edf53b9d13a117aff38a70eff4aba33c9f34f27adffa9fff62288",
+    "test.log": "d876c8fe33d6760e658f172b4fcea51ce850dbd599149aedc88923860d609add",
+    "decisions-00.jsonl.gz": "a299190e86bf0f48e63e34461e3fa238ffc5450a7729a422e80289ab22746841",
+    "predictions-00.jsonl.gz": "152ba7b9d5fa8df8eea3036df6a6154aef9983340842ca6dbad7a75eed87b154",
+    "snap/warm_init_00.json": "c14b7ed86e87bbe6d167f531657129d4370e3f51251283b4b41f7712c5bd845f",
+    "snap/ours_stage_00_CW.pth": "5cadc514f2d2a373f932df5cb0d02babbb5e4f99f419decf04f55ee4a2196821",
+    "decisions-01.jsonl.gz": "ad2f0ce1ce614fb53bc4418ff8acf04784de4f8892f750182e34ccbd15b2cca0",
+    "predictions-01.jsonl.gz": "d39c7d2621036cacf5d93bee94f053cf7b399151581c5c5fd8b94e61276300ae",
+    "snap/warm_init_01.json": "06f5dfe4852487a7032f6ed264a3a18f02abbb32565c3fda4cddea713ce98118",
+    "snap/ours_stage_01_TN.pth": "b863b421bc4420ac72186c5da2b0e17905f11228fe0c403a9776a51e9156852a",
+    "decisions-02.jsonl.gz": "c35df6d9946489009ffb79bc73b7aaf72d0359ac6856f932c6f92c6b28c73ca4",
+    "predictions-02.jsonl.gz": "06beec0ec403ae0b4f09dcd24541282244a28b944d03809f38412958661bffa1",
+    "snap/warm_init_02.json": "95a83b937c61230bdd1a31dc0fbb36662664d361331bcffe3a7d28f9dfba4fab",
+    "snap/ours_stage_02_TC.pth": "c0f8d7b1c47c73535ec2f2697351abacd4cc6b927eb5f999c8765cbc618e780c",
+    "decisions-03.jsonl.gz": "1cab742159046daad240392aec06e7849808b85f5067c25d8dbef7b3af285357",
+    "predictions-03.jsonl.gz": "91cf9fabab156bd68582248abee79e1b2bb826a47a5148597f0f5bc63da5e5f9",
+    "snap/warm_init_03.json": "37bb76201cbb67a3233291b3e0e610717968e54c2d36249a32619949c061c19a",
+    "snap/ours_stage_03_DL.pth": "cd668af2ee0ce9f13c8a0aee4758a2e794887e37a9f354b1707bb96fce12f2be",
+    "decisions-04.jsonl.gz": "68c62bd1108716c50dbc250b319af75f9aef0be203a4a37b8d5c6fa0c9526e80",
+    "predictions-04.jsonl.gz": "33689e2933b8e410779438a40a0d4424f278244f97bc83a0df1721b61e4a2a6c",
+    "snap/warm_init_04.json": "48f061b17663503f2a78bbf3fb9a6b3bed09da15b88243d7a2a60c0e78db0a10",
+    "snap/ours_stage_04_DB.pth": "1bc87a8bd641ee90fc0fbc0bc5573c9819ad6b6e10ab358d116ea3cf49764bc8",
+    "decisions-05.jsonl.gz": "e7177e90b2cc6d5d0ca6a83c25e32f9a5f9763e2f6d6667aef158e70155e9ea0",
+    "predictions-05.jsonl.gz": "f0ee97129fe1859bd16b0579773c74753ce6c60396d4e703447d16ca67db094b",
+    "snap/warm_init_05.json": "df321fd7a73d5a308f09238c12ce07e621feb15db3144dfa1b1d334ccf9aa5a7",
+    "snap/ours_stage_05_DC.pth": "6279bdcdb7b57ad8b028845ec25f5added30d8a1ea6379e6e802e631f7a9882e",
+    "decisions-06.jsonl.gz": "bf67312572f99a7eacb3242520bd667b42dd34644525a6719d1436f76a563d6a",
+    "predictions-06.jsonl.gz": "c8fb3decb824942fbe2e47a90e019437a132d590b6ffc77c72771aef428425f4",
+    "snap/warm_init_06.json": "7c52a1c310d93babf5b7d97d9cb425cfd68de6cc88e2244964d2121dc17d6a6a",
+    "snap/ours_stage_06_DO.pth": "64c7d9cbd8e6adb922ae4b4ede186b9811d4e3815fec42842ebac7c5fe205e7a",
+    "decisions-07.jsonl.gz": "0af16710d0bdb8f1e8a6d54d9da5ea122460ebd55c5aad4b8cc7ad05182dcf96",
+    "predictions-07.jsonl.gz": "91d7b16707a37c715a9bbdecc25ed148aa37c70d6c9d1426df98e7ab82f26a02",
+    "snap/warm_init_07.json": "c951cffd0ec9eec692c170178b8017863adb19f0eac98e02756aebf4c1db78c9",
+    "snap/ours_stage_07_CH.pth": "96cc46136ab8bc7800ad56d121d02d5d654d7ccb706cbac5cca03c9ecccdf5e3"
+  },
+  "metrics": {
+    "hard": {
+      "novel": {
+        "AP7": 42.150684787018044,
+        "AP6": 37.73134569814889,
+        "BWT": -0.0022971847054661745
+      },
+      "seen": {
+        "AP7": 42.88,
+        "AP6": 37.47333333333333,
+        "BWT": -0.028333333333334803
+      }
+    },
+    "cal": {
+      "novel": {
+        "AP7": 42.260661242995546,
+        "AP6": 37.859651563455984,
+        "BWT": -0.11656238871930924
+      },
+      "seen": {
+        "AP7": 42.870000000000005,
+        "AP6": 37.39333333333334,
+        "BWT": 0.10333333333333321
+      }
+    }
+  }
+}

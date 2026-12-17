@@ -1,0 +1,94 @@
+{
+  "dataset": "vqav2",
+  "method": "SCoT (public)",
+  "tasks": [
+    "q_recognition",
+    "q_location",
+    "q_judge",
+    "q_commonsense",
+    "q_count",
+    "q_action",
+    "q_color",
+    "q_type",
+    "q_subcategory",
+    "q_causal"
+  ],
+  "matrix": {
+    "q_recognition": {},
+    "q_location": {
+      "q_location": 30.28
+    },
+    "q_judge": {
+      "q_location": 33.91,
+      "q_judge": 55.39
+    },
+    "q_commonsense": {
+      "q_location": 34.19,
+      "q_judge": 64.16,
+      "q_commonsense": 70.08
+    },
+    "q_count": {
+      "q_location": 34.56,
+      "q_judge": 68.48,
+      "q_commonsense": 69.46,
+      "q_count": 33.9
+    },
+    "q_action": {
+      "q_location": 36.01,
+      "q_judge": 69.89,
+      "q_commonsense": 69.21,
+      "q_count": 34.76,
+      "q_action": 62.32
+    },
+    "q_color": {
+      "q_location": 34.54,
+      "q_judge": 70.0,
+      "q_commonsense": 68.68,
+      "q_count": 37.33,
+      "q_action": 62.63,
+      "q_color": 46.09
+    },
+    "q_type": {
+      "q_location": 34.39,
+      "q_judge": 70.0,
+      "q_commonsense": 69.64,
+      "q_count": 37.39,
+      "q_action": 63.14,
+      "q_color": 47.5,
+      "q_type": 39.58
+    },
+    "q_subcategory": {
+      "q_location": 34.41,
+      "q_judge": 70.3,
+      "q_commonsense": 69.03,
+      "q_count": 34.69,
+      "q_action": 63.53,
+      "q_color": 48.84,
+      "q_type": 39.9,
+      "q_subcategory": 54.47
+    },
+    "q_causal": {
+      "q_location": 34.14,
+      "q_judge": 70.34,
+      "q_commonsense": 69.32,
+      "q_count": 35.8,
+      "q_action": 62.92,
+      "q_color": 47.18,
+      "q_type": 39.95,
+      "q_subcategory": 54.61,
+      "q_causal": 13.98
+    }
+  },
+  "subset": "seen",
+  "fold": "G1",
+  "seed": 66666,
+  "provenance": {
+    "summary": "artifacts/yonsei-dc1/scot-remaining/composition-full-summary-2684983.json",
+    "source": "experiments/paper_results/results/scot_archive/vqav2-composition-full-2684971-public-G1/snap/results_matrix_noncomp.json",
+    "sha256": "89702de8be074386eb134db062f3110d794cc5db0387392a38da09ed01cef886",
+    "training_provenance_sha256": "a15822e4777f8d06e53fb65331703ba575c28e41457d8948ca845d675939880a",
+    "job": "2684971",
+    "backbone_sha256": "8e8b2a789e026b4fd39cd8c324ef76d7b20139cf8901ded31feb75bebe136a83",
+    "note": "Pretrained-preserving BF16 port; same task order, native score and base; replay/full-weight updates differ."
+  }
+}

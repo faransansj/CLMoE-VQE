@@ -1,0 +1,66 @@
+{
+  "q_recognition": {},
+  "q_location": {
+    "q_location": 32.6
+  },
+  "q_judge": {
+    "q_location": 33.73,
+    "q_judge": 57.68
+  },
+  "q_commonsense": {
+    "q_location": 33.73,
+    "q_judge": 64.84,
+    "q_commonsense": 69.23
+  },
+  "q_count": {
+    "q_location": 34.23,
+    "q_judge": 69.63,
+    "q_commonsense": 68.78,
+    "q_count": 35.17
+  },
+  "q_action": {
+    "q_location": 34.86,
+    "q_judge": 71.45,
+    "q_commonsense": 69.11,
+    "q_count": 36.64,
+    "q_action": 63.79
+  },
+  "q_color": {
+    "q_location": 32.6,
+    "q_judge": 71.44,
+    "q_commonsense": 68.64,
+    "q_count": 37.27,
+    "q_action": 64.34,
+    "q_color": 46.55
+  },
+  "q_type": {
+    "q_location": 33.27,
+    "q_judge": 71.8,
+    "q_commonsense": 69.06,
+    "q_count": 37.21,
+    "q_action": 63.89,
+    "q_color": 48.76,
+    "q_type": 39.38
+  },
+  "q_subcategory": {
+    "q_location": 34.23,
+    "q_judge": 71.72,
+    "q_commonsense": 67.62,
+    "q_count": 34.52,
+    "q_action": 63.49,
+    "q_color": 48.31,
+    "q_type": 39.66,
+    "q_subcategory": 53.64
+  },
+  "q_causal": {
+    "q_location": 33.46,
+    "q_judge": 71.62,
+    "q_commonsense": 67.51,
+    "q_count": 34.28,
+    "q_action": 64.07,
+    "q_color": 47.67,
+    "q_type": 39.33,
+    "q_subcategory": 52.85,
+    "q_causal": 17.05
+  }
+}

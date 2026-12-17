@@ -1,0 +1,21 @@
+logs:
+pb-Vanilla-vqav2-std-2857412.log
+
+runs:
+Vanilla-vqav2-std
+def random_dic(dicts):
+    dict_key_ls = list(dicts.keys())
+    random.shuffle(dict_key_ls)
+    new_dict = {}
+    for key in dict_key_ls:
+        new_dict[key] = dicts.get(key)
+    return new_dict
+
+import numpy
+import numpy
+def show_results_matrix(results, start=0):
+    # results = {}
+    # results['what'] = {'what':31.0}
+    # results['color'] = {'what': 1.95,'color':67.05}
+    # results['is'] = {'what': 1.02,'color':0.39, 'is': 71.6}
+    matrix = numpy.zeros([len(results), len(results)], dtype=float)

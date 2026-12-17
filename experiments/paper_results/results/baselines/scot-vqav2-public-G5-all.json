@@ -1,0 +1,105 @@
+{
+  "dataset": "vqav2",
+  "method": "SCoT (public)",
+  "tasks": [
+    "q_recognition",
+    "q_location",
+    "q_judge",
+    "q_commonsense",
+    "q_count",
+    "q_action",
+    "q_color",
+    "q_type",
+    "q_subcategory",
+    "q_causal"
+  ],
+  "matrix": {
+    "q_recognition": {
+      "q_recognition": 35.58
+    },
+    "q_location": {
+      "q_recognition": 36.02,
+      "q_location": 30.57
+    },
+    "q_judge": {
+      "q_recognition": 35.1,
+      "q_location": 32.98,
+      "q_judge": 56.18
+    },
+    "q_commonsense": {
+      "q_recognition": 34.05,
+      "q_location": 32.75,
+      "q_judge": 66.95,
+      "q_commonsense": 67.53
+    },
+    "q_count": {
+      "q_recognition": 32.97,
+      "q_location": 32.8,
+      "q_judge": 70.01,
+      "q_commonsense": 67.62,
+      "q_count": 34.64
+    },
+    "q_action": {
+      "q_recognition": 33.7,
+      "q_location": 34.83,
+      "q_judge": 71.15,
+      "q_commonsense": 68.71,
+      "q_count": 36.92,
+      "q_action": 63.33
+    },
+    "q_color": {
+      "q_recognition": 33.08,
+      "q_location": 32.98,
+      "q_judge": 71.28,
+      "q_commonsense": 68.49,
+      "q_count": 37.45,
+      "q_action": 63.18,
+      "q_color": 46.09
+    },
+    "q_type": {
+      "q_recognition": 34.3,
+      "q_location": 34.12,
+      "q_judge": 71.29,
+      "q_commonsense": 69.01,
+      "q_count": 37.21,
+      "q_action": 62.67,
+      "q_color": 48.95,
+      "q_type": 37.36
+    },
+    "q_subcategory": {
+      "q_recognition": 34.44,
+      "q_location": 33.68,
+      "q_judge": 71.51,
+      "q_commonsense": 70.04,
+      "q_count": 35.83,
+      "q_action": 62.67,
+      "q_color": 47.64,
+      "q_type": 38.78,
+      "q_subcategory": 53.55
+    },
+    "q_causal": {
+      "q_recognition": 34.39,
+      "q_location": 33.18,
+      "q_judge": 71.18,
+      "q_commonsense": 69.71,
+      "q_count": 36.0,
+      "q_action": 62.22,
+      "q_color": 47.24,
+      "q_type": 39.18,
+      "q_subcategory": 53.84,
+      "q_causal": 16.0
+    }
+  },
+  "subset": "all",
+  "fold": "G5",
+  "seed": 66666,
+  "provenance": {
+    "summary": "artifacts/yonsei-dc1/scot-remaining/composition-full-summary-2684983.json",
+    "source": "experiments/paper_results/results/scot_archive/vqav2-composition-full-2684975-public-G5/snap/results_matrix.json",
+    "sha256": "cc5bed4e081b5b878a40e80d5cc228ad7d1b47f3b386923636d091bbc36773ca",
+    "training_provenance_sha256": "eff9603278d9871723e98b6de198cbfb449114e44fbacb4ca16c36f23e1b67b1",
+    "job": "2684975",
+    "backbone_sha256": "8e8b2a789e026b4fd39cd8c324ef76d7b20139cf8901ded31feb75bebe136a83",
+    "note": "Pretrained-preserving BF16 port; same task order, native score and base; replay/full-weight updates differ."
+  }
+}

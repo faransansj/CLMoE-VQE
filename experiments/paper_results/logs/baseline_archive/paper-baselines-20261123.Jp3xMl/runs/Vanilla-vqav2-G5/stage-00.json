@@ -1,0 +1,171 @@
+{
+  "task": "q_recognition",
+  "checkpoint": "stage-00.pth",
+  "checkpoint_bytes": 898282530,
+  "checkpoint_sha256": "55702c42de9bf2935b2063068aa30fc6fdbb321be2657c2efd9494ff1d9d0921",
+  "trace_sha256": "eb680ab0ae170a7c05ab43d01d39cbff0e7a22feacd382fe252352f62aeeba43",
+  "cells": {
+    "all": {
+      "q_recognition": 35.58
+    },
+    "novel": {},
+    "seen": {}
+  },
+  "replay": {
+    "count": 0,
+    "bytes": 0
+  },
+  "epochs": [
+    {
+      "group": "G1",
+      "epoch": 0,
+      "current": 51084,
+      "replay": 0,
+      "steps": 639,
+      "updates": 639,
+      "loss": 2.2975877476783237,
+      "val": 27.79
+    },
+    {
+      "group": "G1",
+      "epoch": 1,
+      "current": 51084,
+      "replay": 0,
+      "steps": 639,
+      "updates": 639,
+      "loss": 1.1698976012649298,
+      "val": 33.71
+    },
+    {
+      "group": "G1",
+      "epoch": 2,
+      "current": 51084,
+      "replay": 0,
+      "steps": 639,
+      "updates": 639,
+      "loss": 1.0759728368086061,
+      "val": 35.49
+    },
+    {
+      "group": "G2",
+      "epoch": 0,
+      "current": 17399,
+      "replay": 0,
+      "steps": 218,
+      "updates": 218,
+      "loss": 1.1849179921347066,
+      "val": 34.78
+    },
+    {
+      "group": "G2",
+      "epoch": 1,
+      "current": 17399,
+      "replay": 0,
+      "steps": 218,
+      "updates": 218,
+      "loss": 1.0709784905844872,
+      "val": 37.88
+    },
+    {
+      "group": "G2",
+      "epoch": 2,
+      "current": 17399,
+      "replay": 0,
+      "steps": 218,
+      "updates": 218,
+      "loss": 1.0197320922252235,
+      "val": 39.0
+    },
+    {
+      "group": "G4",
+      "epoch": 0,
+      "current": 19275,
+      "replay": 0,
+      "steps": 241,
+      "updates": 241,
+      "loss": 1.0902550111667744,
+      "val": 38.22
+    },
+    {
+      "group": "G4",
+      "epoch": 1,
+      "current": 19275,
+      "replay": 0,
+      "steps": 241,
+      "updates": 241,
+      "loss": 1.0131029177503468,
+      "val": 37.73
+    },
+    {
+      "group": "G4",
+      "epoch": 2,
+      "current": 19275,
+      "replay": 0,
+      "steps": 241,
+      "updates": 241,
+      "loss": 0.9508212094979662,
+      "val": 38.73
+    },
+    {
+      "group": "G5",
+      "epoch": 0,
+      "current": 19064,
+      "replay": 0,
+      "steps": 239,
+      "updates": 239,
+      "loss": 1.1266812337991083,
+      "val": 40.26
+    },
+    {
+      "group": "G5",
+      "epoch": 1,
+      "current": 19064,
+      "replay": 0,
+      "steps": 239,
+      "updates": 239,
+      "loss": 1.0491810363705687,
+      "val": 39.7
+    },
+    {
+      "group": "G5",
+      "epoch": 2,
+      "current": 19064,
+      "replay": 0,
+      "steps": 239,
+      "updates": 239,
+      "loss": 0.990906611147286,
+      "val": 40.78
+    },
+    {
+      "group": "G3",
+      "epoch": 0,
+      "current": 24656,
+      "replay": 0,
+      "steps": 309,
+      "updates": 309,
+      "loss": 1.0892580226787085,
+      "val": 36.71
+    },
+    {
+      "group": "G3",
+      "epoch": 1,
+      "current": 24656,
+      "replay": 0,
+      "steps": 309,
+      "updates": 309,
+      "loss": 1.003452852320131,
+      "val": 37.3
+    },
+    {
+      "group": "G3",
+      "epoch": 2,
+      "current": 24656,
+      "replay": 0,
+      "steps": 309,
+      "updates": 309,
+      "loss": 0.9482066982386568,
+      "val": 37.45
+    }
+  ],
+  "wall_seconds": 928.7241316628642
+}

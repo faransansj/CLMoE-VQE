@@ -1,0 +1,71 @@
+{
+  "dataset": "nextqa",
+  "method": "Vanilla",
+  "tasks": [
+    "CW",
+    "TN",
+    "TC",
+    "DL",
+    "DB",
+    "DC",
+    "DO",
+    "CH"
+  ],
+  "matrix": {
+    "CW": {},
+    "TN": {
+      "TN": 9.563134711011164
+    },
+    "TC": {
+      "TN": 11.418714044408766,
+      "TC": 21.874494827543963
+    },
+    "DL": {
+      "TN": 10.035881117714327,
+      "TC": 21.824034445383152,
+      "DL": 51.452694971357275
+    },
+    "DB": {
+      "TN": 6.756482721141833,
+      "TC": 9.927541186484152,
+      "DL": 25.449402457212756,
+      "DB": 74.80474536464956
+    },
+    "DC": {
+      "TN": 7.552991282737826,
+      "TC": 18.922162111757675,
+      "DL": 29.42863789950759,
+      "DB": 70.7422735762592,
+      "DC": 91.66666666666666
+    },
+    "DO": {
+      "TN": 9.421178581935722,
+      "TC": 21.98559558461555,
+      "DL": 30.676216482436576,
+      "DB": 66.07178929423219,
+      "DC": 92.62820512820514,
+      "DO": 52.29332927846716
+    },
+    "CH": {
+      "TN": 9.608411810360383,
+      "TC": 21.65045297564406,
+      "DL": 25.76437852106301,
+      "DB": 63.79228572916871,
+      "DC": 92.62820512820514,
+      "DO": 46.098996755447246,
+      "CH": 17.581604137142136
+    }
+  },
+  "subset": "novel",
+  "fold": "G0",
+  "seed": 6666,
+  "provenance": {
+    "source": "experiments/paper_results/logs/baseline_archive/paper-baselines-20261123.Jp3xMl/runs/Vanilla-nextqa-G0/complete.json",
+    "sha256": "ff51e0fa8ae26af558000c9506dcfc74f5b3392b646ec6d33fc00d7c938a40ab",
+    "job": "2857417",
+    "backbone_sha256": "8e8b2a789e026b4fd39cd8c324ef76d7b20139cf8901ded31feb75bebe136a83",
+    "initial_state_sha256": "a2f8970226e0276ced218367a1b94f29da8597f91cbf13d09248020dc4cbf2e1",
+    "raw_certificate": "experiments/paper_results/logs/baseline_archive/paper-baselines-20261123.Jp3xMl/certificate-Vanilla-nextqa-G0.json",
+    "note": "Controlled Protocol A port; native full-weight optimization and dropout vs frozen Ours; ER separately updates on replay."
+  }
+}

@@ -1,0 +1,358 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="338" viewBox="0 0 456 338" role="img" xml:lang="en" aria-labelledby="fig4-sensitivity-title fig4-sensitivity-desc" font-family="'Liberation Serif', serif" font-size="14" fill="#292929" text-anchor="middle">
+  <title id="fig4-sensitivity-title">Standard AP and forgetting by router cache or replay budget</title>
+  <desc id="fig4-sensitivity-desc">Panels a and b vary the per-task cache prefix of a top-1 router on VQAv2 and NExT-QA. Each initialization reuses its fixed expert bank; the points are not independent training runs. Panel c shows the public and paper-formula SCoT variants, trained separately at each total replay budget on VQAv2; zero is a separate replay-off control. Router features are not replay items. VQAv2 uses the VQA soft score; NExT-QA uses WUPS. Axes have local limits. Each dataset uses one seed; markers show observed results, not uncertainty. Straight segments connect positive budgets within each series only as a visual guide; the zero-budget control is unconnected.</desc>
+  <rect x="0" y="0" width="456" height="338" fill="white" />
+  <text x="152" y="15" font-size="16" font-weight="bold">Fixed-bank cache prefixes</text>
+  <text x="380" y="15" font-size="16" font-weight="bold">Retrain per budget</text>
+  <line x1="4" y1="21" x2="300" y2="21" stroke="#595959" />
+  <line x1="308" y1="21" x2="452" y2="21" stroke="#595959" />
+  <g transform="translate(0 26)">
+    <g data-dataset="vqav2" data-unit="router_features_per_task">
+      <text x="76" y="16" font-weight="bold" font-size="15.5">(a) VQAv2</text>
+      <g data-metric="AP">
+        <text x="76" y="36" font-size="14">AP ↑ · VQA</text>
+        <line x1="32" y1="112" x2="144" y2="112" stroke="#595959" />
+        <text x="27" y="116" text-anchor="end" fill="#595959">38</text>
+        <line x1="32" y1="80.0" x2="144" y2="80.0" stroke="#d9d9d7" />
+        <text x="27" y="84.0" text-anchor="end" fill="#595959">43</text>
+        <line x1="32" y1="48" x2="144" y2="48" stroke="#d9d9d7" />
+        <text x="27" y="52" text-anchor="end" fill="#595959">48</text>
+        <line x1="32" y1="48" x2="32" y2="112" stroke="#595959" />
+        <line x1="38.0" y1="112" x2="38.0" y2="115" stroke="#595959" />
+        <line x1="63.0" y1="112" x2="63.0" y2="115" stroke="#595959" />
+        <line x1="88.0" y1="112" x2="88.0" y2="115" stroke="#595959" />
+        <line x1="113.0" y1="112" x2="113.0" y2="115" stroke="#595959" />
+        <line x1="138.0" y1="112" x2="138.0" y2="115" stroke="#595959" />
+        <g fill="none" stroke-width="1.2" stroke-opacity="0.55">
+          <polyline points="38.0000,102.8928 63.0000,99.7952 88.0000,99.0144 113.0000,98.7904 138.0000,98.4832" data-guide="cold" stroke="#292929" />
+          <polyline points="38.0000,64.0896 63.0000,62.3360 88.0000,61.9008 113.0000,62.0864 138.0000,62.0800" data-guide="warm" stroke="#1d465c" />
+        </g>
+        <circle cx="38.0000" cy="102.8928" r="3.3" fill="white" stroke="#292929" stroke-width="1.6" data-series="cold" data-budget="100" data-value="39.42300000000001" data-source="artifacts/yonsei-dc1/ours-campaign/evaluation-summary-2757731.json" data-field="/series/0/metrics/all/AP">
+          <title>(a) VQAv2, Cold top-1, 100: AP ↑ 39.423</title>
+        </circle>
+        <circle cx="63.0000" cy="99.7952" r="3.3" fill="white" stroke="#292929" stroke-width="1.6" data-series="cold" data-budget="200" data-value="39.907000000000004" data-source="artifacts/yonsei-dc1/ours-campaign/evaluation-summary-2757731.json" data-field="/series/1/metrics/all/AP">
+          <title>(a) VQAv2, Cold top-1, 200: AP ↑ 39.907</title>
+        </circle>
+        <circle cx="88.0000" cy="99.0144" r="3.3" fill="white" stroke="#292929" stroke-width="1.6" data-series="cold" data-budget="300" data-value="40.02900000000001" data-source="artifacts/yonsei-dc1/ours-campaign/evaluation-summary-2757731.json" data-field="/series/2/metrics/all/AP">
+          <title>(a) VQAv2, Cold top-1, 300: AP ↑ 40.029</title>
+        </circle>
+        <circle cx="113.0000" cy="98.7904" r="3.3" fill="white" stroke="#292929" stroke-width="1.6" data-series="cold" data-budget="400" data-value="40.06400000000001" data-source="artifacts/yonsei-dc1/ours-campaign/evaluation-summary-2757731.json" data-field="/series/3/metrics/all/AP">
+          <title>(a) VQAv2, Cold top-1, 400: AP ↑ 40.064</title>
+        </circle>
+        <circle cx="138.0000" cy="98.4832" r="3.3" fill="white" stroke="#292929" stroke-width="1.6" data-series="cold" data-budget="500" data-value="40.11200000000001" data-source="artifacts/yonsei-dc1/ours-campaign/evaluation-summary-2757731.json" data-field="/series/4/metrics/all/AP">
+          <title>(a) VQAv2, Cold top-1, 500: AP ↑ 40.112</title>
+        </circle>
+        <rect x="34.8000" y="60.8896" width="6.4" height="6.4" fill="#1d465c" data-series="warm" data-budget="100" data-value="45.486" data-source="artifacts/yonsei-dc1/warm-eval-20261124/warm-A-VQA-STD-memory/evaluation-summary.json" data-field="/series/0/metrics/all/AP">
+          <title>(a) VQAv2, Warm top-1, 100: AP ↑ 45.486</title>
+        </rect>
+        <rect x="59.8000" y="59.1360" width="6.4" height="6.4" fill="#1d465c" data-series="warm" data-budget="200" data-value="45.76" data-source="artifacts/yonsei-dc1/warm-eval-20261124/warm-A-VQA-STD-memory/evaluation-summary.json" data-field="/series/1/metrics/all/AP">
+          <title>(a) VQAv2, Warm top-1, 200: AP ↑ 45.760</title>
+        </rect>
+        <rect x="84.8000" y="58.7008" width="6.4" height="6.4" fill="#1d465c" data-series="warm" data-budget="300" data-value="45.82799999999999" data-source="artifacts/yonsei-dc1/warm-eval-20261124/warm-A-VQA-STD-memory/evaluation-summary.json" data-field="/series/2/metrics/all/AP">
+          <title>(a) VQAv2, Warm top-1, 300: AP ↑ 45.828</title>
+        </rect>
+        <rect x="109.8000" y="58.8864" width="6.4" height="6.4" fill="#1d465c" data-series="warm" data-budget="400" data-value="45.79899999999999" data-source="artifacts/yonsei-dc1/warm-eval-20261124/warm-A-VQA-STD-memory/evaluation-summary.json" data-field="/series/3/metrics/all/AP">
+          <title>(a) VQAv2, Warm top-1, 400: AP ↑ 45.799</title>
+        </rect>
+        <rect x="134.8000" y="58.8800" width="6.4" height="6.4" fill="#1d465c" data-series="warm" data-budget="500" data-value="45.8" data-source="artifacts/yonsei-dc1/warm-eval-20261124/warm-A-VQA-STD-memory/evaluation-summary.json" data-field="/series/4/metrics/all/AP">
+          <title>(a) VQAv2, Warm top-1, 500: AP ↑ 45.800</title>
+        </rect>
+      </g>
+      <g data-metric="Forget">
+        <text x="76" y="140" font-size="14">Forgetting ↓ · VQA</text>
+        <line x1="32" y1="216" x2="144" y2="216" stroke="#595959" />
+        <text x="27" y="220" text-anchor="end" fill="#595959">0</text>
+        <line x1="32" y1="184.0" x2="144" y2="184.0" stroke="#d9d9d7" />
+        <text x="27" y="188.0" text-anchor="end" fill="#595959">0.4</text>
+        <line x1="32" y1="152" x2="144" y2="152" stroke="#d9d9d7" />
+        <text x="27" y="156" text-anchor="end" fill="#595959">0.8</text>
+        <line x1="32" y1="152" x2="32" y2="216" stroke="#595959" />
+        <line x1="38.0" y1="216" x2="38.0" y2="219" stroke="#595959" />
+        <text x="38.0" y="236" fill="#292929" font-weight="bold">100</text>
+        <line x1="63.0" y1="216" x2="63.0" y2="219" stroke="#595959" />
+        <text x="63.0" y="236" fill="#595959" font-weight="normal">200</text>
+        <line x1="88.0" y1="216" x2="88.0" y2="219" stroke="#595959" />
+        <text x="88.0" y="236" fill="#595959" font-weight="normal">300</text>
+        <line x1="113.0" y1="216" x2="113.0" y2="219" stroke="#595959" />
+        <text x="113.0" y="236" fill="#595959" font-weight="normal">400</text>
+        <line x1="138.0" y1="216" x2="138.0" y2="219" stroke="#595959" />
+        <text x="138.0" y="236" fill="#292929" font-weight="bold">500</text>
+        <g fill="none" stroke-width="1.2" stroke-opacity="0.55">
+          <polyline points="38.0000,154.8444 63.0000,174.1333 88.0000,178.9333 113.0000,185.7778 138.0000,189.1556" data-guide="cold" stroke="#292929" />
+          <polyline points="38.0000,188.5333 63.0000,203.7333 88.0000,205.6889 113.0000,201.9556 138.0000,204.1778" data-guide="warm" stroke="#1d465c" />
+        </g>
+        <circle cx="38.0000" cy="154.8444" r="3.3" fill="white" stroke="#292929" stroke-width="1.6" data-series="cold" data-budget="100" data-value="0.7644444444444444" data-source="artifacts/yonsei-dc1/ours-campaign/evaluation-summary-2757731.json" data-field="/series/0/metrics/all/Forget">
+          <title>(a) VQAv2, Cold top-1, 100: Forgetting ↓ 0.764</title>
+        </circle>
+        <circle cx="63.0000" cy="174.1333" r="3.3" fill="white" stroke="#292929" stroke-width="1.6" data-series="cold" data-budget="200" data-value="0.5233333333333311" data-source="artifacts/yonsei-dc1/ours-campaign/evaluation-summary-2757731.json" data-field="/series/1/metrics/all/Forget">
+          <title>(a) VQAv2, Cold top-1, 200: Forgetting ↓ 0.523</title>
+        </circle>
+        <circle cx="88.0000" cy="178.9333" r="3.3" fill="white" stroke="#292929" stroke-width="1.6" data-series="cold" data-budget="300" data-value="0.46333333333333315" data-source="artifacts/yonsei-dc1/ours-campaign/evaluation-summary-2757731.json" data-field="/series/2/metrics/all/Forget">
+          <title>(a) VQAv2, Cold top-1, 300: Forgetting ↓ 0.463</title>
+        </circle>
+        <circle cx="113.0000" cy="185.7778" r="3.3" fill="white" stroke="#292929" stroke-width="1.6" data-series="cold" data-budget="400" data-value="0.37777777777777644" data-source="artifacts/yonsei-dc1/ours-campaign/evaluation-summary-2757731.json" data-field="/series/3/metrics/all/Forget">
+          <title>(a) VQAv2, Cold top-1, 400: Forgetting ↓ 0.378</title>
+        </circle>
+        <circle cx="138.0000" cy="189.1556" r="3.3" fill="white" stroke="#292929" stroke-width="1.6" data-series="cold" data-budget="500" data-value="0.33555555555555433" data-source="artifacts/yonsei-dc1/ours-campaign/evaluation-summary-2757731.json" data-field="/series/4/metrics/all/Forget">
+          <title>(a) VQAv2, Cold top-1, 500: Forgetting ↓ 0.336</title>
+        </circle>
+        <rect x="34.8000" y="185.3333" width="6.4" height="6.4" fill="#1d465c" data-series="warm" data-budget="100" data-value="0.34333333333333255" data-source="artifacts/yonsei-dc1/warm-eval-20261124/warm-A-VQA-STD-memory/evaluation-summary.json" data-field="/series/0/metrics/all/Forget">
+          <title>(a) VQAv2, Warm top-1, 100: Forgetting ↓ 0.343</title>
+        </rect>
+        <rect x="59.8000" y="200.5333" width="6.4" height="6.4" fill="#1d465c" data-series="warm" data-budget="200" data-value="0.15333333333333363" data-source="artifacts/yonsei-dc1/warm-eval-20261124/warm-A-VQA-STD-memory/evaluation-summary.json" data-field="/series/1/metrics/all/Forget">
+          <title>(a) VQAv2, Warm top-1, 200: Forgetting ↓ 0.153</title>
+        </rect>
+        <rect x="84.8000" y="202.4889" width="6.4" height="6.4" fill="#1d465c" data-series="warm" data-budget="300" data-value="0.1288888888888885" data-source="artifacts/yonsei-dc1/warm-eval-20261124/warm-A-VQA-STD-memory/evaluation-summary.json" data-field="/series/2/metrics/all/Forget">
+          <title>(a) VQAv2, Warm top-1, 300: Forgetting ↓ 0.129</title>
+        </rect>
+        <rect x="109.8000" y="198.7556" width="6.4" height="6.4" fill="#1d465c" data-series="warm" data-budget="400" data-value="0.17555555555555694" data-source="artifacts/yonsei-dc1/warm-eval-20261124/warm-A-VQA-STD-memory/evaluation-summary.json" data-field="/series/3/metrics/all/Forget">
+          <title>(a) VQAv2, Warm top-1, 400: Forgetting ↓ 0.176</title>
+        </rect>
+        <rect x="134.8000" y="200.9778" width="6.4" height="6.4" fill="#1d465c" data-series="warm" data-budget="500" data-value="0.14777777777777837" data-source="artifacts/yonsei-dc1/warm-eval-20261124/warm-A-VQA-STD-memory/evaluation-summary.json" data-field="/series/4/metrics/all/Forget">
+          <title>(a) VQAv2, Warm top-1, 500: Forgetting ↓ 0.148</title>
+        </rect>
+      </g>
+      <text x="80" y="256" font-size="15">Features per task</text>
+    </g>
+    <g data-dataset="nextqa" data-unit="router_features_per_task">
+      <text x="228" y="16" font-weight="bold" font-size="15.5">(b) NExT-QA</text>
+      <g data-metric="AP">
+        <text x="228" y="36" font-size="14">AP ↑ · WUPS</text>
+        <line x1="184" y1="112" x2="296" y2="112" stroke="#595959" />
+        <text x="179" y="116" text-anchor="end" fill="#595959">18</text>
+        <line x1="184" y1="80.0" x2="296" y2="80.0" stroke="#d9d9d7" />
+        <text x="179" y="84.0" text-anchor="end" fill="#595959">27</text>
+        <line x1="184" y1="48" x2="296" y2="48" stroke="#d9d9d7" />
+        <text x="179" y="52" text-anchor="end" fill="#595959">36</text>
+        <line x1="184" y1="48" x2="184" y2="112" stroke="#595959" />
+        <line x1="190.0" y1="112" x2="190.0" y2="115" stroke="#595959" />
+        <line x1="216.0" y1="112" x2="216.0" y2="115" stroke="#595959" />
+        <line x1="240.0" y1="112" x2="240.0" y2="115" stroke="#595959" />
+        <line x1="266.0" y1="112" x2="266.0" y2="115" stroke="#595959" />
+        <line x1="290.0" y1="112" x2="290.0" y2="115" stroke="#595959" />
+        <g fill="none" stroke-width="1.2" stroke-opacity="0.55">
+          <polyline points="190.0000,107.1348 216.0000,105.6527 240.0000,105.3007 266.0000,105.2275 290.0000,105.0237" data-guide="cold" stroke="#292929" />
+          <polyline points="190.0000,57.7579 216.0000,54.8291 240.0000,54.2870 266.0000,53.5434 290.0000,53.4199" data-guide="warm" stroke="#1d465c" />
+        </g>
+        <circle cx="190.0000" cy="107.1348" r="3.3" fill="white" stroke="#292929" stroke-width="1.6" data-series="cold" data-budget="12" data-value="19.368328298123338" data-source="artifacts/yonsei-dc1/ours-campaign/evaluation-summary-2758441.json" data-field="/series/0/metrics/all/AP">
+          <title>(b) NExT-QA, Cold top-1, 12: AP ↑ 19.368</title>
+        </circle>
+        <circle cx="216.0000" cy="105.6527" r="3.3" fill="white" stroke="#292929" stroke-width="1.6" data-series="cold" data-budget="25" data-value="19.78519077325713" data-source="artifacts/yonsei-dc1/ours-campaign/evaluation-summary-2758441.json" data-field="/series/1/metrics/all/AP">
+          <title>(b) NExT-QA, Cold top-1, 25: AP ↑ 19.785</title>
+        </circle>
+        <circle cx="240.0000" cy="105.3007" r="3.3" fill="white" stroke="#292929" stroke-width="1.6" data-series="cold" data-budget="37" data-value="19.884177853310472" data-source="artifacts/yonsei-dc1/ours-campaign/evaluation-summary-2758441.json" data-field="/series/2/metrics/all/AP">
+          <title>(b) NExT-QA, Cold top-1, 37: AP ↑ 19.884</title>
+        </circle>
+        <circle cx="266.0000" cy="105.2275" r="3.3" fill="white" stroke="#292929" stroke-width="1.6" data-series="cold" data-budget="50" data-value="19.90475572342989" data-source="artifacts/yonsei-dc1/ours-campaign/evaluation-summary-2758441.json" data-field="/series/3/metrics/all/AP">
+          <title>(b) NExT-QA, Cold top-1, 50: AP ↑ 19.905</title>
+        </circle>
+        <circle cx="290.0000" cy="105.0237" r="3.3" fill="white" stroke="#292929" stroke-width="1.6" data-series="cold" data-budget="62" data-value="19.962096909353804" data-source="artifacts/yonsei-dc1/ours-campaign/evaluation-summary-2758441.json" data-field="/series/4/metrics/all/AP">
+          <title>(b) NExT-QA, Cold top-1, 62: AP ↑ 19.962</title>
+        </circle>
+        <rect x="186.8000" y="54.5579" width="6.4" height="6.4" fill="#1d465c" data-series="warm" data-budget="12" data-value="33.255581233966915" data-source="artifacts/yonsei-dc1/warm-eval-20261124/warm-A-NQA-STD-memory/evaluation-summary.json" data-field="/series/0/metrics/all/AP">
+          <title>(b) NExT-QA, Warm top-1, 12: AP ↑ 33.256</title>
+        </rect>
+        <rect x="212.8000" y="51.6291" width="6.4" height="6.4" fill="#1d465c" data-series="warm" data-budget="25" data-value="34.07932419929042" data-source="artifacts/yonsei-dc1/warm-eval-20261124/warm-A-NQA-STD-memory/evaluation-summary.json" data-field="/series/1/metrics/all/AP">
+          <title>(b) NExT-QA, Warm top-1, 25: AP ↑ 34.079</title>
+        </rect>
+        <rect x="236.8000" y="51.0870" width="6.4" height="6.4" fill="#1d465c" data-series="warm" data-budget="37" data-value="34.2317766324582" data-source="artifacts/yonsei-dc1/warm-eval-20261124/warm-A-NQA-STD-memory/evaluation-summary.json" data-field="/series/2/metrics/all/AP">
+          <title>(b) NExT-QA, Warm top-1, 37: AP ↑ 34.232</title>
+        </rect>
+        <rect x="262.8000" y="50.3434" width="6.4" height="6.4" fill="#1d465c" data-series="warm" data-budget="50" data-value="34.44090934122259" data-source="artifacts/yonsei-dc1/warm-eval-20261124/warm-A-NQA-STD-memory/evaluation-summary.json" data-field="/series/3/metrics/all/AP">
+          <title>(b) NExT-QA, Warm top-1, 50: AP ↑ 34.441</title>
+        </rect>
+        <rect x="286.8000" y="50.2199" width="6.4" height="6.4" fill="#1d465c" data-series="warm" data-budget="62" data-value="34.475664964226205" data-source="artifacts/yonsei-dc1/warm-eval-20261124/warm-A-NQA-STD-memory/evaluation-summary.json" data-field="/series/4/metrics/all/AP">
+          <title>(b) NExT-QA, Warm top-1, 62: AP ↑ 34.476</title>
+        </rect>
+      </g>
+      <g data-metric="Forget">
+        <text x="228" y="140" font-size="14">Forgetting ↓ · WUPS</text>
+        <line x1="184" y1="216" x2="296" y2="216" stroke="#595959" />
+        <text x="179" y="220" text-anchor="end" fill="#595959">0</text>
+        <line x1="184" y1="184.0" x2="296" y2="184.0" stroke="#d9d9d7" />
+        <text x="179" y="188.0" text-anchor="end" fill="#595959">0.4</text>
+        <line x1="184" y1="152" x2="296" y2="152" stroke="#d9d9d7" />
+        <text x="179" y="156" text-anchor="end" fill="#595959">0.8</text>
+        <line x1="184" y1="152" x2="184" y2="216" stroke="#595959" />
+        <line x1="190.0" y1="216" x2="190.0" y2="219" stroke="#595959" />
+        <text x="190.0" y="236" fill="#292929" font-weight="bold">12</text>
+        <line x1="216.0" y1="216" x2="216.0" y2="219" stroke="#595959" />
+        <text x="216.0" y="236" fill="#595959" font-weight="normal">25</text>
+        <line x1="240.0" y1="216" x2="240.0" y2="219" stroke="#595959" />
+        <text x="240.0" y="236" fill="#595959" font-weight="normal">37</text>
+        <line x1="266.0" y1="216" x2="266.0" y2="219" stroke="#595959" />
+        <text x="266.0" y="236" fill="#595959" font-weight="normal">50</text>
+        <line x1="290.0" y1="216" x2="290.0" y2="219" stroke="#595959" />
+        <text x="290.0" y="236" fill="#292929" font-weight="bold">62</text>
+        <g fill="none" stroke-width="1.2" stroke-opacity="0.55">
+          <polyline points="190.0000,172.1405 216.0000,167.2764 240.0000,168.3038 266.0000,168.1169 290.0000,172.6773" data-guide="cold" stroke="#292929" />
+          <polyline points="190.0000,204.1949 216.0000,185.1319 240.0000,187.3796 266.0000,193.6572 290.0000,193.4618" data-guide="warm" stroke="#1d465c" />
+        </g>
+        <circle cx="190.0000" cy="172.1405" r="3.3" fill="white" stroke="#292929" stroke-width="1.6" data-series="cold" data-budget="12" data-value="0.5482435897030572" data-source="artifacts/yonsei-dc1/ours-campaign/evaluation-summary-2758441.json" data-field="/series/0/metrics/all/Forget">
+          <title>(b) NExT-QA, Cold top-1, 12: Forgetting ↓ 0.548</title>
+        </circle>
+        <circle cx="216.0000" cy="167.2764" r="3.3" fill="white" stroke="#292929" stroke-width="1.6" data-series="cold" data-budget="25" data-value="0.6090449244168231" data-source="artifacts/yonsei-dc1/ours-campaign/evaluation-summary-2758441.json" data-field="/series/1/metrics/all/Forget">
+          <title>(b) NExT-QA, Cold top-1, 25: Forgetting ↓ 0.609</title>
+        </circle>
+        <circle cx="240.0000" cy="168.3038" r="3.3" fill="white" stroke="#292929" stroke-width="1.6" data-series="cold" data-budget="37" data-value="0.596202018805114" data-source="artifacts/yonsei-dc1/ours-campaign/evaluation-summary-2758441.json" data-field="/series/2/metrics/all/Forget">
+          <title>(b) NExT-QA, Cold top-1, 37: Forgetting ↓ 0.596</title>
+        </circle>
+        <circle cx="266.0000" cy="168.1169" r="3.3" fill="white" stroke="#292929" stroke-width="1.6" data-series="cold" data-budget="50" data-value="0.5985392438674216" data-source="artifacts/yonsei-dc1/ours-campaign/evaluation-summary-2758441.json" data-field="/series/3/metrics/all/Forget">
+          <title>(b) NExT-QA, Cold top-1, 50: Forgetting ↓ 0.599</title>
+        </circle>
+        <circle cx="290.0000" cy="172.6773" r="3.3" fill="white" stroke="#292929" stroke-width="1.6" data-series="cold" data-budget="62" data-value="0.5415335783986296" data-source="artifacts/yonsei-dc1/ours-campaign/evaluation-summary-2758441.json" data-field="/series/4/metrics/all/Forget">
+          <title>(b) NExT-QA, Cold top-1, 62: Forgetting ↓ 0.542</title>
+        </circle>
+        <rect x="186.8000" y="200.9949" width="6.4" height="6.4" fill="#1d465c" data-series="warm" data-budget="12" data-value="0.14756344991156187" data-source="artifacts/yonsei-dc1/warm-eval-20261124/warm-A-NQA-STD-memory/evaluation-summary.json" data-field="/series/0/metrics/all/Forget">
+          <title>(b) NExT-QA, Warm top-1, 12: Forgetting ↓ 0.148</title>
+        </rect>
+        <rect x="212.8000" y="181.9319" width="6.4" height="6.4" fill="#1d465c" data-series="warm" data-budget="25" data-value="0.3858514715657141" data-source="artifacts/yonsei-dc1/warm-eval-20261124/warm-A-NQA-STD-memory/evaluation-summary.json" data-field="/series/1/metrics/all/Forget">
+          <title>(b) NExT-QA, Warm top-1, 25: Forgetting ↓ 0.386</title>
+        </rect>
+        <rect x="236.8000" y="184.1796" width="6.4" height="6.4" fill="#1d465c" data-series="warm" data-budget="37" data-value="0.3577548756391509" data-source="artifacts/yonsei-dc1/warm-eval-20261124/warm-A-NQA-STD-memory/evaluation-summary.json" data-field="/series/2/metrics/all/Forget">
+          <title>(b) NExT-QA, Warm top-1, 37: Forgetting ↓ 0.358</title>
+        </rect>
+        <rect x="262.8000" y="190.4572" width="6.4" height="6.4" fill="#1d465c" data-series="warm" data-budget="50" data-value="0.27928548745698023" data-source="artifacts/yonsei-dc1/warm-eval-20261124/warm-A-NQA-STD-memory/evaluation-summary.json" data-field="/series/3/metrics/all/Forget">
+          <title>(b) NExT-QA, Warm top-1, 50: Forgetting ↓ 0.279</title>
+        </rect>
+        <rect x="286.8000" y="190.2618" width="6.4" height="6.4" fill="#1d465c" data-series="warm" data-budget="62" data-value="0.28172733822026835" data-source="artifacts/yonsei-dc1/warm-eval-20261124/warm-A-NQA-STD-memory/evaluation-summary.json" data-field="/series/4/metrics/all/Forget">
+          <title>(b) NExT-QA, Warm top-1, 62: Forgetting ↓ 0.282</title>
+        </rect>
+      </g>
+      <text x="232" y="256" font-size="15">Features per task</text>
+    </g>
+    <g data-dataset="vqav2" data-unit="replay_examples">
+      <text x="380" y="16" font-weight="bold" font-size="15.5">(c) VQAv2</text>
+      <g data-metric="AP">
+        <text x="380" y="36" font-size="14">AP ↑ · VQA</text>
+        <line x1="336" y1="112" x2="448" y2="112" stroke="#595959" />
+        <text x="331" y="116" text-anchor="end" fill="#595959">44</text>
+        <line x1="336" y1="80.0" x2="448" y2="80.0" stroke="#d9d9d7" />
+        <text x="331" y="84.0" text-anchor="end" fill="#595959">46</text>
+        <line x1="336" y1="48" x2="448" y2="48" stroke="#d9d9d7" />
+        <text x="331" y="52" text-anchor="end" fill="#595959">48</text>
+        <line x1="336" y1="48" x2="336" y2="112" stroke="#595959" />
+        <line x1="342.0" y1="112" x2="342.0" y2="115" stroke="#595959" />
+        <line x1="362.0" y1="112" x2="362.0" y2="115" stroke="#595959" />
+        <line x1="382.0" y1="112" x2="382.0" y2="115" stroke="#595959" />
+        <line x1="402.0" y1="112" x2="402.0" y2="115" stroke="#595959" />
+        <line x1="422.0" y1="112" x2="422.0" y2="115" stroke="#595959" />
+        <line x1="442.0" y1="112" x2="442.0" y2="115" stroke="#595959" />
+        <g fill="none" stroke-width="1.2" stroke-opacity="0.55">
+          <polyline points="362.0000,80.0320 382.0000,61.7120 402.0000,58.6880 422.0000,61.6000 442.0000,54.1760" data-guide="scot_public" stroke="#292929" />
+          <polyline points="362.0000,74.0320 382.0000,65.1840 402.0000,65.5680 422.0000,62.8480 442.0000,51.1680" data-guide="scot_paper" stroke="#1d465c" />
+        </g>
+        <polygon points="342.0000,94.1280 345.8000,100.7280 338.2000,100.7280" fill="#292929" data-series="scot_public" data-budget="0" data-value="44.842" data-source="artifacts/yonsei-dc1/scot-remaining/watchdog/collected/2697517_23.json" data-field="/variants/public/fold_mean_metrics/all/AP">
+          <title>(c) VQAv2, SCoT public, 0: AP ↑ 44.842</title>
+        </polygon>
+        <polygon points="362.0000,75.6320 365.8000,82.2320 358.2000,82.2320" fill="#292929" data-series="scot_public" data-budget="1000" data-value="45.998" data-source="artifacts/yonsei-dc1/scot-remaining/watchdog/collected/2697517_16.json" data-field="/variants/public/fold_mean_metrics/all/AP">
+          <title>(c) VQAv2, SCoT public, 1000: AP ↑ 45.998</title>
+        </polygon>
+        <polygon points="382.0000,57.3120 385.8000,63.9120 378.2000,63.9120" fill="#292929" data-series="scot_public" data-budget="2000" data-value="47.143" data-source="artifacts/yonsei-dc1/scot-remaining/watchdog/collected/2697517_17.json" data-field="/variants/public/fold_mean_metrics/all/AP">
+          <title>(c) VQAv2, SCoT public, 2000: AP ↑ 47.143</title>
+        </polygon>
+        <polygon points="402.0000,54.2880 405.8000,60.8880 398.2000,60.8880" fill="#292929" data-series="scot_public" data-budget="3000" data-value="47.331999999999994" data-source="artifacts/yonsei-dc1/scot-remaining/watchdog/collected/2697517_18.json" data-field="/variants/public/fold_mean_metrics/all/AP">
+          <title>(c) VQAv2, SCoT public, 3000: AP ↑ 47.332</title>
+        </polygon>
+        <polygon points="422.0000,57.2000 425.8000,63.8000 418.2000,63.8000" fill="#292929" data-series="scot_public" data-budget="4000" data-value="47.14999999999999" data-source="artifacts/yonsei-dc1/scot-remaining/watchdog/collected/2697517_19.json" data-field="/variants/public/fold_mean_metrics/all/AP">
+          <title>(c) VQAv2, SCoT public, 4000: AP ↑ 47.150</title>
+        </polygon>
+        <polygon points="442.0000,49.7760 445.8000,56.3760 438.2000,56.3760" fill="#292929" data-series="scot_public" data-budget="5000" data-value="47.61400000000001" data-source="artifacts/yonsei-dc1/scot-full-standard/full-summary-2671705.json" data-field="/variants/public/metrics/AP">
+          <title>(c) VQAv2, SCoT public, 5000: AP ↑ 47.614</title>
+        </polygon>
+        <polygon points="342.0000,95.1280 347.0000,100.1280 342.0000,105.1280 337.0000,100.1280" fill="none" stroke="#1d465c" stroke-width="1.45" data-series="scot_paper" data-budget="0" data-value="44.742000000000004" data-source="artifacts/yonsei-dc1/scot-remaining/watchdog/collected/2697517_23.json" data-field="/variants/paper/fold_mean_metrics/all/AP">
+          <title>(c) VQAv2, SCoT paper, 0: AP ↑ 44.742</title>
+        </polygon>
+        <polygon points="362.0000,69.0320 367.0000,74.0320 362.0000,79.0320 357.0000,74.0320" fill="none" stroke="#1d465c" stroke-width="1.45" data-series="scot_paper" data-budget="1000" data-value="46.373000000000005" data-source="artifacts/yonsei-dc1/scot-remaining/watchdog/collected/2697517_16.json" data-field="/variants/paper/fold_mean_metrics/all/AP">
+          <title>(c) VQAv2, SCoT paper, 1000: AP ↑ 46.373</title>
+        </polygon>
+        <polygon points="382.0000,60.1840 387.0000,65.1840 382.0000,70.1840 377.0000,65.1840" fill="none" stroke="#1d465c" stroke-width="1.45" data-series="scot_paper" data-budget="2000" data-value="46.926" data-source="artifacts/yonsei-dc1/scot-remaining/watchdog/collected/2697517_17.json" data-field="/variants/paper/fold_mean_metrics/all/AP">
+          <title>(c) VQAv2, SCoT paper, 2000: AP ↑ 46.926</title>
+        </polygon>
+        <polygon points="402.0000,60.5680 407.0000,65.5680 402.0000,70.5680 397.0000,65.5680" fill="none" stroke="#1d465c" stroke-width="1.45" data-series="scot_paper" data-budget="3000" data-value="46.902" data-source="artifacts/yonsei-dc1/scot-remaining/watchdog/collected/2697517_18.json" data-field="/variants/paper/fold_mean_metrics/all/AP">
+          <title>(c) VQAv2, SCoT paper, 3000: AP ↑ 46.902</title>
+        </polygon>
+        <polygon points="422.0000,57.8480 427.0000,62.8480 422.0000,67.8480 417.0000,62.8480" fill="none" stroke="#1d465c" stroke-width="1.45" data-series="scot_paper" data-budget="4000" data-value="47.07200000000001" data-source="artifacts/yonsei-dc1/scot-remaining/watchdog/collected/2697517_19.json" data-field="/variants/paper/fold_mean_metrics/all/AP">
+          <title>(c) VQAv2, SCoT paper, 4000: AP ↑ 47.072</title>
+        </polygon>
+        <polygon points="442.0000,46.1680 447.0000,51.1680 442.0000,56.1680 437.0000,51.1680" fill="none" stroke="#1d465c" stroke-width="1.45" data-series="scot_paper" data-budget="5000" data-value="47.802" data-source="artifacts/yonsei-dc1/scot-full-standard/full-summary-2671705.json" data-field="/variants/paper/metrics/AP">
+          <title>(c) VQAv2, SCoT paper, 5000: AP ↑ 47.802</title>
+        </polygon>
+      </g>
+      <g data-metric="Forget">
+        <text x="380" y="140" font-size="14">Forgetting ↓ · VQA</text>
+        <line x1="336" y1="216" x2="448" y2="216" stroke="#595959" />
+        <text x="331" y="220" text-anchor="end" fill="#595959">0</text>
+        <line x1="336" y1="184.0" x2="448" y2="184.0" stroke="#d9d9d7" />
+        <text x="331" y="188.0" text-anchor="end" fill="#595959">0.8</text>
+        <line x1="336" y1="152" x2="448" y2="152" stroke="#d9d9d7" />
+        <text x="331" y="156" text-anchor="end" fill="#595959">1.6</text>
+        <line x1="336" y1="152" x2="336" y2="216" stroke="#595959" />
+        <line x1="342.0" y1="216" x2="342.0" y2="219" stroke="#595959" />
+        <text x="342.0" y="236" fill="#292929" font-weight="bold">0</text>
+        <line x1="362.0" y1="216" x2="362.0" y2="219" stroke="#595959" />
+        <text x="362.0" y="236" fill="#595959" font-weight="normal">1k</text>
+        <line x1="382.0" y1="216" x2="382.0" y2="219" stroke="#595959" />
+        <text x="382.0" y="236" fill="#595959" font-weight="normal">2k</text>
+        <line x1="402.0" y1="216" x2="402.0" y2="219" stroke="#595959" />
+        <text x="402.0" y="236" fill="#595959" font-weight="normal">3k</text>
+        <line x1="422.0" y1="216" x2="422.0" y2="219" stroke="#595959" />
+        <text x="422.0" y="236" fill="#595959" font-weight="normal">4k</text>
+        <line x1="442.0" y1="216" x2="442.0" y2="219" stroke="#595959" />
+        <text x="442.0" y="236" fill="#292929" font-weight="bold">5k</text>
+        <g fill="none" stroke-width="1.2" stroke-opacity="0.55">
+          <polyline points="362.0000,181.8222 382.0000,211.9111 402.0000,211.3333 422.0000,203.7778 442.0000,208.2667" data-guide="scot_public" stroke="#292929" />
+          <polyline points="362.0000,191.9556 382.0000,203.0222 402.0000,200.4444 422.0000,214.4000 442.0000,207.0667" data-guide="scot_paper" stroke="#1d465c" />
+        </g>
+        <polygon points="342.0000,155.9556 345.8000,162.5556 338.2000,162.5556" fill="#292929" data-series="scot_public" data-budget="0" data-value="1.3911111111111107" data-source="artifacts/yonsei-dc1/scot-remaining/watchdog/collected/2697517_23.json" data-field="/variants/public/fold_mean_metrics/all/AF">
+          <title>(c) VQAv2, SCoT public, 0: Forgetting ↓ 1.391</title>
+        </polygon>
+        <polygon points="362.0000,177.4222 365.8000,184.0222 358.2000,184.0222" fill="#292929" data-series="scot_public" data-budget="1000" data-value="0.8544444444444458" data-source="artifacts/yonsei-dc1/scot-remaining/watchdog/collected/2697517_16.json" data-field="/variants/public/fold_mean_metrics/all/AF">
+          <title>(c) VQAv2, SCoT public, 1000: Forgetting ↓ 0.854</title>
+        </polygon>
+        <polygon points="382.0000,207.5111 385.8000,214.1111 378.2000,214.1111" fill="#292929" data-series="scot_public" data-budget="2000" data-value="0.10222222222222241" data-source="artifacts/yonsei-dc1/scot-remaining/watchdog/collected/2697517_17.json" data-field="/variants/public/fold_mean_metrics/all/AF">
+          <title>(c) VQAv2, SCoT public, 2000: Forgetting ↓ 0.102</title>
+        </polygon>
+        <polygon points="402.0000,206.9333 405.8000,213.5333 398.2000,213.5333" fill="#292929" data-series="scot_public" data-budget="3000" data-value="0.11666666666666793" data-source="artifacts/yonsei-dc1/scot-remaining/watchdog/collected/2697517_18.json" data-field="/variants/public/fold_mean_metrics/all/AF">
+          <title>(c) VQAv2, SCoT public, 3000: Forgetting ↓ 0.117</title>
+        </polygon>
+        <polygon points="422.0000,199.3778 425.8000,205.9778 418.2000,205.9778" fill="#292929" data-series="scot_public" data-budget="4000" data-value="0.30555555555555475" data-source="artifacts/yonsei-dc1/scot-remaining/watchdog/collected/2697517_19.json" data-field="/variants/public/fold_mean_metrics/all/AF">
+          <title>(c) VQAv2, SCoT public, 4000: Forgetting ↓ 0.306</title>
+        </polygon>
+        <polygon points="442.0000,203.8667 445.8000,210.4667 438.2000,210.4667" fill="#292929" data-series="scot_public" data-budget="5000" data-value="0.19333333333333197" data-source="artifacts/yonsei-dc1/scot-full-standard/full-summary-2671705.json" data-field="/variants/public/metrics/Forget">
+          <title>(c) VQAv2, SCoT public, 5000: Forgetting ↓ 0.193</title>
+        </polygon>
+        <polygon points="342.0000,150.0667 347.0000,155.0667 342.0000,160.0667 337.0000,155.0667" fill="none" stroke="#1d465c" stroke-width="1.45" data-series="scot_paper" data-budget="0" data-value="1.5233333333333323" data-source="artifacts/yonsei-dc1/scot-remaining/watchdog/collected/2697517_23.json" data-field="/variants/paper/fold_mean_metrics/all/AF">
+          <title>(c) VQAv2, SCoT paper, 0: Forgetting ↓ 1.523</title>
+        </polygon>
+        <polygon points="362.0000,186.9556 367.0000,191.9556 362.0000,196.9556 357.0000,191.9556" fill="none" stroke="#1d465c" stroke-width="1.45" data-series="scot_paper" data-budget="1000" data-value="0.6011111111111123" data-source="artifacts/yonsei-dc1/scot-remaining/watchdog/collected/2697517_16.json" data-field="/variants/paper/fold_mean_metrics/all/AF">
+          <title>(c) VQAv2, SCoT paper, 1000: Forgetting ↓ 0.601</title>
+        </polygon>
+        <polygon points="382.0000,198.0222 387.0000,203.0222 382.0000,208.0222 377.0000,203.0222" fill="none" stroke="#1d465c" stroke-width="1.45" data-series="scot_paper" data-budget="2000" data-value="0.32444444444444426" data-source="artifacts/yonsei-dc1/scot-remaining/watchdog/collected/2697517_17.json" data-field="/variants/paper/fold_mean_metrics/all/AF">
+          <title>(c) VQAv2, SCoT paper, 2000: Forgetting ↓ 0.324</title>
+        </polygon>
+        <polygon points="402.0000,195.4444 407.0000,200.4444 402.0000,205.4444 397.0000,200.4444" fill="none" stroke="#1d465c" stroke-width="1.45" data-series="scot_paper" data-budget="3000" data-value="0.3888888888888881" data-source="artifacts/yonsei-dc1/scot-remaining/watchdog/collected/2697517_18.json" data-field="/variants/paper/fold_mean_metrics/all/AF">
+          <title>(c) VQAv2, SCoT paper, 3000: Forgetting ↓ 0.389</title>
+        </polygon>
+        <polygon points="422.0000,209.4000 427.0000,214.4000 422.0000,219.4000 417.0000,214.4000" fill="none" stroke="#1d465c" stroke-width="1.45" data-series="scot_paper" data-budget="4000" data-value="0.040000000000002305" data-source="artifacts/yonsei-dc1/scot-remaining/watchdog/collected/2697517_19.json" data-field="/variants/paper/fold_mean_metrics/all/AF">
+          <title>(c) VQAv2, SCoT paper, 4000: Forgetting ↓ 0.040</title>
+        </polygon>
+        <polygon points="442.0000,202.0667 447.0000,207.0667 442.0000,212.0667 437.0000,207.0667" fill="none" stroke="#1d465c" stroke-width="1.45" data-series="scot_paper" data-budget="5000" data-value="0.2233333333333347" data-source="artifacts/yonsei-dc1/scot-full-standard/full-summary-2671705.json" data-field="/variants/paper/metrics/Forget">
+          <title>(c) VQAv2, SCoT paper, 5000: Forgetting ↓ 0.223</title>
+        </polygon>
+      </g>
+      <text x="384" y="256" font-size="15">Total replay items</text>
+    </g>
+  </g>
+  <line x1="4" y1="291" x2="300" y2="291" stroke="#b8b8b8" />
+  <circle cx="88.0000" cy="305.0000" r="3.3" fill="white" stroke="#292929" stroke-width="1.6" />
+  <text x="100" y="310" text-anchor="start" font-size="15">Cold top-1</text>
+  <rect x="84.8000" y="321.8000" width="6.4" height="6.4" fill="#1d465c" />
+  <text x="100" y="330" text-anchor="start" font-size="15">Warm top-1</text>
+  <line x1="308" y1="291" x2="452" y2="291" stroke="#b8b8b8" />
+  <polygon points="330.0000,300.6000 333.8000,307.2000 326.2000,307.2000" fill="#292929" />
+  <text x="342" y="310" text-anchor="start" font-size="15">SCoT public</text>
+  <polygon points="330.0000,320.0000 335.0000,325.0000 330.0000,330.0000 325.0000,325.0000" fill="none" stroke="#1d465c" stroke-width="1.45" />
+  <text x="342" y="330" text-anchor="start" font-size="15">SCoT paper</text>
+</svg>

@@ -1,0 +1,76 @@
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+Building Model at GPU 0
+========== Original Joint Encoder ========== 
+Q_task_mem_proto and Q_task_cur_proto
+Some weights of VLT5VQA were not initialized from the model checkpoint at /scratch2/faransansj/ours-improvements-20261120/a/sources/nextqa/models/t5-base and are newly initialized: ['encoder.visual_embedding.obj_order_embedding.weight', 'encoder.visual_embedding.feat_embedding.0.bias', 'encoder.visual_embedding.absolute_vis_pos_embedding.0.weight', 'encoder.visual_embedding.img_order_embedding.weight', 'encoder.visual_embedding.absolute_vis_pos_embedding.1.weight', 'encoder.visual_embedding.absolute_vis_pos_embedding.0.bias', 'encoder.visual_embedding.feat_embedding.1.weight', 'encoder.visual_embedding.feat_embedding.0.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Model Launching at GPU 0
+It took 0.4s
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+CW    # all sentences: 3333
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+TN    # all sentences: 1399
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+TC    # all sentences: 1165
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DL    # all sentences: 482
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DB    # all sentences: 495
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DC    # all sentences: 365
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DO    # all sentences: 672
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+CH    # all sentences: 1174
+/scratch2/faransansj/scot-continuation-20261103/venv-nextqa-20261104/lib/python3.10/site-packages/transformers/modeling_utils.py:884: FutureWarning: The `device` argument is deprecated and will be removed in v5 of Transformers.
+  warnings.warn(
+/scratch2/faransansj/scot-continuation-20261103/venv-nextqa-20261104/lib/python3.10/site-packages/transformers/generation/utils.py:1353: UserWarning: Using `max_length`'s default (20) to control the generation length. This behaviour is deprecated and will be removed from the config in v5 of Transformers -- we recommend using `max_new_tokens` to control the maximum length of the generation.
+  warnings.warn(
+/scratch2/faransansj/scot-continuation-20261103/venv-nextqa-20261104/lib/python3.10/site-packages/transformers/generation/utils.py:2392: UserWarning: Specified kernel cache directory could not be created! This disables kernel caching. Specified directory is /scratch2/faransansj/paper-efficiency-20261123.DH3F6C/A-NQA-STD-warm/runtime-cache/xdg_cache_home/torch/kernels. This warning will appear only once per process. (Triggered internally at ../aten/src/ATen/native/cuda/jit_utils.cpp:1442.)
+  next_tokens.tile(eos_token_id_tensor.shape[0], 1).ne(eos_token_id_tensor.unsqueeze(1)).prod(dim=0)
+EFFICIENCY_COMPLETE A-NQA-STD warm

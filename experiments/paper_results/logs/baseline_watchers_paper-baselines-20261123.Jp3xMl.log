@@ -1,0 +1,10 @@
+2857471 standard
+2857472 accounting-recovery
+ER-nextqa-std/setup.json
+Vanilla-vqav2-std/setup.json
+ER-vqav2-std/setup.json
+Vanilla-nextqa-std/setup.json
+2857415|pb-ER-nextqa-std|RUNNING|1:20|node06
+2857413|pb-Vanilla-nextqa-std|RUNNING|1:51|node02
+2857414|pb-ER-vqav2-std|RUNNING|1:51|node01
+2857412|pb-Vanilla-vqav2-std|RUNNING|2:22|node23

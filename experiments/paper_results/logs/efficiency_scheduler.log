@@ -1,0 +1,18 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Scheduler accounting query (historical training and calibration jobs)
+2026-11-23T19:02:03,785942922+09:00
+sacct: error: slurm_persist_conn_open_without_init: failed to open persistent connection to host:localhost:6819: Connection refused
+sacct: error: Sending PersistInit msg: Connection refused
+sacct: error: Problem talking to the database: Connection refused
+slurm_load_jobs error: Invalid job id specified
+slurm_load_jobs error: Invalid job id specified
+Dedicated probe jobs
+JOBID PARTITION STATE TIME NODELIST(REASON)
+2857405 base_suma_rtx3090,dell_rtx3090 PENDING 0:00 (Priority)
+2857404 base_suma_rtx3090,dell_rtx3090 PENDING 0:00 (Priority)
+2857403 base_suma_rtx3090,dell_rtx3090 PENDING 0:00 (Priority)
+2857402 base_suma_rtx3090,dell_rtx3090 PENDING 0:00 (Priority)
+2857401 base_suma_rtx3090,dell_rtx3090 PENDING 0:00 (Priority)
+2857400 base_suma_rtx3090,dell_rtx3090 PENDING 0:00 (Priority)

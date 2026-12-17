@@ -1,0 +1,105 @@
+{
+  "dataset": "vqav2",
+  "method": "ER",
+  "tasks": [
+    "q_recognition",
+    "q_location",
+    "q_judge",
+    "q_commonsense",
+    "q_count",
+    "q_action",
+    "q_color",
+    "q_type",
+    "q_subcategory",
+    "q_causal"
+  ],
+  "matrix": {
+    "q_recognition": {
+      "q_recognition": 35.58
+    },
+    "q_location": {
+      "q_recognition": 34.35,
+      "q_location": 33.36
+    },
+    "q_judge": {
+      "q_recognition": 27.41,
+      "q_location": 27.95,
+      "q_judge": 72.63
+    },
+    "q_commonsense": {
+      "q_recognition": 28.81,
+      "q_location": 30.79,
+      "q_judge": 72.16,
+      "q_commonsense": 69.81
+    },
+    "q_count": {
+      "q_recognition": 28.34,
+      "q_location": 31.7,
+      "q_judge": 71.47,
+      "q_commonsense": 68.45,
+      "q_count": 41.38
+    },
+    "q_action": {
+      "q_recognition": 30.19,
+      "q_location": 30.25,
+      "q_judge": 72.87,
+      "q_commonsense": 70.01,
+      "q_count": 38.88,
+      "q_action": 62.97
+    },
+    "q_color": {
+      "q_recognition": 28.12,
+      "q_location": 28.72,
+      "q_judge": 71.45,
+      "q_commonsense": 69.07,
+      "q_count": 37.15,
+      "q_action": 58.57,
+      "q_color": 55.16
+    },
+    "q_type": {
+      "q_recognition": 32.34,
+      "q_location": 29.15,
+      "q_judge": 71.57,
+      "q_commonsense": 68.91,
+      "q_count": 37.19,
+      "q_action": 60.9,
+      "q_color": 50.62,
+      "q_type": 41.41
+    },
+    "q_subcategory": {
+      "q_recognition": 31.57,
+      "q_location": 31.57,
+      "q_judge": 71.22,
+      "q_commonsense": 69.51,
+      "q_count": 37.78,
+      "q_action": 59.67,
+      "q_color": 48.1,
+      "q_type": 40.06,
+      "q_subcategory": 53.29
+    },
+    "q_causal": {
+      "q_recognition": 32.05,
+      "q_location": 31.41,
+      "q_judge": 70.96,
+      "q_commonsense": 69.71,
+      "q_count": 35.16,
+      "q_action": 61.0,
+      "q_color": 48.06,
+      "q_type": 39.61,
+      "q_subcategory": 52.59,
+      "q_causal": 15.8
+    }
+  },
+  "subset": "all",
+  "fold": "G1",
+  "seed": 66666,
+  "provenance": {
+    "source": "experiments/paper_results/logs/baseline_archive/paper-baselines-20261123.Jp3xMl/runs/ER-vqav2-G1/complete.json",
+    "sha256": "823e96c05630e18f2b0f2b9bd4fa14ee9cfd878162172ec925d649ee6cdd845d",
+    "job": "2857418",
+    "backbone_sha256": "8e8b2a789e026b4fd39cd8c324ef76d7b20139cf8901ded31feb75bebe136a83",
+    "initial_state_sha256": "b82b07597bd46a91946185829d51cd203c7184ab41d14325728cd3be9e24dc0d",
+    "raw_certificate": "experiments/paper_results/logs/baseline_archive/paper-baselines-20261123.Jp3xMl/certificate-ER-vqav2-G1.json",
+    "note": "Controlled Protocol A port; native full-weight optimization and dropout vs frozen Ours; ER separately updates on replay."
+  }
+}

@@ -1,0 +1,38 @@
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{llllrrrp{.21\linewidth}}
+\caption{Task-order robustness: original and reversed acquisition sequences.}\label{tab:supp-table5-task-order}\\
+\toprule Dataset & Method / init. & Decoder & Order & AP $\uparrow$ & Forget $\downarrow$ & Diag. AF $\downarrow$ & Evidence \\ \midrule
+\endfirsthead
+\toprule Dataset & Method / init. & Decoder & Order & AP $\uparrow$ & Forget $\downarrow$ & Diag. AF $\downarrow$ & Evidence \\ \midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\midrule\multicolumn{8}{l}{\textbf{Measured: pretrained VL-T5}} \\*
+VQAv2 & cold & top-1 & forward & 40.112 & 0.336 & --- & certified \\
+VQAv2 & cold & cal. top-2 & forward & 40.633 & 0.299 & --- & certified \\
+VQAv2 & cold & top-1 & reverse & 40.004 & 0.217 & --- & certified top-1 \\
+VQAv2 & cold & cal. top-2 & reverse & --- & --- & --- & failed: RuntimeError: Require exactly one BF16-capable allocated GPU \\
+VQAv2 & warm & top-1 & forward & 45.800 & 0.148 & --- & certified \\
+VQAv2 & warm & cal. top-2 & forward & 46.145 & 0.028 & --- & certified \\
+VQAv2 & warm & top-1 & reverse & 44.055 & -0.073 & --- & certified top-1 \\
+VQAv2 & warm & cal. top-2 & reverse & --- & --- & --- & failed: RuntimeError: Require exactly one BF16-capable allocated GPU \\
+NExT-QA & cold & top-1 & forward & 19.962 & 0.542 & --- & certified \\
+NExT-QA & cold & cal. top-2 & forward & 21.015 & 0.638 & --- & certified \\
+NExT-QA & cold & top-1 & reverse & 9.979 & 0.175 & --- & certified top-1 \\
+NExT-QA & cold & cal. top-2 & reverse & --- & --- & --- & failed: RuntimeError: Require exactly one BF16-capable allocated GPU \\
+NExT-QA & warm & top-1 & forward & 34.476 & 0.282 & --- & certified \\
+NExT-QA & warm & cal. top-2 & forward & 34.742 & 0.058 & --- & certified \\
+NExT-QA & warm & top-1 & reverse & --- & --- & --- & failed: RuntimeError: Require exactly one BF16-capable allocated GPU \\
+NExT-QA & warm & cal. top-2 & reverse & --- & --- & --- & failed: RuntimeError: Require exactly one BF16-capable allocated GPU \\
+\midrule\multicolumn{8}{l}{\textbf{Published: CL-MoE Table 4 (LLaVA-7B); SCoT Table 8 (VL-T5)}} \\*
+VQAv2 & CL-MoE & --- & forward & 51.34 & --- & -0.02 & published \\
+VQAv2 & CL-MoE & --- & reverse & 57.08 & --- & -1.44 & published \\
+VQAv2 & VQACL & --- & forward & 43.49 & --- & 9.10 & published \\
+VQAv2 & VQACL & --- & reverse & 50.73 & --- & 4.91 & published \\
+VQAv2 & SCoT & --- & O1 & 42.78 & 0.07 & --- & published \\
+NExT-QA & SCoT & --- & O1 & 32.28 & -1.90 & --- & published \\
+VQAv2 & SCoT & --- & O2 & 42.72 & -0.74 & --- & published \\
+NExT-QA & SCoT & --- & O2 & 32.29 & -0.90 & --- & published \\
+\end{longtable}
+\noindent For SCoT, O1 is original and O2 reversed. Forget uses the pre-final maximum; CL-MoE AF uses acquisition minus final. The four CL-MoE rows are from v1; the official supplement instead prints reverse CL-MoE AF as $-$1.14 (v1: $-$1.44), with the same AP. Uncertified jobs do not supply scores.\par
+\endgroup

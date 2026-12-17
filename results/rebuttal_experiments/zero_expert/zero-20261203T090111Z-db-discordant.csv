@@ -1,0 +1,290 @@
+panel,fold,group,question_id,question,references_json,primary_ref_type,em_direction,qv_cal_answer,qvo_cal_answer,qv_cal_wups,qvo_cal_wups,qv_minus_qvo_wups,qv_cal_expert,qvo_cal_expert,qv_oracle_answer,qvo_oracle_answer,qv_oracle_em,qvo_oracle_em,same_loss_seen_folds
+novel,G0,G0,2916577028_7,is the man in blue able to react in time on the last hit of ball by the guy in green at the end,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,0
+novel,G0,G0,4129080039_2,do the parrots have a squeeze or spacious area to live and fly in,"[""squeeze""]",non-yes/no,qv_only,squeeze,spacious,1.0,0.15384615384615385,0.8461538461538461,DB,DB,squeeze,spacious,True,False,2
+novel,G0,G0,4220559457_10,is the pillow too big for the dog to handle,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+novel,G0,G0,4630037573_1,is the lady learning or professional in playing golf,"[""learning""]",non-yes/no,qv_only,learning,professional,1.0,0.15384615384615385,0.8461538461538461,DB,DB,learning,professional,True,False,0
+novel,G0,G0,8340480194_1,is the black dog able to bite off the stick at the start of the video,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+novel,G1,G1,10905462446_6,are the players walking in an orderly fashion or disorderly fashion,"[""orderly""]",non-yes/no,qv_only,orderly,disorderly,1.0,0.16666666666666666,0.8333333333333334,DB,DB,orderly,disorderly,True,False,2
+novel,G1,G1,2932961019_1,is the cat pet or street cat,"[""pet""]",non-yes/no,qv_only,pet,cat,1.0,0.6363636363636364,0.36363636363636365,DB,DB,pet,cat,True,False,1
+novel,G2,G2,4758751564_3,was it fair for the red boat to seem to be travelling a longer distance on the outer route,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+novel,G2,G2,4758751564_4,does this look more like a competition or recreation,"[""competition""]",non-yes/no,qv_only,competition,recreation,1.0,0.3333333333333333,0.6666666666666667,DB,DB,competition,recreation,True,False,0
+novel,G2,G2,9036651505_1,did the man with blue jacket fall off the slide,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+novel,G3,G3,12078592673_3,did the boy in black put enough ketchup on his pizza at first,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,0
+novel,G3,G3,2528769674_0,is the kid skilled at walking,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,0
+novel,G3,G3,2621535368_9,was the baby wearing a bib when playing,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+novel,G3,G3,3492285627_8,does the baby eat a lot of food at one go,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+novel,G3,G3,6271388004_4,are the leopards domesticated or wild,"[""domesticated""]",non-yes/no,qv_only,domesticated,wild,1.0,0.2,0.8,DB,DB,domesticated,wild,True,False,0
+novel,G3,G3,6851952624_1,are the men performing on stage in front of a crowd or just rehearsing,"[""performing""]",non-yes/no,qv_only,performing,yes,1.0,0.23529411764705882,0.7647058823529411,DB,DB,performing,yes,True,False,0
+novel,G3,G3,7161543663_9,do the men sit down,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,3
+novel,G3,G3,7693297646_9,was the baby wearing a purple shirt,"[""yes""]",yes,qv_only,yes,no,1.0,0.21052631578947367,0.7894736842105263,DB,DB,yes,no,True,False,0
+novel,G3,G3,8746344569_1,are these people conducting an experiment or setting something,"[""experiment""]",non-yes/no,qv_only,experiment,setting,1.0,0.10526315789473684,0.8947368421052632,DB,DB,experiment,setting,True,False,1
+novel,G4,G4,3255908815_2,does the boy drink water from the bottle in the middle,"[""yes""]",yes,qv_only,yes,no,1.0,0.21052631578947367,0.7894736842105263,DB,DB,yes,no,True,False,0
+novel,G4,G4,3381752581_5,was the cat wearing a collar when climbing down from the fridge,"[""yes""]",yes,qv_only,yes,no,1.0,0.21052631578947367,0.7894736842105263,DB,DB,yes,no,True,False,0
+novel,G4,G4,3701219945_2,was the car moving fast or slow,"[""slow""]",non-yes/no,qv_only,slow,fast,1.0,0.125,0.875,DB,DB,slow,fast,True,False,1
+novel,G4,G4,3819750158_5,is the kid old enough to walk on his own,"[""yes""]",yes,qv_only,yes,no,1.0,0.21052631578947367,0.7894736842105263,DB,DB,yes,no,True,False,2
+novel,G4,G4,4213031701_1,is the baby experienced in playing the piano,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+novel,G4,G4,4326843514_6,is the lady holding the baby in the same position the entire time,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,0
+novel,G4,G4,5159941010_2,are the dogs gentle or aggressive,"[""aggressive""]",non-yes/no,qv_only,aggressive,gentle,1.0,0.3333333333333333,0.6666666666666667,DB,DB,aggressive,gentle,True,False,1
+novel,G4,G4,5929534589_7,does it looks like a dangerous activity,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,0
+novel,G4,G4,7486609038_3,is the baby bored waiting in the chair,"[""yes""]",yes,qv_only,yes,no,1.0,0.21052631578947367,0.7894736842105263,DB,DB,yes,no,True,False,1
+novel,G4,G4,8224490794_1,was the baby wearing a bib when biting the finger,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+novel,G0,G0,6246539463_2,are the birds in the wood playing or eating food,"[""playing""]",non-yes/no,qvo_only,eating,playing,0.1111111111111111,1.0,-0.8888888888888888,DB,DB,eating,playing,False,True,2
+novel,G1,G1,10305881544_7,was there another baby pushing the pram,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,1
+novel,G1,G1,2685930614_0,the lady in white apron is touching the food with her bare hands does she find it hot,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,1
+novel,G2,G2,8044317011_4,did the man continue to wear his helmet the entire time he was fighting with the waves,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+novel,G3,G3,10483027904_7,was the boy wearing a hat while playing with the toy,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,1
+novel,G3,G3,2458544634_3,is the duck swimming or resting in the middle of the lake,"[""resting""]",non-yes/no,qvo_only,swimming,resting,0.14285714285714285,1.0,-0.8571428571428572,DB,DB,swimming,resting,False,True,1
+novel,G3,G3,2906873825_2,is the percussion playing the melody or accompaniment of the performance,"[""accompaniment""]",non-yes/no,qvo_only,melody,accompaniment,0.3333333333333333,1.0,-0.6666666666666667,DB,DB,melody,accompaniment,False,True,1
+novel,G3,G3,3122140249_5,does the woman spill the cake as she cuts it,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+novel,G3,G3,3711174274_11,is the balloon the only thing the girl is playing with in the office,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+novel,G3,G3,6134687264_8,is the child good at crawling,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+novel,G3,G3,7534825518_6,is the boy already good at riding bike,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+novel,G4,G4,2513624400_9,did the lady take out her mask in the video,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,1
+novel,G4,G4,2597214137_3,is the baby paying a lot of attention to the toy telephone,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,1
+novel,G4,G4,3028133743_5,is the water deep,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,2
+novel,G4,G4,3426605205_0,does the baby successfully feed himself during his first attempt,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,1
+novel,G4,G4,3632915314_3,did the driver look happy with the muddy sides of the car,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,1
+novel,G4,G4,3701219945_1,is it safe for the man not wearing shirt sit on the roof of the car,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,1
+novel,G4,G4,3735590728_3,is the baby old enough to converse,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+novel,G4,G4,3896532533_6,is this happening at home or at public area,"[""public area""]",non-yes/no,qvo_only,public,public area,0.18181818181818182,1.0,-0.8181818181818181,DB,DB,public,public area,False,True,0
+novel,G4,G4,4553916256_6,was the baby holding on to the pacifer the entire time he was playing,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+novel,G4,G4,4830393131_10,was the boy wearing shoes when he played with the dog,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,2
+novel,G4,G4,6974250690_3,can the baby stand by himself without assistace,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,3
+novel,G4,G4,7431356800_8,does the baby cry,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+novel,G4,G4,8787155053_4,does the person show affection by rubbing the baby s back,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+seen,G0,G3,10483027904_7,was the boy wearing a hat while playing with the toy,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G0,G3,10864382765_4,is the girl strong enough to hold the ball,"[""yes""]",yes,qv_only,yes,no,1.0,0.21052631578947367,0.7894736842105263,DB,DB,yes,no,True,False,1
+seen,G0,G1,10905462446_6,are the players walking in an orderly fashion or disorderly fashion,"[""orderly""]",non-yes/no,qv_only,orderly,disorderly,1.0,0.16666666666666666,0.8333333333333334,DB,DB,orderly,disorderly,True,False,2
+seen,G0,G3,2399811629_7,did the man in white walk down the stairs,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,4
+seen,G0,G3,2669597217_1,is the guy in red afraid of the baby shark that he is holding,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G0,G1,2685930614_0,the lady in white apron is touching the food with her bare hands does she find it hot,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G0,G1,2703151976_3,is the audience attentive or distacted towards the speech,"[""attentive""]",non-yes/no,qv_only,attentive,distacted,1.0,0.0,1.0,DB,DB,attentive,distacted,True,False,1
+seen,G0,G1,2932961019_1,is the cat pet or street cat,"[""pet""]",non-yes/no,qv_only,pet,street cat,1.0,0.2994652406417112,0.7005347593582888,DB,DB,pet,street cat,True,False,1
+seen,G0,G1,3003152116_2,was the boy wearing a hat when the cat was on him,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G0,G4,3028133743_5,is the water deep,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G0,G4,3426605205_0,does the baby successfully feed himself during his first attempt,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G0,G3,3492285627_8,does the baby eat a lot of food at one go,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G0,G4,3632915314_3,did the driver look happy with the muddy sides of the car,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G0,G4,3819750158_5,is the kid old enough to walk on his own,"[""yes""]",yes,qv_only,yes,no,1.0,0.21052631578947367,0.7894736842105263,DB,DB,yes,no,True,False,2
+seen,G0,G3,3859630486_8,is the beach crowded,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G0,G2,4188739935_10,was the boy wearing a helmet when riding the toy motorcycle,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G0,G4,4553916256_9,was the baby engaged when playing with the ball,"[""yes""]",yes,qv_only,yes,no,1.0,0.21052631578947367,0.7894736842105263,DB,DB,yes,no,True,False,1
+seen,G0,G4,4696626424_3,is the baby excited or distracted when playing with the toys in front of him,"[""distracted""]",non-yes/no,qv_only,distracted,excited,1.0,0.4444444444444444,0.5555555555555556,DB,DB,distracted,excited,True,False,1
+seen,G0,G2,4758751564_3,was it fair for the red boat to seem to be travelling a longer distance on the outer route,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G0,G4,4830393131_10,was the boy wearing shoes when he played with the dog,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G0,G4,5159941010_2,are the dogs gentle or aggressive,"[""aggressive""]",non-yes/no,qv_only,aggressive,gentle,1.0,0.3333333333333333,0.6666666666666667,DB,DB,aggressive,gentle,True,False,1
+seen,G0,G4,5815171094_1,is this a safe job the two man,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G0,G3,6468507251_2,did the lady kiss the boy,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G0,G4,6974250690_3,can the baby stand by himself without assistace,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,3
+seen,G0,G3,7080108581_8,did they finish painting the table,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G0,G3,7161543663_9,do the men sit down,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,3
+seen,G0,G4,7198714574_6,do the three people sit down,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,3
+seen,G0,G1,7564333634_7,were the people wearing the same pants when moving,"[""yes""]",yes,qv_only,yes,no,1.0,0.21052631578947367,0.7894736842105263,DB,DB,yes,no,True,False,1
+seen,G0,G3,7706765754_9,is the pool crowded with people,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G0,G2,9036651505_1,did the man with blue jacket fall off the slide,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G0,G4,9231896269_3,is the child able to make meaningful conversation at this age,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G0,G4,9528960175_5,was the child wearing a hat when he was trying to hold the cup,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G1,G0,10400848434_4,can the pink shirt girl hold the bucket properly without help,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G1,G3,2399811629_7,did the man in white walk down the stairs,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,4
+seen,G1,G3,2458544634_3,is the duck swimming or resting in the middle of the lake,"[""resting""]",non-yes/no,qv_only,resting,swimming,1.0,0.14285714285714285,0.8571428571428572,DB,DB,resting,swimming,True,False,1
+seen,G1,G4,2513624400_9,did the lady take out her mask in the video,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G1,G4,2597214137_3,is the baby paying a lot of attention to the toy telephone,"[""yes""]",yes,qv_only,yes,no,1.0,0.21052631578947367,0.7894736842105263,DB,DB,yes,no,True,False,1
+seen,G1,G4,3357799819_0,can the baby move by himself without assistance,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G1,G3,3409616405_2,can the ducks fly very high,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G1,G3,3425596660_5,is the bald man having a serious or causal conversation,"[""causal""]",non-yes/no,qv_only,causal,serious,1.0,0.5,0.5,DB,DB,causal,serious,True,False,2
+seen,G1,G0,3557601110_4,is it safe for the man to ride the bike o such slim bridge,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G1,G4,3701219945_1,is it safe for the man not wearing shirt sit on the roof of the car,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G1,G4,3819750158_5,is the kid old enough to walk on his own,"[""yes""]",yes,qv_only,yes,no,1.0,0.21052631578947367,0.7894736842105263,DB,DB,yes,no,True,False,2
+seen,G1,G4,4213031701_1,is the baby experienced in playing the piano,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G1,G0,4220621763_4,does the woman unwrap the thing on her hand gently or aggressively at the end of the video,"[""gently""]",non-yes/no,qv_only,gently,aggressively,1.0,0.5,0.5,DB,DB,gently,aggressively,True,False,1
+seen,G1,G4,4925554355_6,was the road they were walking on paved,"[""yes""]",yes,qv_only,yes,no,1.0,0.21052631578947367,0.7894736842105263,DB,DB,yes,no,True,False,1
+seen,G1,G3,4968786437_4,was the boy wearing a hat when playing with the car,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G1,G0,6091663460_8,is the man practising or playing,"[""practicing""]",non-yes/no,qv_only,practicing,playing,1.0,0.14285714285714285,0.8571428571428572,DB,DB,practicing,playing,True,False,1
+seen,G1,G3,6468507251_2,did the lady kiss the boy,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G1,G4,6974250690_3,can the baby stand by himself without assistace,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,3
+seen,G1,G2,8044317011_5,did the man s continuous paddling help him get out of the waves,"[""no""]",no,qv_only,no,paddle,1.0,0.1,0.9,TN,CH,no,no,True,True,1
+seen,G1,G3,8277579351_2,did the big dog want to share the white toy in his mouth at the start,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G1,G3,8746344569_1,are these people conducting an experiment or setting something,"[""experiment""]",non-yes/no,qv_only,experiment,setting something,1.0,0.10526315789473684,0.8947368421052632,DB,DB,experiment,setting something,True,False,1
+seen,G1,G3,9046447320_9,are they having a serious or casual conversation,"[""casual""]",non-yes/no,qv_only,casual,serious,1.0,0.5,0.5,DB,DB,casual,serious,True,False,1
+seen,G2,G3,2399811629_7,did the man in white walk down the stairs,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,4
+seen,G2,G3,2440996945_0,was was the child smiling in the video,"[""yes""]",yes,qv_only,yes,no,1.0,0.21052631578947367,0.7894736842105263,DB,DB,yes,no,True,False,1
+seen,G2,G1,2449442559_5,did the woman who used the wheel tie her hair while spinning the wheel,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G2,G3,2621535368_9,was the baby wearing a bib when playing,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G2,G3,2669597217_1,is the guy in red afraid of the baby shark that he is holding,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G2,G3,2906873825_2,is the percussion playing the melody or accompaniment of the performance,"[""accompaniment""]",non-yes/no,qv_only,accompaniment,playing,1.0,0.42105263157894735,0.5789473684210527,DB,DB,accompaniment,playing,True,False,1
+seen,G2,G1,3003152116_2,was the boy wearing a hat when the cat was on him,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G2,G4,3028133743_5,is the water deep,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G2,G3,3141642801_3,are the people excited or bored,"[""excited""]",non-yes/no,qv_only,excited,bored,1.0,0.3333333333333333,0.6666666666666667,DB,DB,excited,bored,True,False,1
+seen,G2,G3,3409616405_2,can the ducks fly very high,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G2,G3,3425596660_5,is the bald man having a serious or causal conversation,"[""causal""]",non-yes/no,qv_only,causal,serious,1.0,0.5,0.5,DB,DB,causal,serious,True,False,2
+seen,G2,G3,3492285627_8,does the baby eat a lot of food at one go,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G2,G3,4032969415_7,are the men performing or practising,"[""performing""]",non-yes/no,qv_only,performing,practicing,1.0,0.2,0.8,DB,DB,performing,practicing,True,False,1
+seen,G2,G0,4129080039_2,do the parrots have a squeeze or spacious area to live and fly in,"[""squeeze""]",non-yes/no,qv_only,squeeze,no,1.0,0.5263157894736842,0.4736842105263158,DB,DB,squeeze,no,True,False,2
+seen,G2,G3,4260983848_4,is the house neat or messy,"[""messy""]",non-yes/no,qv_only,messy,neat,1.0,0.5,0.5,DB,DB,messy,neat,True,False,1
+seen,G2,G0,4684348177_2,is this a pet cat or street cat,"[""pet cat""]",non-yes/no,qv_only,pet cat,pet,1.0,0.6363636363636364,0.36363636363636365,DB,DB,pet cat,pet,True,False,1
+seen,G2,G4,4830393131_10,was the boy wearing shoes when he played with the dog,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G2,G4,4980235136_3,are these public transport or private buses,"[""public""]",non-yes/no,qv_only,public,public transport,1.0,0.16666666666666666,0.8333333333333334,DB,DB,public,public transport,True,False,1
+seen,G2,G1,5415466680_1,are the women performing or practising,"[""performing""]",non-yes/no,qv_only,performing,practicing,1.0,0.2,0.8,DB,DB,performing,practicing,True,False,1
+seen,G2,G0,6246539463_2,are the birds in the wood playing or eating food,"[""playing""]",non-yes/no,qv_only,playing,eating,1.0,0.1111111111111111,0.8888888888888888,DB,DB,playing,eating,True,False,2
+seen,G2,G3,6689569583_6,was the baby at home or outside,"[""home""]",non-yes/no,qv_only,home,outside,1.0,0.5333333333333333,0.4666666666666667,DB,DB,home,outside,True,False,1
+seen,G2,G3,7080108581_8,did they finish painting the table,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G2,G3,7161543663_9,do the men sit down,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,3
+seen,G2,G4,7198714574_6,do the three people sit down,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,3
+seen,G2,G4,7486609038_3,is the baby bored waiting in the chair,"[""yes""]",yes,qv_only,yes,no,1.0,0.21052631578947367,0.7894736842105263,DB,DB,yes,no,True,False,1
+seen,G2,G3,7706765754_5,is the swimmer in the pool skilled in swimming,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G2,G3,8069728449_4,does it look easy for a non skilled person,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G2,G4,8224490794_1,was the baby wearing a bib when biting the finger,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G2,G3,8277579351_2,did the big dog want to share the white toy in his mouth at the start,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G2,G0,8340480194_1,is the black dog able to bite off the stick at the start of the video,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G2,G4,9528960175_5,was the child wearing a hat when he was trying to hold the cup,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G2,G4,9663613477_2,is the dog very active or tired,"[""active""]",non-yes/no,qv_only,active,tired,1.0,0.15384615384615385,0.8461538461538461,DB,DB,active,tired,True,False,1
+seen,G3,G1,10305881544_7,was there another baby pushing the pram,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G3,G2,2479343168_2,was the man in black wearing a cap when talking to the man in shades,"[""yes""]",yes,qv_only,yes,no,1.0,0.21052631578947367,0.7894736842105263,DB,DB,yes,no,True,False,1
+seen,G3,G4,2597214137_8,is the baby able to converse meaningfully at this age,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G3,G4,2925748611_1,did the person fail or pass in sending the picture over to the internet for the first time,"[""pass""]",non-yes/no,qv_only,pass,fail,1.0,0.18181818181818182,0.8181818181818181,DB,DB,pass,fail,True,False,1
+seen,G3,G0,3557601110_4,is it safe for the man to ride the bike o such slim bridge,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G3,G4,3701219945_2,was the car moving fast or slow,"[""slow""]",non-yes/no,qv_only,slow,fast,1.0,0.125,0.875,DB,DB,slow,fast,True,False,1
+seen,G3,G2,3900682951_5,is there any response from these people when the red kayak comes out from behind the rocks,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G3,G0,4129080039_2,do the parrots have a squeeze or spacious area to live and fly in,"[""squeeze""]",non-yes/no,qv_only,squeeze,no,1.0,0.5263157894736842,0.4736842105263158,DB,DB,squeeze,no,True,False,2
+seen,G3,G4,4213031701_1,is the baby experienced in playing the piano,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G3,G0,4220559457_10,is the pillow too big for the dog to handle,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G3,G4,4289404873_4,was the man who carried the big bag wearing a hat when hiking,"[""yes""]",yes,qv_only,yes,no,1.0,0.21052631578947367,0.7894736842105263,DB,DB,yes,no,True,False,1
+seen,G3,G4,4474292288_4,is the baby proficient in swimming,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G3,G0,4740545679_0,is the man geared in any safety equipment when skateboarding,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G3,G1,4997304873_5,were the men wearing hats while posing,"[""yes""]",yes,qv_only,yes,no,1.0,0.21052631578947367,0.7894736842105263,DB,DB,yes,no,True,False,2
+seen,G3,G1,5600915537_8,does the other person at the back ski down,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G3,G0,5780852028_5,were the two cyclist wearing caps when cycling,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G3,G4,5807908661_0,does the baby know how to hold the fork properly,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G3,G0,6246539463_2,are the birds in the wood playing or eating food,"[""playing""]",non-yes/no,qv_only,playing,eating,1.0,0.1111111111111111,0.8888888888888888,DB,DB,playing,eating,True,False,2
+seen,G3,G4,6885309190_5,did the baby play with the toys in front of him throughout the video,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G3,G4,6974250690_3,can the baby stand by himself without assistace,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,3
+seen,G3,G4,7163754671_5,do the dogs fight,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G3,G4,7198714574_6,do the three people sit down,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,3
+seen,G3,G1,7390196932_8,do they crocodiles attack each other,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G3,G1,7564333634_1,are the actions of the people fast or slow,"[""slow""]",non-yes/no,qv_only,slow,fast,1.0,0.125,0.875,DB,DB,slow,fast,True,False,1
+seen,G3,G4,7964565242_0,looking at the water flow was the water a heavy flow,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G3,G4,8224490794_1,was the baby wearing a bib when biting the finger,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G3,G0,8340480194_1,is the black dog able to bite off the stick at the start of the video,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G4,G1,10905462446_6,are the players walking in an orderly fashion or disorderly fashion,"[""orderly""]",non-yes/no,qv_only,orderly,disorderly,1.0,0.16666666666666666,0.8333333333333334,DB,DB,orderly,disorderly,True,False,2
+seen,G4,G3,11444414803_0,does the boy proficient in playing the piano,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G4,G3,2399811629_7,did the man in white walk down the stairs,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,4
+seen,G4,G3,2517097455_12,is the boy active,"[""yes""]",yes,qv_only,yes,no,1.0,0.21052631578947367,0.7894736842105263,DB,DB,yes,no,True,False,1
+seen,G4,G3,2589833495_4,is the man performing or practising,"[""performing""]",non-yes/no,qv_only,performing,practicing,1.0,0.2,0.8,DB,DB,performing,practicing,True,False,1
+seen,G4,G2,2639225467_9,is the man in red skilled in using the whip,"[""yes""]",yes,qv_only,yes,no,1.0,0.21052631578947367,0.7894736842105263,DB,DB,yes,no,True,False,1
+seen,G4,G2,3308258691_6,does this piano need people to play on it,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G4,G0,3453301125_1,is the girl experienced in riding the bicycle,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G4,G3,4203080888_10,did the girl watch television,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G4,G0,4273509832_1,is the parrot wild or well trained,"[""well trained""]",non-yes/no,qv_only,well trained,trained,1.0,0.13333333333333333,0.8666666666666667,DB,DB,well trained,trained,True,False,1
+seen,G4,G3,4775972536_4,are the babies bored or having fun with each other,"[""having fun""]",non-yes/no,qv_only,having fun,happy,1.0,0.18181818181818182,0.8181818181818181,DB,DB,having fun,happy,True,False,1
+seen,G4,G1,4997304873_5,were the men wearing hats while posing,"[""yes""]",yes,qv_only,yes,no,1.0,0.21052631578947367,0.7894736842105263,DB,DB,yes,no,True,False,2
+seen,G4,G2,5278952446_1,is the baby afraid of the dog,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G4,G1,5386574125_0,is the imac brand new or secondhanded,"[""brand new""]",non-yes/no,qv_only,brand new,secondhand,1.0,0.1,0.9,DB,DB,brand new,secondhand,True,False,1
+seen,G4,G3,6689569583_7,was the baby wearing a safety helmet when walking,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G4,G3,7161543663_9,do the men sit down,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,3
+seen,G4,G3,8069728449_4,does it look easy for a non skilled person,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G4,G3,8109777832_9,is the girl energetic or shy,"[""energetic""]",non-yes/no,qv_only,energetic,shy,1.0,0.18181818181818182,0.8181818181818181,DB,DB,energetic,shy,True,False,1
+seen,G4,G3,8111513362_2,is the lady trying to throw the baby into the water or just playing with him in the middle of the video,"[""playing""]",non-yes/no,qv_only,playing,playing with him,1.0,1.0,0.0,DB,DB,playing,playing with him,True,False,1
+seen,G4,G3,8666185192_9,is there someone observing the boy,"[""yes""]",yes,qv_only,yes,no,1.0,0.21052631578947367,0.7894736842105263,DB,DB,yes,no,True,False,1
+seen,G4,G2,9036651505_1,did the man with blue jacket fall off the slide,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,2
+seen,G4,G3,9094000959_5,is the girl experienced in working the camera,"[""no""]",no,qv_only,no,yes,1.0,0.21052631578947367,0.7894736842105263,DB,DB,no,yes,True,False,1
+seen,G0,G4,10682218035_1,is the place messy or neat,"[""messy""]",non-yes/no,qvo_only,neat,messy,0.5,1.0,-0.5,DB,DB,neat,messy,False,True,0
+seen,G0,G3,13259212584_2,did the girl feel confident when she read her piece of work,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+seen,G0,G3,2440996945_0,was was the child smiling in the video,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,1
+seen,G0,G4,2597214137_9,is the baby gentle or rough with the toy telephone,"[""gentle""]",non-yes/no,qvo_only,rough,gentle,0.14285714285714285,1.0,-0.8571428571428572,DB,DB,rough,gentle,False,True,0
+seen,G0,G4,2756607919_3,is the kid old enough to converse,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+seen,G0,G3,3122140249_5,does the woman spill the cake as she cuts it,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+seen,G0,G4,3255908815_2,does the boy drink water from the bottle in the middle,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+seen,G0,G3,3492285627_2,is the baby old enough to converse,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+seen,G0,G3,4203080888_10,did the girl watch television,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,1
+seen,G0,G4,4553916256_6,was the baby holding on to the pacifer the entire time he was playing,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+seen,G0,G4,4925554355_6,was the road they were walking on paved,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,1
+seen,G0,G3,5410541521_1,does the skier hold on to his sticks the entire time he is skiing,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+seen,G0,G4,6152708743_3,is the baby able to move by himself without assistance,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+seen,G0,G3,6689569583_6,was the baby at home or outside,"[""home""]",non-yes/no,qvo_only,outside,home,0.5333333333333333,1.0,-0.4666666666666667,DB,DB,outside,home,False,True,1
+seen,G0,G3,6689569583_7,was the baby wearing a safety helmet when walking,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,1
+seen,G0,G4,6885309190_5,did the baby play with the toys in front of him throughout the video,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,1
+seen,G0,G3,7484513326_8,is the way the musican playing the guitar unusual,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+seen,G0,G3,7706765754_5,is the swimmer in the pool skilled in swimming,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,1
+seen,G0,G4,8402613023_9,was the baby wearing a hat when it rolled over,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+seen,G0,G4,8787155053_4,does the person show affection by rubbing the baby s back,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+seen,G1,G3,13259212584_2,did the girl feel confident when she read her piece of work,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+seen,G1,G3,2430157408_4,do the baby on the floor know how to play the xylophone in front of the girl,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+seen,G1,G0,2916577028_1,did the man in green look strong,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+seen,G1,G4,3028133743_5,is the water deep,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,2
+seen,G1,G3,3141642801_3,are the people excited or bored,"[""excited""]",non-yes/no,qvo_only,bored,excited,0.3333333333333333,1.0,-0.6666666666666667,DB,DB,bored,excited,False,True,1
+seen,G1,G4,3381752581_5,was the cat wearing a collar when climbing down from the fridge,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+seen,G1,G4,3896532533_6,is this happening at home or at public area,"[""public area""]",non-yes/no,qvo_only,public,public area,0.18181818181818182,1.0,-0.8181818181818181,DB,DB,public,public area,False,True,0
+seen,G1,G4,4213031701_3,is the baby old enough to play a piece on the piano,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+seen,G1,G0,4220559457_10,is the pillow too big for the dog to handle,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,1
+seen,G1,G4,4830393131_10,was the boy wearing shoes when he played with the dog,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,2
+seen,G1,G4,5159941010_2,are the dogs gentle or aggressive,"[""aggressive""]",non-yes/no,qvo_only,gentle,aggressive,0.3333333333333333,1.0,-0.6666666666666667,DB,DB,gentle,aggressive,False,True,1
+seen,G1,G3,5410541521_1,does the skier hold on to his sticks the entire time he is skiing,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+seen,G1,G4,5929534589_7,does it looks like a dangerous activity,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+seen,G1,G4,6152708743_3,is the baby able to move by himself without assistance,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+seen,G1,G0,6246539463_2,are the birds in the wood playing or eating food,"[""playing""]",non-yes/no,qvo_only,eating,playing,0.1111111111111111,1.0,-0.8888888888888888,DB,DB,eating,playing,False,True,2
+seen,G1,G3,6577341237_4,does the girl looked bored,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+seen,G1,G3,6689569583_6,was the baby at home or outside,"[""home""]",non-yes/no,qvo_only,outside,home,0.5333333333333333,1.0,-0.4666666666666667,DB,DB,outside,home,False,True,1
+seen,G1,G3,6689569583_7,was the baby wearing a safety helmet when walking,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,1
+seen,G1,G3,7173743064_1,is the boy in red helmet skilled in cycling the bicycle,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+seen,G1,G3,7706765754_9,is the pool crowded with people,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,1
+seen,G1,G4,7964565242_0,looking at the water flow was the water a heavy flow,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,1
+seen,G1,G4,8224490794_1,was the baby wearing a bib when biting the finger,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,2
+seen,G1,G4,9528960175_5,was the child wearing a hat when he was trying to hold the cup,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,2
+seen,G2,G1,10843059584_1,is the lady presenting a lighthearted or serious topic,"[""serious""]",non-yes/no,qvo_only,lighthearted,serious,0.5,1.0,-0.5,DB,DB,lighthearted,serious,False,True,0
+seen,G2,G3,13259212584_2,did the girl feel confident when she read her piece of work,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+seen,G2,G4,2513624400_9,did the lady take out her mask in the video,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,1
+seen,G2,G4,2597214137_9,is the baby gentle or rough with the toy telephone,"[""gentle""]",non-yes/no,qvo_only,rough,gentle,0.14285714285714285,1.0,-0.8571428571428572,DB,DB,rough,gentle,False,True,0
+seen,G2,G3,2679006680_3,was the girl wearing shoes when playing with the toy,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+seen,G2,G0,2916577028_1,did the man in green look strong,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+seen,G2,G3,3122140249_5,does the woman spill the cake as she cuts it,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+seen,G2,G0,3453301125_1,is the girl experienced in riding the bicycle,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,1
+seen,G2,G1,3655493767_5,are the players in a competition or in a practice,"[""practice""]",non-yes/no,qvo_only,competition,practice,0.3333333333333333,1.0,-0.6666666666666667,DB,DB,competition,practice,False,True,0
+seen,G2,G4,3747890905_3,can the baby eat by himself without assistance,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+seen,G2,G4,3896532533_6,is this happening at home or at public area,"[""public area""]",non-yes/no,qvo_only,public,public area,0.18181818181818182,1.0,-0.8181818181818181,DB,DB,public,public area,False,True,0
+seen,G2,G4,4925554355_6,was the road they were walking on paved,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,1
+seen,G2,G3,5410541521_1,does the skier hold on to his sticks the entire time he is skiing,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+seen,G2,G1,6128079946_2,are they having serious conversation or having fun,"[""serious""]",non-yes/no,qvo_only,fun,serious,0.18181818181818182,1.0,-0.8181818181818181,DB,DB,fun,serious,False,True,0
+seen,G2,G3,6134687264_8,is the child good at crawling,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+seen,G2,G4,6152708743_3,is the baby able to move by himself without assistance,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+seen,G2,G4,6885309190_5,did the baby play with the toys in front of him throughout the video,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,1
+seen,G2,G4,6974250690_3,can the baby stand by himself without assistace,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,3
+seen,G2,G3,7173743064_1,is the boy in red helmet skilled in cycling the bicycle,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+seen,G2,G4,7431356800_8,does the baby cry,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+seen,G2,G3,7534825518_6,is the boy already good at riding bike,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+seen,G2,G1,7564333634_1,are the actions of the people fast or slow,"[""slow""]",non-yes/no,qvo_only,fast,slow,0.125,1.0,-0.875,DB,DB,fast,slow,False,True,1
+seen,G2,G3,8201826598_8,is the boy focused or distracted while eating the food,"[""focused""]",non-yes/no,qvo_only,distracted,focused,0.2,1.0,-0.8,DB,DB,distracted,focused,False,True,0
+seen,G2,G1,8328369894_2,is the guy in checkered confident in speaking out,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+seen,G2,G3,8666185192_9,is there someone observing the boy,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,1
+seen,G2,G3,9094000959_5,is the girl experienced in working the camera,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,1
+seen,G3,G4,13125896183_1,are the dogs playing or just still in their position,"[""still""]",non-yes/no,qvo_only,playing,still,0.1,1.0,-0.9,DB,DB,playing,still,False,True,0
+seen,G3,G4,2828927371_0,is the baby sleeping in her cradle at the start,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+seen,G3,G1,3003152116_2,was the boy wearing a hat when the cat was on him,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,2
+seen,G3,G0,3081360150_3,is it safe for the human to pick up the snake,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+seen,G3,G4,3255908815_2,does the boy drink water from the bottle in the middle,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+seen,G3,G4,3386238080_4,was the man who carried the phone wearing a brown jacket,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+seen,G3,G4,4213031701_8,is the baby being harsh or gentle towards the piano,"[""harsh""]",non-yes/no,qvo_only,gentle,harsh,0.3333333333333333,1.0,-0.6666666666666667,DB,DB,gentle,harsh,False,True,0
+seen,G3,G0,4220621763_4,does the woman unwrap the thing on her hand gently or aggressively at the end of the video,"[""gently""]",non-yes/no,qvo_only,aggressively,gently,0.5,1.0,-0.5,DB,DB,aggressively,gently,False,True,1
+seen,G3,G4,4293949179_8,are the people indoors or outdoors,"[""indoors""]",non-yes/no,qvo_only,indoor,indoors,0.5,1.0,-0.5,DB,DB,indoor,indoors,False,True,0
+seen,G3,G4,4553916256_9,was the baby engaged when playing with the ball,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,1
+seen,G3,G4,6292691001_2,is it safe for the boy to be running around the house,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+seen,G3,G4,6974250690_2,is the baby bored or entertained by the woman,"[""entertained""]",non-yes/no,qvo_only,bored,entertained,0.2857142857142857,1.0,-0.7142857142857143,DB,DB,bored,entertained,False,True,0
+seen,G3,G4,7431356800_8,does the baby cry,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+seen,G3,G4,7486609038_8,does the baby cry,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+seen,G3,G1,7730642486_2,judging from the video are the cats kept inside a cage,"[""yes""]",yes,qvo_only,no,yes,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,no,yes,False,True,0
+seen,G3,G2,8617869131_7,was the man on the horse wearing a helmet when riding,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+seen,G4,G1,10305881544_7,was there another baby pushing the pram,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,1
+seen,G4,G3,2621535368_9,was the baby wearing a bib when playing,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,1
+seen,G4,G1,3003152116_2,was the boy wearing a hat when the cat was on him,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,2
+seen,G4,G3,3425596660_5,is the bald man having a serious or causal conversation,"[""causal""]",non-yes/no,qvo_only,serious,causal,0.5,1.0,-0.5,DB,DB,serious,causal,False,True,2
+seen,G4,G3,3492285627_2,is the baby old enough to converse,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+seen,G4,G3,4032969415_7,are the men performing or practising,"[""performing""]",non-yes/no,qvo_only,practicing,performing,0.2,1.0,-0.8,DB,DB,practicing,performing,False,True,1
+seen,G4,G2,4188739935_10,was the boy wearing a helmet when riding the toy motorcycle,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,1
+seen,G4,G0,4220559457_10,is the pillow too big for the dog to handle,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,1
+seen,G4,G0,4220621763_4,does the woman unwrap the thing on her hand gently or aggressively at the end of the video,"[""gently""]",non-yes/no,qvo_only,aggressively,gently,0.5,1.0,-0.5,DB,DB,aggressively,gently,False,True,1
+seen,G4,G2,4924794333_4,is the baby old enough to converse,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+seen,G4,G3,6577341237_4,does the girl looked bored,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+seen,G4,G3,7173743064_1,is the boy in red helmet skilled in cycling the bicycle,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+seen,G4,G3,7484513326_8,is the way the musican playing the guitar unusual,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0
+seen,G4,G3,7527437500_6,did the girl or the boy throw the pebble further,"[""boy""]",non-yes/no,qvo_only,no,boy,0.13333333333333333,1.0,-0.8666666666666667,DB,DB,no,boy,False,True,0
+seen,G4,G3,8277579351_3,are the dogs having fun together or are they bored,"[""fun""]",non-yes/no,qvo_only,bored,fun,0.18181818181818182,1.0,-0.8181818181818181,DB,DB,bored,fun,False,True,0
+seen,G4,G3,9134100603_9,does the girl cry,"[""no""]",no,qvo_only,yes,no,0.21052631578947367,1.0,-0.7894736842105263,DB,DB,yes,no,False,True,0

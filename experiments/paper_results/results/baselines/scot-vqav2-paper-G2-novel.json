@@ -1,0 +1,94 @@
+{
+  "dataset": "vqav2",
+  "method": "SCoT (paper)",
+  "tasks": [
+    "q_recognition",
+    "q_location",
+    "q_judge",
+    "q_commonsense",
+    "q_count",
+    "q_action",
+    "q_color",
+    "q_type",
+    "q_subcategory",
+    "q_causal"
+  ],
+  "matrix": {
+    "q_recognition": {},
+    "q_location": {
+      "q_location": 27.73
+    },
+    "q_judge": {
+      "q_location": 30.57,
+      "q_judge": 57.47
+    },
+    "q_commonsense": {
+      "q_location": 32.84,
+      "q_judge": 64.37,
+      "q_commonsense": 72.58
+    },
+    "q_count": {
+      "q_location": 32.84,
+      "q_judge": 69.4,
+      "q_commonsense": 76.01,
+      "q_count": 31.43
+    },
+    "q_action": {
+      "q_location": 32.73,
+      "q_judge": 71.02,
+      "q_commonsense": 76.69,
+      "q_count": 32.02,
+      "q_action": 54.04
+    },
+    "q_color": {
+      "q_location": 32.73,
+      "q_judge": 71.15,
+      "q_commonsense": 72.19,
+      "q_count": 34.51,
+      "q_action": 58.34,
+      "q_color": 51.01
+    },
+    "q_type": {
+      "q_location": 31.7,
+      "q_judge": 71.1,
+      "q_commonsense": 72.53,
+      "q_count": 34.6,
+      "q_action": 58.87,
+      "q_color": 53.31,
+      "q_type": 40.45
+    },
+    "q_subcategory": {
+      "q_location": 31.14,
+      "q_judge": 71.8,
+      "q_commonsense": 75.51,
+      "q_count": 32.3,
+      "q_action": 61.26,
+      "q_color": 54.94,
+      "q_type": 43.7,
+      "q_subcategory": 54.18
+    },
+    "q_causal": {
+      "q_location": 31.02,
+      "q_judge": 71.59,
+      "q_commonsense": 74.94,
+      "q_count": 31.66,
+      "q_action": 60.13,
+      "q_color": 54.12,
+      "q_type": 43.25,
+      "q_subcategory": 53.02,
+      "q_causal": 12.96
+    }
+  },
+  "subset": "novel",
+  "fold": "G2",
+  "seed": 66666,
+  "provenance": {
+    "summary": "artifacts/yonsei-dc1/scot-remaining/composition-full-summary-2684983.json",
+    "source": "experiments/paper_results/results/scot_archive/vqav2-composition-full-2684977-paper-G2/snap/results_matrix_comp.json",
+    "sha256": "e804c9438cbe473467503c1632c34799522d8f015ea710d1cf01d5ae1f649489",
+    "training_provenance_sha256": "61b4ee0c5af6c98207a327d99a697be31d8b9f89e2462935733d8c225020b820",
+    "job": "2684977",
+    "backbone_sha256": "8e8b2a789e026b4fd39cd8c324ef76d7b20139cf8901ded31feb75bebe136a83",
+    "note": "Pretrained-preserving BF16 port; same task order, native score and base; replay/full-weight updates differ."
+  }
+}

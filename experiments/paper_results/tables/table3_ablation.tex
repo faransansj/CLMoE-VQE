@@ -1,0 +1,22 @@
+% Requires booktabs,longtable (and amssymb for the ablation).
+\begingroup\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{longtable}{lcccrrrrrr}
+\caption{Component ablation on a frozen pretrained backbone. Expansion adds one expert per task; warm initialization copies the previous query/value adapters. Calibrated top-2 uses a rule selected on final-stage validation, so earlier stage scores for Forget (F) are retrospective. The last row instead uses an uncalibrated raw sum. Novel AP requires five composition groups (six VQAv2 or seven NExT-QA types); Single LoRA has only one certified group per dataset and is not full-weight Vanilla. One seed per stream; groups are not replicates.}\label{tab:ablation} \\
+\toprule
+ & \multicolumn{3}{c}{Components} & \multicolumn{3}{c}{VQAv2} & \multicolumn{3}{c}{NExT-QA} \\
+Configuration & Expansion & Q/V warm & Cal. top-2 & Std AP$\uparrow$ & Std F$\downarrow$ & Novel AP$\uparrow$ & Std AP$\uparrow$ & Std F$\downarrow$ & Novel AP$\uparrow$ \\
+\midrule\endfirsthead
+\toprule
+ & \multicolumn{3}{c}{Components} & \multicolumn{3}{c}{VQAv2} & \multicolumn{3}{c}{NExT-QA} \\
+Configuration & Expansion & Q/V warm & Cal. top-2 & Std AP$\uparrow$ & Std F$\downarrow$ & Novel AP$\uparrow$ & Std AP$\uparrow$ & Std F$\downarrow$ & Novel AP$\uparrow$ \\
+\midrule\endhead
+Single LoRA & $\times$ & $\times$ & $\times$ & 36.624 & 10.372 & --- & 24.716 & 11.789 & --- \\
+Cold top-1 & $\checkmark$ & $\times$ & $\times$ & 40.112 & 0.336 & 35.570 & 19.962 & 0.542 & 7.712 \\
+Cold cal. top-2 & $\checkmark$ & $\times$ & $\checkmark$ & 40.633 & 0.299 & 36.820 & 21.015 & 0.638 & 9.643 \\
+Warm top-1 & $\checkmark$ & $\checkmark$ & $\times$ & 45.800 & 0.148 & 43.599 & 34.476 & 0.282 & 36.609 \\
+Warm cal. top-2 & $\checkmark$ & $\checkmark$ & $\checkmark$ & 46.145 & 0.028 & 43.813 & 34.742 & 0.058 & 37.111 \\
+\midrule
+Warm raw-sum top-2 & $\checkmark$ & $\checkmark$ & $\times$ & 45.372 & 0.158 & 43.119 & 33.988 & -0.012 & 35.709 \\
+\bottomrule
+\end{longtable}
+\endgroup

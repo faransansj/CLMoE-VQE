@@ -1,0 +1,34 @@
+% Requires booktabs,longtable (and amssymb for the ablation).
+\begingroup\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{longtable}{lrrrrrr}
+\caption{Final composition AP by held-out object group. Every pair is Novel / Seen (higher is better). Published cells and averages are transcribed, not recomputed: VQACL Table 2 (p. 7) for DER, VS, ER and VQACL; QUAD (p. 7) and SCoT (p. 11) Table 2 for their methods. Local VQAv2 uses six question types and G1--G5; NExT-QA uses seven and G0--G4. Group 1 is thus local G1 or G0, respectively. Local averages require paired seen/novel evidence for all five groups at the same seed. Groups are holdouts, not seeds. Published scorer equivalence is unverified. NR: not reported; NM: not locally measured; SUB/RUN: submitted/running; FAIL: failed; CERT?/EXP?: awaiting raw certification/local export; UNK: submitted, state unknown. }\label{tab:table2_composition_groups} \\
+\toprule
+Method & Group-1 & Group-2 & Group-3 & Group-4 & Group-5 & Avg \\
+\midrule\endfirsthead
+\toprule
+Method & Group-1 & Group-2 & Group-3 & Group-4 & Group-5 & Avg \\
+\midrule\endhead
+\multicolumn{7}{l}{\emph{VQAv2: (a) Published}} \\
+DER & 30.80 / 29.89 & 32.19 / 33.24 & 34.88 / 34.08 & 29.60 / 30.90 & 30.14 / 32.56 & 31.52 / 32.13 \\
+VS & 33.35 / 33.87 & 33.18 / 32.21 & 34.50 / 33.84 & 31.29 / 33.98 & 32.46 / 33.87 & 32.96 / 33.55 \\
+ER & 34.52 / 37.03 & 33.40 / 35.55 & 34.79 / 34.20 & 33.86 / 35.02 & 32.34 / 35.91 & 33.78 / 35.54 \\
+VQACL & 36.12 / 37.99 & 35.39 / 36.92 & 36.26 / 35.16 & 34.85 / 35.64 & 34.36 / 36.28 & 35.40 / 36.40 \\
+QUAD & 39.19 / 41.06 & 38.40 / 39.50 & 43.15 / 39.19 & 40.01 / 40.72 & 39.20 / 40.62 & 40.00 / 40.21 \\
+SCoT & 41.29 / 43.57 & 42.20 / 43.69 & 42.71 / 43.42 & 43.21 / 42.94 & 41.14 / 44.43 & 42.11 / 43.61 \\
+\midrule
+\multicolumn{7}{l}{\emph{VQAv2: (b) Ours: validation-calibrated, pretrained VL-T5}} \\
+Ours (warm cal. top-2) & 42.510 / 45.797 & 43.197 / 46.123 & 45.637 / 45.047 & 43.173 / 45.705 & 44.548 / 45.280 & 43.813 / 45.590 \\
+\midrule
+\multicolumn{7}{l}{\emph{NExT-QA: (a) Published}} \\
+DER & 27.56 / 26.09 & 26.14 / 24.54 & 23.53 / 26.43 & 9.30 / 9.79 & 21.26 / 23.74 & 21.56 / 21.38 \\
+VS & 31.42 / 30.88 & 29.17 / 31.26 & 25.23 / 26.10 & 30.01 / 29.10 & 31.54 / 31.79 & 29.47 / 29.83 \\
+ER & 31.86 / 34.51 & 32.36 / 35.08 & 29.50 / 34.30 & 33.57 / 33.30 & 33.71 / 32.91 & 32.20 / 34.02 \\
+VQACL & 35.50 / 35.54 & 33.97 / 35.91 & 31.34 / 35.62 & 34.08 / 33.57 & 36.71 / 33.46 & 34.22 / 34.82 \\
+QUAD & 33.42 / 33.92 & 32.02 / 35.42 & 31.78 / 36.36 & 32.98 / 33.34 & 37.84 / 34.06 & 33.21 / 34.62 \\
+SCoT & 33.20 / 34.91 & 32.81 / 34.50 & 34.36 / 34.88 & 33.84 / 33.17 & 35.50 / 33.73 & 33.94 / 34.24 \\
+\midrule
+\multicolumn{7}{l}{\emph{NExT-QA: (b) Ours: validation-calibrated, pretrained VL-T5}} \\
+Ours (warm cal. top-2) & 41.385 / 39.343 & 35.396 / 37.201 & 33.602 / 38.110 & 37.192 / 36.066 & 37.977 / 37.501 & 37.111 / 37.644 \\
+\bottomrule
+\end{longtable}
+\endgroup

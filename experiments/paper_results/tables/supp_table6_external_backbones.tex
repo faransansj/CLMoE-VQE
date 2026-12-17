@@ -1,0 +1,49 @@
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{llrrr}
+\caption{Published VQAv2 results across backbone and protocol panels.}\label{tab:supp-table6-external-backbones}\\
+\toprule Method & Replay (SCoT T7A) & AP $\uparrow$ & Forget $\downarrow$ & Diag. AF $\downarrow$ \\ \midrule
+\endfirsthead
+\toprule Method & Replay (SCoT T7A) & AP $\uparrow$ & Forget $\downarrow$ & Diag. AF $\downarrow$ \\ \midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\midrule\multicolumn{5}{l}{\textbf{CL-MoE Table 1 / VL-T5}} \\*
+Vanilla & --- & 14.49 & --- & 30.15 \\
+EWC & --- & 15.77 & --- & 28.38 \\
+MAS & --- & 20.56 & --- & 21.97 \\
+ER & --- & 36.99 & --- & 4.80 \\
+DER & --- & 35.35 & --- & 6.58 \\
+VS & --- & 34.03 & --- & 11.68 \\
+VQACL & --- & 38.77 & --- & 2.90 \\
+Joint & --- & --- & --- & --- \\
+\midrule\multicolumn{5}{l}{\textbf{CL-MoE Table 1 / LLaVA-7B}} \\*
+Vanilla & --- & 32.51 & --- & 20.69 \\
+EWC & --- & 37.28 & --- & 15.27 \\
+MAS & --- & 37.71 & --- & 14.91 \\
+ER & --- & 41.95 & --- & 10.20 \\
+DER & --- & 41.16 & --- & 11.28 \\
+VS & --- & 39.79 & --- & 12.70 \\
+VQACL & --- & 43.49 & --- & 9.10 \\
+CL-MoE & --- & 51.34 & --- & -0.02 \\
+Joint & --- & --- & --- & --- \\
+\midrule\multicolumn{5}{l}{\textbf{QUAD Table 5 / BLIP-2}} \\*
+Vanilla & --- & 41.29 & 15.98 & --- \\
+VQACL & --- & 49.80 & 1.18 & --- \\
+GaB-classifier & --- & 47.65 & 3.61 & --- \\
+GaB-clustering & --- & 48.40 & 1.40 & --- \\
+QUAD & --- & 50.27 & 1.04 & --- \\
+\midrule\multicolumn{5}{l}{\textbf{QUAD Table 6 / LLaVA-7B}} \\*
+Vanilla & --- & 32.51 & --- & --- \\
+VQACL & --- & 43.49 & --- & --- \\
+CL-MoE & --- & 52.96 & --- & --- \\
+QUAD & --- & 44.16 & --- & --- \\
+\midrule\multicolumn{5}{l}{\textbf{SCoT Table 7A / LLaVA-7B}} \\*
+Vanilla & none & 32.51 & 20.64 & --- \\
+QUAD & 5000 & 44.16 & 1.73 & --- \\
+TIES & none & 40.21 & 4.82 & --- \\
+TIES & 5000 & 46.30 & 0.95 & --- \\
+SCoT & none & 43.17 & 2.31 & --- \\
+SCoT & 5000 & 48.32 & 0.13 & --- \\
+\end{longtable}
+\noindent Do not pool these panels. CL-MoE reports diagonal-minus-final AF, not max-pre-final-minus-final Forget. QUAD Table 6 prints no forgetting statistic. Task-specific cells, where printed, are retained in the CSV.\par
+\endgroup

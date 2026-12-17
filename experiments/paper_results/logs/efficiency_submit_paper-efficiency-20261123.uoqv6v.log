@@ -1,0 +1,13 @@
+root=/scratch2/faransansj/paper-efficiency-20261123.uoqv6v
+PARTITION NODES AVAIL STATE
+base_suma_rtx3090* 9 up mix
+dell_rtx3090 1 up drng
+dell_rtx3090 2 up mix
+           JOBID            PARTITION                   NAME ST TIME NODELIST(REASON)
+         2800422           suma_a6000 B-FWD-OURS-stage-09-ev R 1:00:44 node26
+A-VQA-STD	single	2857400
+A-VQA-STD	cold	2857401
+A-VQA-STD	warm	2857402
+A-NQA-STD	single	2857403
+A-NQA-STD	cold	2857404
+A-NQA-STD	warm	2857405

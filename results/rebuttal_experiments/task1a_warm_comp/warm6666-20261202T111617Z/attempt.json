@@ -1,0 +1,10 @@
+{
+  "scope": "task1a_warm_comp",
+  "method": "warm_qv",
+  "attempt": "warm6666-20261202T111617Z",
+  "input_manifest": "18cf7b7af7f3fb5cfc9575de8a2293290dea522901a806f36f7e27c8e4625c33",
+  "program_sha256": {
+    "run.py": "b98ab05f873a4cd875f0dbb2a7ba8b978c8f52ad599d1ff7cab7472a5faab6d0",
+    "science.py": "d8d9cf70e04c37d1f5bc80fffd06fd36c0f169801b7d2da0e3267b7dab2a25ab"
+  }
+}

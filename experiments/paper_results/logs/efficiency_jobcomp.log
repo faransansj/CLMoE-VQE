@@ -1,0 +1,8 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+# jobcomp/filetxt availability, 2026-11-23T20:14:25+09:00
+JobCompLoc              = /var/log/slurm_jobcomp.log
+JobCompType             = jobcomp/filetxt
+-rw-r--r-- 1 slurm slurm 0 Jul  1  2024 /var/log/slurm_jobcomp.log
+sacct: fatal: open /var/log/slurm_jobcomp.log: Permission denied

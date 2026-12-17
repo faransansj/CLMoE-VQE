@@ -1,0 +1,71 @@
+{
+  "dataset": "nextqa",
+  "method": "ER",
+  "tasks": [
+    "CW",
+    "TN",
+    "TC",
+    "DL",
+    "DB",
+    "DC",
+    "DO",
+    "CH"
+  ],
+  "matrix": {
+    "CW": {},
+    "TN": {
+      "TN": 10.65
+    },
+    "TC": {
+      "TN": 10.68,
+      "TC": 24.01
+    },
+    "DL": {
+      "TN": 10.48,
+      "TC": 23.58,
+      "DL": 39.77
+    },
+    "DB": {
+      "TN": 10.24,
+      "TC": 21.5,
+      "DL": 32.93,
+      "DB": 74.21
+    },
+    "DC": {
+      "TN": 9.67,
+      "TC": 22.29,
+      "DL": 34.93,
+      "DB": 72.38,
+      "DC": 91.63
+    },
+    "DO": {
+      "TN": 9.69,
+      "TC": 23.04,
+      "DL": 34.05,
+      "DB": 73.64,
+      "DC": 91.56,
+      "DO": 52.86
+    },
+    "CH": {
+      "TN": 9.15,
+      "TC": 21.82,
+      "DL": 29.94,
+      "DB": 71.0,
+      "DC": 90.65,
+      "DO": 47.51,
+      "CH": 18.63
+    }
+  },
+  "subset": "seen",
+  "fold": "G2",
+  "seed": 6666,
+  "provenance": {
+    "source": "experiments/paper_results/logs/baseline_archive/paper-baselines-20261123.Jp3xMl/runs/ER-nextqa-G2/complete.json",
+    "sha256": "79b22caeb10001b046ef3b35371ca3db67af2a7af812532470e17173e1167f3c",
+    "job": "2857427",
+    "backbone_sha256": "8e8b2a789e026b4fd39cd8c324ef76d7b20139cf8901ded31feb75bebe136a83",
+    "initial_state_sha256": "a2f8970226e0276ced218367a1b94f29da8597f91cbf13d09248020dc4cbf2e1",
+    "raw_certificate": "experiments/paper_results/logs/baseline_archive/paper-baselines-20261123.Jp3xMl/certificate-ER-nextqa-G2.json",
+    "note": "Controlled Protocol A port; native full-weight optimization and dropout vs frozen Ours; ER separately updates on replay."
+  }
+}

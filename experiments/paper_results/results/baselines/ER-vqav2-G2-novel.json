@@ -1,0 +1,94 @@
+{
+  "dataset": "vqav2",
+  "method": "ER",
+  "tasks": [
+    "q_recognition",
+    "q_location",
+    "q_judge",
+    "q_commonsense",
+    "q_count",
+    "q_action",
+    "q_color",
+    "q_type",
+    "q_subcategory",
+    "q_causal"
+  ],
+  "matrix": {
+    "q_recognition": {},
+    "q_location": {
+      "q_location": 31.14
+    },
+    "q_judge": {
+      "q_location": 22.16,
+      "q_judge": 73.53
+    },
+    "q_commonsense": {
+      "q_location": 25.11,
+      "q_judge": 74.04,
+      "q_commonsense": 73.37
+    },
+    "q_count": {
+      "q_location": 28.86,
+      "q_judge": 72.26,
+      "q_commonsense": 76.91,
+      "q_count": 41.26
+    },
+    "q_action": {
+      "q_location": 31.82,
+      "q_judge": 73.51,
+      "q_commonsense": 73.48,
+      "q_count": 36.55,
+      "q_action": 59.21
+    },
+    "q_color": {
+      "q_location": 31.93,
+      "q_judge": 70.92,
+      "q_commonsense": 72.58,
+      "q_count": 37.59,
+      "q_action": 55.7,
+      "q_color": 59.73
+    },
+    "q_type": {
+      "q_location": 32.95,
+      "q_judge": 70.45,
+      "q_commonsense": 73.76,
+      "q_count": 37.49,
+      "q_action": 52.65,
+      "q_color": 53.15,
+      "q_type": 44.74
+    },
+    "q_subcategory": {
+      "q_location": 29.2,
+      "q_judge": 72.76,
+      "q_commonsense": 74.16,
+      "q_count": 34.74,
+      "q_action": 63.05,
+      "q_color": 53.74,
+      "q_type": 42.08,
+      "q_subcategory": 59.26
+    },
+    "q_causal": {
+      "q_location": 30.23,
+      "q_judge": 70.39,
+      "q_commonsense": 75.34,
+      "q_count": 37.75,
+      "q_action": 59.67,
+      "q_color": 53.39,
+      "q_type": 43.57,
+      "q_subcategory": 58.68,
+      "q_causal": 10.74
+    }
+  },
+  "subset": "novel",
+  "fold": "G2",
+  "seed": 66666,
+  "provenance": {
+    "source": "experiments/paper_results/logs/baseline_archive/paper-baselines-20261123.Jp3xMl/runs/ER-vqav2-G2/complete.json",
+    "sha256": "149f924bd6234b5d1e0231e5253d8e9755ab87568ca2db37e384f37c585d07ee",
+    "job": "2857422",
+    "backbone_sha256": "8e8b2a789e026b4fd39cd8c324ef76d7b20139cf8901ded31feb75bebe136a83",
+    "initial_state_sha256": "b82b07597bd46a91946185829d51cd203c7184ab41d14325728cd3be9e24dc0d",
+    "raw_certificate": "experiments/paper_results/logs/baseline_archive/paper-baselines-20261123.Jp3xMl/certificate-ER-vqav2-G2.json",
+    "note": "Controlled Protocol A port; native full-weight optimization and dropout vs frozen Ours; ER separately updates on replay."
+  }
+}

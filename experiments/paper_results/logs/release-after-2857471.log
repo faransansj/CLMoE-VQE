@@ -1,0 +1,7 @@
+SCOT_MATRIX_PASS: 14 training runs, 34 subset matrices
+TABLE4_ROWS=16 CERTIFIED=16 TRAINING_ALLOCATIONS=4 LATENCY_RECEIPTS=8
+Wrote tables 1–3 and 378 source-indexed subset matrices to experiments/paper_results
+PROTOCOL_REGISTRY 679 records
+INVENTORY 24 submitted training jobs; 8 raw certified
+RELEASE_PASS: 378 matrix records; 15270 numeric cells; 108 curve points; 656 heatmap positions; 176 sensitivity observations; 26 source/table/figure outputs pinned.
+Training snapshot, not proof that every baseline is complete: {'COMPLETED': 13, 'PENDING': 9, 'RUNNING': 2}

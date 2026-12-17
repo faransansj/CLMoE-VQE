@@ -1,0 +1,13 @@
+sacct: error: slurm_persist_conn_open_without_init: failed to open persistent connection to host:localhost:6819: Connection refused
+sacct: error: Sending PersistInit msg: Connection refused
+sacct: error: Problem talking to the database: Connection refused
+Traceback (most recent call last):
+  File "/scratch2/faransansj/paper-baselines-20261123.Jp3xMl/package/collect.py", line 90, in <module>
+    collect(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve() if len(sys.argv)>2 else None)
+  File "/scratch2/faransansj/paper-baselines-20261123.Jp3xMl/package/collect.py", line 83, in collect
+    accounting = subprocess.check_output(['sacct','-n','-X','-P','-j',ids,'-o','JobIDRaw,State,ExitCode,ElapsedRaw,AllocTRES,NodeList'],text=True)
+  File "/usr/lib64/python3.9/subprocess.py", line 424, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+  File "/usr/lib64/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['sacct', '-n', '-X', '-P', '-j', '2857412,2857413,2857414,2857415,2857416,2857417,2857418,2857419,2857420,2857421,2857422,2857423,2857424,2857425,2857426,2857427,2857428,2857429,2857430,2857431,2857432,2857433,2857434,2857435', '-o', 'JobIDRaw,State,ExitCode,ElapsedRaw,AllocTRES,NodeList']' returned non-zero exit status 1.

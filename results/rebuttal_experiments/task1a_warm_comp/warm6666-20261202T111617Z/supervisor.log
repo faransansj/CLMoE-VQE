@@ -1,0 +1,27 @@
+2026-12-02T20:35:51+09:00 G0 pid=3566865 uuid=GPU-7576b72d-45ba-6626-5ca6-98d6a1601aef
+2026-12-02T20:35:51+09:00 G1 pid=3566867 uuid=GPU-390c7168-55ac-a06e-e6c4-de73ff48f5bc
+2026-12-02T20:35:51+09:00 G2 pid=3566869 uuid=GPU-001d9561-a1f8-99cb-3d38-f0e4cb0f881b
+2026-12-02T20:35:51+09:00 G3 pid=3566871 uuid=GPU-5c6241e6-eb1d-8527-adff-9e1d72b33ab8
+2026-12-02T20:35:51+09:00 G4 pid=3566873 uuid=GPU-e8f48b34-585f-ac6a-7e14-5cb99caed4cc
+G0: train -> /data/midori/results/rebuttal_experiments/task1a_warm_comp/warm6666-20261202T111617Z/G0/train.log
+G2: train -> /data/midori/results/rebuttal_experiments/task1a_warm_comp/warm6666-20261202T111617Z/G2/train.log
+G4: train -> /data/midori/results/rebuttal_experiments/task1a_warm_comp/warm6666-20261202T111617Z/G4/train.log
+G3: train -> /data/midori/results/rebuttal_experiments/task1a_warm_comp/warm6666-20261202T111617Z/G3/train.log
+G1: train -> /data/midori/results/rebuttal_experiments/task1a_warm_comp/warm6666-20261202T111617Z/G1/train.log
+G3: validate -> /data/midori/results/rebuttal_experiments/task1a_warm_comp/warm6666-20261202T111617Z/G3/validate.log
+G2: validate -> /data/midori/results/rebuttal_experiments/task1a_warm_comp/warm6666-20261202T111617Z/G2/validate.log
+G4: validate -> /data/midori/results/rebuttal_experiments/task1a_warm_comp/warm6666-20261202T111617Z/G4/validate.log
+G0: validate -> /data/midori/results/rebuttal_experiments/task1a_warm_comp/warm6666-20261202T111617Z/G0/validate.log
+G1: validate -> /data/midori/results/rebuttal_experiments/task1a_warm_comp/warm6666-20261202T111617Z/G1/validate.log
+G3: test -> /data/midori/results/rebuttal_experiments/task1a_warm_comp/warm6666-20261202T111617Z/G3/test.log
+G4: test -> /data/midori/results/rebuttal_experiments/task1a_warm_comp/warm6666-20261202T111617Z/G4/test.log
+G2: test -> /data/midori/results/rebuttal_experiments/task1a_warm_comp/warm6666-20261202T111617Z/G2/test.log
+G0: test -> /data/midori/results/rebuttal_experiments/task1a_warm_comp/warm6666-20261202T111617Z/G0/test.log
+G1: test -> /data/midori/results/rebuttal_experiments/task1a_warm_comp/warm6666-20261202T111617Z/G1/test.log
+2026-12-02T21:29:10+09:00 G0 exit=0
+2026-12-02T21:29:46+09:00 G1 exit=0
+2026-12-02T21:29:46+09:00 G2 exit=0
+2026-12-02T21:29:46+09:00 G3 exit=0
+2026-12-02T21:29:46+09:00 G4 exit=0
+VERIFIED /data/midori/results/rebuttal_experiments/task1a_warm_comp/warm6666-20261202T111617Z/summary.json
+VERIFIED: five-fold 1A aggregate

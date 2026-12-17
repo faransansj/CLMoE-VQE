@@ -1,0 +1,463 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="228pt" height="304pt" viewBox="0 0 456 608" role="img" xml:lang="en" aria-labelledby="fig3-heatmap-title fig3-heatmap-desc" font-family="'Liberation Serif', serif" font-size="15" text-anchor="middle" fill="#292929">
+  <title id="fig3-heatmap-title">VQAv2 standard test scores by training stage</title>
+  <desc id="fig3-heatmap-desc">Rows are training stages, columns are test question types, and Avg is the unweighted mean over types learned so far. Both panels use the same 0–100 VQA scale. Outlines mark acquisition; blank gray cells are unavailable, not zero. Experience replay (ER) uses stage-local evaluations. Warm Q/V uses the calibration rule chosen on final-stage validation data and applied retrospectively to earlier stages.</desc>
+  <rect x="0" y="0" width="456" height="608" fill="#ffffff" />
+  <g data-method="er">
+    <text x="4" y="19" text-anchor="start" font-weight="bold" font-size="17" fill="#292929">(a) Experience replay (ER)</text>
+    <text x="4" y="98" text-anchor="start" font-size="14">Stage</text>
+    <text x="24" y="118" text-anchor="end">1</text>
+    <text x="24" y="136" text-anchor="end">2</text>
+    <text x="24" y="154" text-anchor="end">3</text>
+    <text x="24" y="172" text-anchor="end">4</text>
+    <text x="24" y="190" text-anchor="end">5</text>
+    <text x="24" y="208" text-anchor="end">6</text>
+    <text x="24" y="226" text-anchor="end">7</text>
+    <text x="24" y="244" text-anchor="end">8</text>
+    <text x="24" y="262" text-anchor="end">9</text>
+    <text x="24" y="280" text-anchor="end">10</text>
+    <text x="0" y="0" text-anchor="start" transform="translate(51.0 98) rotate(-45)">Recognition</text>
+    <rect x="32" y="104" width="38" height="18" fill="#c3c3c3" data-value="35.58" data-row="1" data-col="q_recognition" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="33" y="105" width="36" height="16" fill="none" stroke="#ffffff" stroke-width="1" />
+    <rect x="34" y="106" width="34" height="14" fill="none" stroke="#292929" stroke-width="1" />
+    <text x="51.0" y="118" fill="#292929" font-size="15" font-weight="normal">35.6</text>
+    <rect x="32" y="122" width="38" height="18" fill="#c5c5c5" data-value="33.93" data-row="2" data-col="q_recognition" stroke="#ffffff" stroke-width="0.7" />
+    <text x="51.0" y="136" fill="#292929" font-size="15" font-weight="normal">33.9</text>
+    <rect x="32" y="140" width="38" height="18" fill="#cdcdcd" data-value="28.3" data-row="3" data-col="q_recognition" stroke="#ffffff" stroke-width="0.7" />
+    <text x="51.0" y="154" fill="#292929" font-size="15" font-weight="normal">28.3</text>
+    <rect x="32" y="158" width="38" height="18" fill="#cacaca" data-value="30.25" data-row="4" data-col="q_recognition" stroke="#ffffff" stroke-width="0.7" />
+    <text x="51.0" y="172" fill="#292929" font-size="15" font-weight="normal">30.2</text>
+    <rect x="32" y="176" width="38" height="18" fill="#cdcdcd" data-value="28.56" data-row="5" data-col="q_recognition" stroke="#ffffff" stroke-width="0.7" />
+    <text x="51.0" y="190" fill="#292929" font-size="15" font-weight="normal">28.6</text>
+    <rect x="32" y="194" width="38" height="18" fill="#c8c8c8" data-value="31.49" data-row="6" data-col="q_recognition" stroke="#ffffff" stroke-width="0.7" />
+    <text x="51.0" y="208" fill="#292929" font-size="15" font-weight="normal">31.5</text>
+    <rect x="32" y="212" width="38" height="18" fill="#cccccc" data-value="29.19" data-row="7" data-col="q_recognition" stroke="#ffffff" stroke-width="0.7" />
+    <text x="51.0" y="226" fill="#292929" font-size="15" font-weight="normal">29.2</text>
+    <rect x="32" y="230" width="38" height="18" fill="#c6c6c6" data-value="33.32" data-row="8" data-col="q_recognition" stroke="#ffffff" stroke-width="0.7" />
+    <text x="51.0" y="244" fill="#292929" font-size="15" font-weight="normal">33.3</text>
+    <rect x="32" y="248" width="38" height="18" fill="#c4c4c4" data-value="34.39" data-row="9" data-col="q_recognition" stroke="#ffffff" stroke-width="0.7" />
+    <text x="51.0" y="262" fill="#292929" font-size="15" font-weight="normal">34.4</text>
+    <rect x="32" y="266" width="38" height="18" fill="#c4c4c4" data-value="34.74" data-row="10" data-col="q_recognition" stroke="#ffffff" stroke-width="0.7" />
+    <text x="51.0" y="280" fill="#292929" font-size="15" font-weight="normal">34.7</text>
+    <text x="0" y="0" text-anchor="start" transform="translate(89.0 98) rotate(-45)">Location</text>
+    <rect x="70" y="104" width="38" height="18" fill="#e5e5e5" data-row="1" data-col="q_location" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="70" y="122" width="38" height="18" fill="#c2c2c2" data-value="36.01" data-row="2" data-col="q_location" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="71" y="123" width="36" height="16" fill="none" stroke="#ffffff" stroke-width="1" />
+    <rect x="72" y="124" width="34" height="14" fill="none" stroke="#292929" stroke-width="1" />
+    <text x="89.0" y="136" fill="#292929" font-size="15" font-weight="normal">36.0</text>
+    <rect x="70" y="140" width="38" height="18" fill="#c9c9c9" data-value="30.9" data-row="3" data-col="q_location" stroke="#ffffff" stroke-width="0.7" />
+    <text x="89.0" y="154" fill="#292929" font-size="15" font-weight="normal">30.9</text>
+    <rect x="70" y="158" width="38" height="18" fill="#c7c7c7" data-value="32.62" data-row="4" data-col="q_location" stroke="#ffffff" stroke-width="0.7" />
+    <text x="89.0" y="172" fill="#292929" font-size="15" font-weight="normal">32.6</text>
+    <rect x="70" y="176" width="38" height="18" fill="#c4c4c4" data-value="34.39" data-row="5" data-col="q_location" stroke="#ffffff" stroke-width="0.7" />
+    <text x="89.0" y="190" fill="#292929" font-size="15" font-weight="normal">34.4</text>
+    <rect x="70" y="194" width="38" height="18" fill="#c2c2c2" data-value="36.27" data-row="6" data-col="q_location" stroke="#ffffff" stroke-width="0.7" />
+    <text x="89.0" y="208" fill="#292929" font-size="15" font-weight="normal">36.3</text>
+    <rect x="70" y="212" width="38" height="18" fill="#c7c7c7" data-value="32.23" data-row="7" data-col="q_location" stroke="#ffffff" stroke-width="0.7" />
+    <text x="89.0" y="226" fill="#292929" font-size="15" font-weight="normal">32.2</text>
+    <rect x="70" y="230" width="38" height="18" fill="#c6c6c6" data-value="33.0" data-row="8" data-col="q_location" stroke="#ffffff" stroke-width="0.7" />
+    <text x="89.0" y="244" fill="#292929" font-size="15" font-weight="normal">33.0</text>
+    <rect x="70" y="248" width="38" height="18" fill="#c5c5c5" data-value="34.27" data-row="9" data-col="q_location" stroke="#ffffff" stroke-width="0.7" />
+    <text x="89.0" y="262" fill="#292929" font-size="15" font-weight="normal">34.3</text>
+    <rect x="70" y="266" width="38" height="18" fill="#c5c5c5" data-value="34.17" data-row="10" data-col="q_location" stroke="#ffffff" stroke-width="0.7" />
+    <text x="89.0" y="280" fill="#292929" font-size="15" font-weight="normal">34.2</text>
+    <text x="0" y="0" text-anchor="start" transform="translate(127.0 98) rotate(-45)">Judgment</text>
+    <rect x="108" y="104" width="38" height="18" fill="#e5e5e5" data-row="1" data-col="q_judge" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="108" y="122" width="38" height="18" fill="#e5e5e5" data-row="2" data-col="q_judge" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="108" y="140" width="38" height="18" fill="#8c8c8c" data-value="74.81" data-row="3" data-col="q_judge" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="109" y="141" width="36" height="16" fill="none" stroke="#ffffff" stroke-width="1" />
+    <rect x="110" y="142" width="34" height="14" fill="none" stroke="#292929" stroke-width="1" />
+    <text x="127.0" y="154" fill="#000000" font-size="15" font-weight="normal">74.8</text>
+    <rect x="108" y="158" width="38" height="18" fill="#8e8e8e" data-value="73.37" data-row="4" data-col="q_judge" stroke="#ffffff" stroke-width="0.7" />
+    <text x="127.0" y="172" fill="#000000" font-size="15" font-weight="normal">73.4</text>
+    <rect x="108" y="176" width="38" height="18" fill="#8f8f8f" data-value="73.02" data-row="5" data-col="q_judge" stroke="#ffffff" stroke-width="0.7" />
+    <text x="127.0" y="190" fill="#000000" font-size="15" font-weight="normal">73.0</text>
+    <rect x="108" y="194" width="38" height="18" fill="#8d8d8d" data-value="74.01" data-row="6" data-col="q_judge" stroke="#ffffff" stroke-width="0.7" />
+    <text x="127.0" y="208" fill="#000000" font-size="15" font-weight="normal">74.0</text>
+    <rect x="108" y="212" width="38" height="18" fill="#909090" data-value="72.4" data-row="7" data-col="q_judge" stroke="#ffffff" stroke-width="0.7" />
+    <text x="127.0" y="226" fill="#000000" font-size="15" font-weight="normal">72.4</text>
+    <rect x="108" y="230" width="38" height="18" fill="#8f8f8f" data-value="72.74" data-row="8" data-col="q_judge" stroke="#ffffff" stroke-width="0.7" />
+    <text x="127.0" y="244" fill="#000000" font-size="15" font-weight="normal">72.7</text>
+    <rect x="108" y="248" width="38" height="18" fill="#8e8e8e" data-value="73.81" data-row="9" data-col="q_judge" stroke="#ffffff" stroke-width="0.7" />
+    <text x="127.0" y="262" fill="#000000" font-size="15" font-weight="normal">73.8</text>
+    <rect x="108" y="266" width="38" height="18" fill="#8e8e8e" data-value="73.63" data-row="10" data-col="q_judge" stroke="#ffffff" stroke-width="0.7" />
+    <text x="127.0" y="280" fill="#000000" font-size="15" font-weight="normal">73.6</text>
+    <text x="0" y="0" text-anchor="start" transform="translate(165.0 98) rotate(-45)">Common sense</text>
+    <rect x="146" y="104" width="38" height="18" fill="#e5e5e5" data-row="1" data-col="q_commonsense" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="146" y="122" width="38" height="18" fill="#e5e5e5" data-row="2" data-col="q_commonsense" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="146" y="140" width="38" height="18" fill="#e5e5e5" data-row="3" data-col="q_commonsense" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="146" y="158" width="38" height="18" fill="#919191" data-value="71.72" data-row="4" data-col="q_commonsense" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="147" y="159" width="36" height="16" fill="none" stroke="#ffffff" stroke-width="1" />
+    <rect x="148" y="160" width="34" height="14" fill="none" stroke="#292929" stroke-width="1" />
+    <text x="165.0" y="172" fill="#000000" font-size="15" font-weight="normal">71.7</text>
+    <rect x="146" y="176" width="38" height="18" fill="#939393" data-value="70.02" data-row="5" data-col="q_commonsense" stroke="#ffffff" stroke-width="0.7" />
+    <text x="165.0" y="190" fill="#292929" font-size="15" font-weight="normal">70.0</text>
+    <rect x="146" y="194" width="38" height="18" fill="#929292" data-value="70.72" data-row="6" data-col="q_commonsense" stroke="#ffffff" stroke-width="0.7" />
+    <text x="165.0" y="208" fill="#000000" font-size="15" font-weight="normal">70.7</text>
+    <rect x="146" y="212" width="38" height="18" fill="#939393" data-value="70.16" data-row="7" data-col="q_commonsense" stroke="#ffffff" stroke-width="0.7" />
+    <text x="165.0" y="226" fill="#292929" font-size="15" font-weight="normal">70.2</text>
+    <rect x="146" y="230" width="38" height="18" fill="#919191" data-value="71.51" data-row="8" data-col="q_commonsense" stroke="#ffffff" stroke-width="0.7" />
+    <text x="165.0" y="244" fill="#000000" font-size="15" font-weight="normal">71.5</text>
+    <rect x="146" y="248" width="38" height="18" fill="#919191" data-value="71.08" data-row="9" data-col="q_commonsense" stroke="#ffffff" stroke-width="0.7" />
+    <text x="165.0" y="262" fill="#000000" font-size="15" font-weight="normal">71.1</text>
+    <rect x="146" y="266" width="38" height="18" fill="#919191" data-value="71.11" data-row="10" data-col="q_commonsense" stroke="#ffffff" stroke-width="0.7" />
+    <text x="165.0" y="280" fill="#000000" font-size="15" font-weight="normal">71.1</text>
+    <text x="0" y="0" text-anchor="start" transform="translate(203.0 98) rotate(-45)">Count</text>
+    <rect x="184" y="104" width="38" height="18" fill="#e5e5e5" data-row="1" data-col="q_count" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="184" y="122" width="38" height="18" fill="#e5e5e5" data-row="2" data-col="q_count" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="184" y="140" width="38" height="18" fill="#e5e5e5" data-row="3" data-col="q_count" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="184" y="158" width="38" height="18" fill="#e5e5e5" data-row="4" data-col="q_count" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="184" y="176" width="38" height="18" fill="#b8b8b8" data-value="43.3" data-row="5" data-col="q_count" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="185" y="177" width="36" height="16" fill="none" stroke="#ffffff" stroke-width="1" />
+    <rect x="186" y="178" width="34" height="14" fill="none" stroke="#292929" stroke-width="1" />
+    <text x="203.0" y="190" fill="#292929" font-size="15" font-weight="normal">43.3</text>
+    <rect x="184" y="194" width="38" height="18" fill="#c0c0c0" data-value="37.25" data-row="6" data-col="q_count" stroke="#ffffff" stroke-width="0.7" />
+    <text x="203.0" y="208" fill="#292929" font-size="15" font-weight="normal">37.2</text>
+    <rect x="184" y="212" width="38" height="18" fill="#c0c0c0" data-value="37.53" data-row="7" data-col="q_count" stroke="#ffffff" stroke-width="0.7" />
+    <text x="203.0" y="226" fill="#292929" font-size="15" font-weight="normal">37.5</text>
+    <rect x="184" y="230" width="38" height="18" fill="#c2c2c2" data-value="36.39" data-row="8" data-col="q_count" stroke="#ffffff" stroke-width="0.7" />
+    <text x="203.0" y="244" fill="#292929" font-size="15" font-weight="normal">36.4</text>
+    <rect x="184" y="248" width="38" height="18" fill="#c2c2c2" data-value="35.98" data-row="9" data-col="q_count" stroke="#ffffff" stroke-width="0.7" />
+    <text x="203.0" y="262" fill="#292929" font-size="15" font-weight="normal">36.0</text>
+    <rect x="184" y="266" width="38" height="18" fill="#c1c1c1" data-value="37.22" data-row="10" data-col="q_count" stroke="#ffffff" stroke-width="0.7" />
+    <text x="203.0" y="280" fill="#292929" font-size="15" font-weight="normal">37.2</text>
+    <text x="0" y="0" text-anchor="start" transform="translate(241.0 98) rotate(-45)">Action</text>
+    <rect x="222" y="104" width="38" height="18" fill="#e5e5e5" data-row="1" data-col="q_action" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="222" y="122" width="38" height="18" fill="#e5e5e5" data-row="2" data-col="q_action" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="222" y="140" width="38" height="18" fill="#e5e5e5" data-row="3" data-col="q_action" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="222" y="158" width="38" height="18" fill="#e5e5e5" data-row="4" data-col="q_action" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="222" y="176" width="38" height="18" fill="#e5e5e5" data-row="5" data-col="q_action" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="222" y="194" width="38" height="18" fill="#999999" data-value="65.64" data-row="6" data-col="q_action" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="223" y="195" width="36" height="16" fill="none" stroke="#ffffff" stroke-width="1" />
+    <rect x="224" y="196" width="34" height="14" fill="none" stroke="#292929" stroke-width="1" />
+    <text x="241.0" y="208" fill="#292929" font-size="15" font-weight="normal">65.6</text>
+    <rect x="222" y="212" width="38" height="18" fill="#9e9e9e" data-value="62.33" data-row="7" data-col="q_action" stroke="#ffffff" stroke-width="0.7" />
+    <text x="241.0" y="226" fill="#292929" font-size="15" font-weight="normal">62.3</text>
+    <rect x="222" y="230" width="38" height="18" fill="#9d9d9d" data-value="63.09" data-row="8" data-col="q_action" stroke="#ffffff" stroke-width="0.7" />
+    <text x="241.0" y="244" fill="#292929" font-size="15" font-weight="normal">63.1</text>
+    <rect x="222" y="248" width="38" height="18" fill="#9b9b9b" data-value="64.12" data-row="9" data-col="q_action" stroke="#ffffff" stroke-width="0.7" />
+    <text x="241.0" y="262" fill="#292929" font-size="15" font-weight="normal">64.1</text>
+    <rect x="222" y="266" width="38" height="18" fill="#9b9b9b" data-value="64.18" data-row="10" data-col="q_action" stroke="#ffffff" stroke-width="0.7" />
+    <text x="241.0" y="280" fill="#292929" font-size="15" font-weight="normal">64.2</text>
+    <text x="0" y="0" text-anchor="start" transform="translate(279.0 98) rotate(-45)">Color</text>
+    <rect x="260" y="104" width="38" height="18" fill="#e5e5e5" data-row="1" data-col="q_color" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="260" y="122" width="38" height="18" fill="#e5e5e5" data-row="2" data-col="q_color" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="260" y="140" width="38" height="18" fill="#e5e5e5" data-row="3" data-col="q_color" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="260" y="158" width="38" height="18" fill="#e5e5e5" data-row="4" data-col="q_color" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="260" y="176" width="38" height="18" fill="#e5e5e5" data-row="5" data-col="q_color" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="260" y="194" width="38" height="18" fill="#e5e5e5" data-row="6" data-col="q_color" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="260" y="212" width="38" height="18" fill="#a3a3a3" data-value="58.5" data-row="7" data-col="q_color" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="261" y="213" width="36" height="16" fill="none" stroke="#ffffff" stroke-width="1" />
+    <rect x="262" y="214" width="34" height="14" fill="none" stroke="#292929" stroke-width="1" />
+    <text x="279.0" y="226" fill="#292929" font-size="15" font-weight="normal">58.5</text>
+    <rect x="260" y="230" width="38" height="18" fill="#aaaaaa" data-value="53.27" data-row="8" data-col="q_color" stroke="#ffffff" stroke-width="0.7" />
+    <text x="279.0" y="244" fill="#292929" font-size="15" font-weight="normal">53.3</text>
+    <rect x="260" y="248" width="38" height="18" fill="#afafaf" data-value="50.09" data-row="9" data-col="q_color" stroke="#ffffff" stroke-width="0.7" />
+    <text x="279.0" y="262" fill="#292929" font-size="15" font-weight="normal">50.1</text>
+    <rect x="260" y="266" width="38" height="18" fill="#afafaf" data-value="50.16" data-row="10" data-col="q_color" stroke="#ffffff" stroke-width="0.7" />
+    <text x="279.0" y="280" fill="#292929" font-size="15" font-weight="normal">50.2</text>
+    <text x="0" y="0" text-anchor="start" transform="translate(317.0 98) rotate(-45)">Type</text>
+    <rect x="298" y="104" width="38" height="18" fill="#e5e5e5" data-row="1" data-col="q_type" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="298" y="122" width="38" height="18" fill="#e5e5e5" data-row="2" data-col="q_type" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="298" y="140" width="38" height="18" fill="#e5e5e5" data-row="3" data-col="q_type" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="298" y="158" width="38" height="18" fill="#e5e5e5" data-row="4" data-col="q_type" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="298" y="176" width="38" height="18" fill="#e5e5e5" data-row="5" data-col="q_type" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="298" y="194" width="38" height="18" fill="#e5e5e5" data-row="6" data-col="q_type" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="298" y="212" width="38" height="18" fill="#e5e5e5" data-row="7" data-col="q_type" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="298" y="230" width="38" height="18" fill="#b7b7b7" data-value="44.17" data-row="8" data-col="q_type" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="299" y="231" width="36" height="16" fill="none" stroke="#ffffff" stroke-width="1" />
+    <rect x="300" y="232" width="34" height="14" fill="none" stroke="#292929" stroke-width="1" />
+    <text x="317.0" y="244" fill="#292929" font-size="15" font-weight="normal">44.2</text>
+    <rect x="298" y="248" width="38" height="18" fill="#b9b9b9" data-value="42.4" data-row="9" data-col="q_type" stroke="#ffffff" stroke-width="0.7" />
+    <text x="317.0" y="262" fill="#292929" font-size="15" font-weight="normal">42.4</text>
+    <rect x="298" y="266" width="38" height="18" fill="#bbbbbb" data-value="41.23" data-row="10" data-col="q_type" stroke="#ffffff" stroke-width="0.7" />
+    <text x="317.0" y="280" fill="#292929" font-size="15" font-weight="normal">41.2</text>
+    <text x="0" y="0" text-anchor="start" transform="translate(355.0 98) rotate(-45)">Subcategory</text>
+    <rect x="336" y="104" width="38" height="18" fill="#e5e5e5" data-row="1" data-col="q_subcategory" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="336" y="122" width="38" height="18" fill="#e5e5e5" data-row="2" data-col="q_subcategory" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="336" y="140" width="38" height="18" fill="#e5e5e5" data-row="3" data-col="q_subcategory" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="336" y="158" width="38" height="18" fill="#e5e5e5" data-row="4" data-col="q_subcategory" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="336" y="176" width="38" height="18" fill="#e5e5e5" data-row="5" data-col="q_subcategory" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="336" y="194" width="38" height="18" fill="#e5e5e5" data-row="6" data-col="q_subcategory" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="336" y="212" width="38" height="18" fill="#e5e5e5" data-row="7" data-col="q_subcategory" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="336" y="230" width="38" height="18" fill="#e5e5e5" data-row="8" data-col="q_subcategory" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="336" y="248" width="38" height="18" fill="#a7a7a7" data-value="55.43" data-row="9" data-col="q_subcategory" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="337" y="249" width="36" height="16" fill="none" stroke="#ffffff" stroke-width="1" />
+    <rect x="338" y="250" width="34" height="14" fill="none" stroke="#292929" stroke-width="1" />
+    <text x="355.0" y="262" fill="#292929" font-size="15" font-weight="normal">55.4</text>
+    <rect x="336" y="266" width="38" height="18" fill="#a8a8a8" data-value="54.94" data-row="10" data-col="q_subcategory" stroke="#ffffff" stroke-width="0.7" />
+    <text x="355.0" y="280" fill="#292929" font-size="15" font-weight="normal">54.9</text>
+    <text x="0" y="0" text-anchor="start" transform="translate(393.0 98) rotate(-45)">Causal</text>
+    <rect x="374" y="104" width="38" height="18" fill="#e5e5e5" data-row="1" data-col="q_causal" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="374" y="122" width="38" height="18" fill="#e5e5e5" data-row="2" data-col="q_causal" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="374" y="140" width="38" height="18" fill="#e5e5e5" data-row="3" data-col="q_causal" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="374" y="158" width="38" height="18" fill="#e5e5e5" data-row="4" data-col="q_causal" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="374" y="176" width="38" height="18" fill="#e5e5e5" data-row="5" data-col="q_causal" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="374" y="194" width="38" height="18" fill="#e5e5e5" data-row="6" data-col="q_causal" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="374" y="212" width="38" height="18" fill="#e5e5e5" data-row="7" data-col="q_causal" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="374" y="230" width="38" height="18" fill="#e5e5e5" data-row="8" data-col="q_causal" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="374" y="248" width="38" height="18" fill="#e5e5e5" data-row="9" data-col="q_causal" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="374" y="266" width="38" height="18" fill="#dddddd" data-value="17.05" data-row="10" data-col="q_causal" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="375" y="267" width="36" height="16" fill="none" stroke="#ffffff" stroke-width="1" />
+    <rect x="376" y="268" width="34" height="14" fill="none" stroke="#292929" stroke-width="1" />
+    <text x="393.0" y="280" fill="#292929" font-size="15" font-weight="normal">17.1</text>
+    <text x="435.0" y="98" font-weight="bold">Avg</text>
+    <rect x="416" y="104" width="38" height="18" fill="#c3c3c3" data-value="35.58" data-row="1" data-col="Avg" stroke="#ffffff" stroke-width="0.7" />
+    <text x="435.0" y="118" fill="#292929" font-size="15" font-weight="bold">35.6</text>
+    <rect x="416" y="122" width="38" height="18" fill="#c4c4c4" data-value="34.97" data-row="2" data-col="Avg" stroke="#ffffff" stroke-width="0.7" />
+    <text x="435.0" y="136" fill="#292929" font-size="15" font-weight="bold">35.0</text>
+    <rect x="416" y="140" width="38" height="18" fill="#b6b6b6" data-value="44.67" data-row="3" data-col="Avg" stroke="#ffffff" stroke-width="0.7" />
+    <text x="435.0" y="154" fill="#292929" font-size="15" font-weight="bold">44.7</text>
+    <rect x="416" y="158" width="38" height="18" fill="#acacac" data-value="51.99" data-row="4" data-col="Avg" stroke="#ffffff" stroke-width="0.7" />
+    <text x="435.0" y="172" fill="#292929" font-size="15" font-weight="bold">52.0</text>
+    <rect x="416" y="176" width="38" height="18" fill="#afafaf" data-value="49.858" data-row="5" data-col="Avg" stroke="#ffffff" stroke-width="0.7" />
+    <text x="435.0" y="190" fill="#292929" font-size="15" font-weight="bold">49.9</text>
+    <rect x="416" y="194" width="38" height="18" fill="#ababab" data-value="52.56333333333333" data-row="6" data-col="Avg" stroke="#ffffff" stroke-width="0.7" />
+    <text x="435.0" y="208" fill="#292929" font-size="15" font-weight="bold">52.6</text>
+    <rect x="416" y="212" width="38" height="18" fill="#acacac" data-value="51.76285714285714" data-row="7" data-col="Avg" stroke="#ffffff" stroke-width="0.7" />
+    <text x="435.0" y="226" fill="#292929" font-size="15" font-weight="bold">51.8</text>
+    <rect x="416" y="230" width="38" height="18" fill="#adadad" data-value="50.93625" data-row="8" data-col="Avg" stroke="#ffffff" stroke-width="0.7" />
+    <text x="435.0" y="244" fill="#292929" font-size="15" font-weight="bold">50.9</text>
+    <rect x="416" y="248" width="38" height="18" fill="#adadad" data-value="51.285555555555554" data-row="9" data-col="Avg" stroke="#ffffff" stroke-width="0.7" />
+    <text x="435.0" y="262" fill="#292929" font-size="15" font-weight="bold">51.3</text>
+    <rect x="416" y="266" width="38" height="18" fill="#b2b2b2" data-value="47.842999999999996" data-row="10" data-col="Avg" stroke="#ffffff" stroke-width="0.7" />
+    <text x="435.0" y="280" fill="#292929" font-size="15" font-weight="bold">47.8</text>
+  </g>
+  <g data-method="cal">
+    <text x="4" y="305" text-anchor="start" font-weight="bold" font-size="17" fill="#1d465c">(b) Warm Q/V: retrospective calibration</text>
+    <text x="4" y="384" text-anchor="start" font-size="14">Stage</text>
+    <text x="24" y="404" text-anchor="end">1</text>
+    <text x="24" y="422" text-anchor="end">2</text>
+    <text x="24" y="440" text-anchor="end">3</text>
+    <text x="24" y="458" text-anchor="end">4</text>
+    <text x="24" y="476" text-anchor="end">5</text>
+    <text x="24" y="494" text-anchor="end">6</text>
+    <text x="24" y="512" text-anchor="end">7</text>
+    <text x="24" y="530" text-anchor="end">8</text>
+    <text x="24" y="548" text-anchor="end">9</text>
+    <text x="24" y="566" text-anchor="end">10</text>
+    <text x="0" y="0" text-anchor="start" transform="translate(51.0 384) rotate(-45)">Recognition</text>
+    <rect x="32" y="390" width="38" height="18" fill="#cacaca" data-value="30.36" data-row="1" data-col="q_recognition" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="33" y="391" width="36" height="16" fill="none" stroke="#ffffff" stroke-width="1" />
+    <rect x="34" y="392" width="34" height="14" fill="none" stroke="#292929" stroke-width="1" />
+    <text x="51.0" y="404" fill="#292929" font-size="15" font-weight="normal">30.4</text>
+    <rect x="32" y="408" width="38" height="18" fill="#cacaca" data-value="30.43" data-row="2" data-col="q_recognition" stroke="#ffffff" stroke-width="0.7" />
+    <text x="51.0" y="422" fill="#292929" font-size="15" font-weight="normal">30.4</text>
+    <rect x="32" y="426" width="38" height="18" fill="#cacaca" data-value="30.37" data-row="3" data-col="q_recognition" stroke="#ffffff" stroke-width="0.7" />
+    <text x="51.0" y="440" fill="#292929" font-size="15" font-weight="normal">30.4</text>
+    <rect x="32" y="444" width="38" height="18" fill="#cacaca" data-value="30.2" data-row="4" data-col="q_recognition" stroke="#ffffff" stroke-width="0.7" />
+    <text x="51.0" y="458" fill="#292929" font-size="15" font-weight="normal">30.2</text>
+    <rect x="32" y="462" width="38" height="18" fill="#cacaca" data-value="30.17" data-row="5" data-col="q_recognition" stroke="#ffffff" stroke-width="0.7" />
+    <text x="51.0" y="476" fill="#292929" font-size="15" font-weight="normal">30.2</text>
+    <rect x="32" y="480" width="38" height="18" fill="#cacaca" data-value="30.1" data-row="6" data-col="q_recognition" stroke="#ffffff" stroke-width="0.7" />
+    <text x="51.0" y="494" fill="#292929" font-size="15" font-weight="normal">30.1</text>
+    <rect x="32" y="498" width="38" height="18" fill="#cacaca" data-value="30.27" data-row="7" data-col="q_recognition" stroke="#ffffff" stroke-width="0.7" />
+    <text x="51.0" y="512" fill="#292929" font-size="15" font-weight="normal">30.3</text>
+    <rect x="32" y="516" width="38" height="18" fill="#cacaca" data-value="30.3" data-row="8" data-col="q_recognition" stroke="#ffffff" stroke-width="0.7" />
+    <text x="51.0" y="530" fill="#292929" font-size="15" font-weight="normal">30.3</text>
+    <rect x="32" y="534" width="38" height="18" fill="#c9c9c9" data-value="30.88" data-row="9" data-col="q_recognition" stroke="#ffffff" stroke-width="0.7" />
+    <text x="51.0" y="548" fill="#292929" font-size="15" font-weight="normal">30.9</text>
+    <rect x="32" y="552" width="38" height="18" fill="#c9c9c9" data-value="30.86" data-row="10" data-col="q_recognition" stroke="#ffffff" stroke-width="0.7" />
+    <text x="51.0" y="566" fill="#292929" font-size="15" font-weight="normal">30.9</text>
+    <text x="0" y="0" text-anchor="start" transform="translate(89.0 384) rotate(-45)">Location</text>
+    <rect x="70" y="390" width="38" height="18" fill="#e5e5e5" data-row="1" data-col="q_location" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="70" y="408" width="38" height="18" fill="#c9c9c9" data-value="31.15" data-row="2" data-col="q_location" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="71" y="409" width="36" height="16" fill="none" stroke="#ffffff" stroke-width="1" />
+    <rect x="72" y="410" width="34" height="14" fill="none" stroke="#292929" stroke-width="1" />
+    <text x="89.0" y="422" fill="#292929" font-size="15" font-weight="normal">31.1</text>
+    <rect x="70" y="426" width="38" height="18" fill="#c9c9c9" data-value="31.15" data-row="3" data-col="q_location" stroke="#ffffff" stroke-width="0.7" />
+    <text x="89.0" y="440" fill="#292929" font-size="15" font-weight="normal">31.1</text>
+    <rect x="70" y="444" width="38" height="18" fill="#c9c9c9" data-value="31.15" data-row="4" data-col="q_location" stroke="#ffffff" stroke-width="0.7" />
+    <text x="89.0" y="458" fill="#292929" font-size="15" font-weight="normal">31.1</text>
+    <rect x="70" y="462" width="38" height="18" fill="#c9c9c9" data-value="31.15" data-row="5" data-col="q_location" stroke="#ffffff" stroke-width="0.7" />
+    <text x="89.0" y="476" fill="#292929" font-size="15" font-weight="normal">31.1</text>
+    <rect x="70" y="480" width="38" height="18" fill="#c9c9c9" data-value="31.15" data-row="6" data-col="q_location" stroke="#ffffff" stroke-width="0.7" />
+    <text x="89.0" y="494" fill="#292929" font-size="15" font-weight="normal">31.1</text>
+    <rect x="70" y="498" width="38" height="18" fill="#c9c9c9" data-value="31.15" data-row="7" data-col="q_location" stroke="#ffffff" stroke-width="0.7" />
+    <text x="89.0" y="512" fill="#292929" font-size="15" font-weight="normal">31.1</text>
+    <rect x="70" y="516" width="38" height="18" fill="#c9c9c9" data-value="31.15" data-row="8" data-col="q_location" stroke="#ffffff" stroke-width="0.7" />
+    <text x="89.0" y="530" fill="#292929" font-size="15" font-weight="normal">31.1</text>
+    <rect x="70" y="534" width="38" height="18" fill="#c9c9c9" data-value="31.31" data-row="9" data-col="q_location" stroke="#ffffff" stroke-width="0.7" />
+    <text x="89.0" y="548" fill="#292929" font-size="15" font-weight="normal">31.3</text>
+    <rect x="70" y="552" width="38" height="18" fill="#c9c9c9" data-value="31.31" data-row="10" data-col="q_location" stroke="#ffffff" stroke-width="0.7" />
+    <text x="89.0" y="566" fill="#292929" font-size="15" font-weight="normal">31.3</text>
+    <text x="0" y="0" text-anchor="start" transform="translate(127.0 384) rotate(-45)">Judgment</text>
+    <rect x="108" y="390" width="38" height="18" fill="#e5e5e5" data-row="1" data-col="q_judge" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="108" y="408" width="38" height="18" fill="#e5e5e5" data-row="2" data-col="q_judge" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="108" y="426" width="38" height="18" fill="#939393" data-value="70.15" data-row="3" data-col="q_judge" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="109" y="427" width="36" height="16" fill="none" stroke="#ffffff" stroke-width="1" />
+    <rect x="110" y="428" width="34" height="14" fill="none" stroke="#292929" stroke-width="1" />
+    <text x="127.0" y="440" fill="#292929" font-size="15" font-weight="normal">70.2</text>
+    <rect x="108" y="444" width="38" height="18" fill="#939393" data-value="70.14" data-row="4" data-col="q_judge" stroke="#ffffff" stroke-width="0.7" />
+    <text x="127.0" y="458" fill="#292929" font-size="15" font-weight="normal">70.1</text>
+    <rect x="108" y="462" width="38" height="18" fill="#939393" data-value="70.15" data-row="5" data-col="q_judge" stroke="#ffffff" stroke-width="0.7" />
+    <text x="127.0" y="476" fill="#292929" font-size="15" font-weight="normal">70.2</text>
+    <rect x="108" y="480" width="38" height="18" fill="#939393" data-value="70.3" data-row="6" data-col="q_judge" stroke="#ffffff" stroke-width="0.7" />
+    <text x="127.0" y="494" fill="#292929" font-size="15" font-weight="normal">70.3</text>
+    <rect x="108" y="498" width="38" height="18" fill="#939393" data-value="70.28" data-row="7" data-col="q_judge" stroke="#ffffff" stroke-width="0.7" />
+    <text x="127.0" y="512" fill="#292929" font-size="15" font-weight="normal">70.3</text>
+    <rect x="108" y="516" width="38" height="18" fill="#929292" data-value="70.36" data-row="8" data-col="q_judge" stroke="#ffffff" stroke-width="0.7" />
+    <text x="127.0" y="530" fill="#000000" font-size="15" font-weight="normal">70.4</text>
+    <rect x="108" y="534" width="38" height="18" fill="#929292" data-value="70.39" data-row="9" data-col="q_judge" stroke="#ffffff" stroke-width="0.7" />
+    <text x="127.0" y="548" fill="#000000" font-size="15" font-weight="normal">70.4</text>
+    <rect x="108" y="552" width="38" height="18" fill="#929292" data-value="70.34" data-row="10" data-col="q_judge" stroke="#ffffff" stroke-width="0.7" />
+    <text x="127.0" y="566" fill="#000000" font-size="15" font-weight="normal">70.3</text>
+    <text x="0" y="0" text-anchor="start" transform="translate(165.0 384) rotate(-45)">Common sense</text>
+    <rect x="146" y="390" width="38" height="18" fill="#e5e5e5" data-row="1" data-col="q_commonsense" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="146" y="408" width="38" height="18" fill="#e5e5e5" data-row="2" data-col="q_commonsense" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="146" y="426" width="38" height="18" fill="#e5e5e5" data-row="3" data-col="q_commonsense" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="146" y="444" width="38" height="18" fill="#939393" data-value="70.17" data-row="4" data-col="q_commonsense" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="147" y="445" width="36" height="16" fill="none" stroke="#ffffff" stroke-width="1" />
+    <rect x="148" y="446" width="34" height="14" fill="none" stroke="#292929" stroke-width="1" />
+    <text x="165.0" y="458" fill="#292929" font-size="15" font-weight="normal">70.2</text>
+    <rect x="146" y="462" width="38" height="18" fill="#939393" data-value="70.17" data-row="5" data-col="q_commonsense" stroke="#ffffff" stroke-width="0.7" />
+    <text x="165.0" y="476" fill="#292929" font-size="15" font-weight="normal">70.2</text>
+    <rect x="146" y="480" width="38" height="18" fill="#939393" data-value="70.17" data-row="6" data-col="q_commonsense" stroke="#ffffff" stroke-width="0.7" />
+    <text x="165.0" y="494" fill="#292929" font-size="15" font-weight="normal">70.2</text>
+    <rect x="146" y="498" width="38" height="18" fill="#939393" data-value="70.17" data-row="7" data-col="q_commonsense" stroke="#ffffff" stroke-width="0.7" />
+    <text x="165.0" y="512" fill="#292929" font-size="15" font-weight="normal">70.2</text>
+    <rect x="146" y="516" width="38" height="18" fill="#939393" data-value="70.17" data-row="8" data-col="q_commonsense" stroke="#ffffff" stroke-width="0.7" />
+    <text x="165.0" y="530" fill="#292929" font-size="15" font-weight="normal">70.2</text>
+    <rect x="146" y="534" width="38" height="18" fill="#939393" data-value="69.79" data-row="9" data-col="q_commonsense" stroke="#ffffff" stroke-width="0.7" />
+    <text x="165.0" y="548" fill="#292929" font-size="15" font-weight="normal">69.8</text>
+    <rect x="146" y="552" width="38" height="18" fill="#939393" data-value="69.88" data-row="10" data-col="q_commonsense" stroke="#ffffff" stroke-width="0.7" />
+    <text x="165.0" y="566" fill="#292929" font-size="15" font-weight="normal">69.9</text>
+    <text x="0" y="0" text-anchor="start" transform="translate(203.0 384) rotate(-45)">Count</text>
+    <rect x="184" y="390" width="38" height="18" fill="#e5e5e5" data-row="1" data-col="q_count" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="184" y="408" width="38" height="18" fill="#e5e5e5" data-row="2" data-col="q_count" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="184" y="426" width="38" height="18" fill="#e5e5e5" data-row="3" data-col="q_count" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="184" y="444" width="38" height="18" fill="#e5e5e5" data-row="4" data-col="q_count" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="184" y="462" width="38" height="18" fill="#bbbbbb" data-value="41.36" data-row="5" data-col="q_count" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="185" y="463" width="36" height="16" fill="none" stroke="#ffffff" stroke-width="1" />
+    <rect x="186" y="464" width="34" height="14" fill="none" stroke="#292929" stroke-width="1" />
+    <text x="203.0" y="476" fill="#292929" font-size="15" font-weight="normal">41.4</text>
+    <rect x="184" y="480" width="38" height="18" fill="#bbbbbb" data-value="41.36" data-row="6" data-col="q_count" stroke="#ffffff" stroke-width="0.7" />
+    <text x="203.0" y="494" fill="#292929" font-size="15" font-weight="normal">41.4</text>
+    <rect x="184" y="498" width="38" height="18" fill="#bbbbbb" data-value="41.37" data-row="7" data-col="q_count" stroke="#ffffff" stroke-width="0.7" />
+    <text x="203.0" y="512" fill="#292929" font-size="15" font-weight="normal">41.4</text>
+    <rect x="184" y="516" width="38" height="18" fill="#bbbbbb" data-value="41.37" data-row="8" data-col="q_count" stroke="#ffffff" stroke-width="0.7" />
+    <text x="203.0" y="530" fill="#292929" font-size="15" font-weight="normal">41.4</text>
+    <rect x="184" y="534" width="38" height="18" fill="#bbbbbb" data-value="41.34" data-row="9" data-col="q_count" stroke="#ffffff" stroke-width="0.7" />
+    <text x="203.0" y="548" fill="#292929" font-size="15" font-weight="normal">41.3</text>
+    <rect x="184" y="552" width="38" height="18" fill="#bbbbbb" data-value="41.37" data-row="10" data-col="q_count" stroke="#ffffff" stroke-width="0.7" />
+    <text x="203.0" y="566" fill="#292929" font-size="15" font-weight="normal">41.4</text>
+    <text x="0" y="0" text-anchor="start" transform="translate(241.0 384) rotate(-45)">Action</text>
+    <rect x="222" y="390" width="38" height="18" fill="#e5e5e5" data-row="1" data-col="q_action" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="222" y="408" width="38" height="18" fill="#e5e5e5" data-row="2" data-col="q_action" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="222" y="426" width="38" height="18" fill="#e5e5e5" data-row="3" data-col="q_action" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="222" y="444" width="38" height="18" fill="#e5e5e5" data-row="4" data-col="q_action" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="222" y="462" width="38" height="18" fill="#e5e5e5" data-row="5" data-col="q_action" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="222" y="480" width="38" height="18" fill="#9f9f9f" data-value="61.09" data-row="6" data-col="q_action" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="223" y="481" width="36" height="16" fill="none" stroke="#ffffff" stroke-width="1" />
+    <rect x="224" y="482" width="34" height="14" fill="none" stroke="#292929" stroke-width="1" />
+    <text x="241.0" y="494" fill="#292929" font-size="15" font-weight="normal">61.1</text>
+    <rect x="222" y="498" width="38" height="18" fill="#9f9f9f" data-value="61.5" data-row="7" data-col="q_action" stroke="#ffffff" stroke-width="0.7" />
+    <text x="241.0" y="512" fill="#292929" font-size="15" font-weight="normal">61.5</text>
+    <rect x="222" y="516" width="38" height="18" fill="#9f9f9f" data-value="61.48" data-row="8" data-col="q_action" stroke="#ffffff" stroke-width="0.7" />
+    <text x="241.0" y="530" fill="#292929" font-size="15" font-weight="normal">61.5</text>
+    <rect x="222" y="534" width="38" height="18" fill="#9f9f9f" data-value="61.31" data-row="9" data-col="q_action" stroke="#ffffff" stroke-width="0.7" />
+    <text x="241.0" y="548" fill="#292929" font-size="15" font-weight="normal">61.3</text>
+    <rect x="222" y="552" width="38" height="18" fill="#9f9f9f" data-value="61.52" data-row="10" data-col="q_action" stroke="#ffffff" stroke-width="0.7" />
+    <text x="241.0" y="566" fill="#292929" font-size="15" font-weight="normal">61.5</text>
+    <text x="0" y="0" text-anchor="start" transform="translate(279.0 384) rotate(-45)">Color</text>
+    <rect x="260" y="390" width="38" height="18" fill="#e5e5e5" data-row="1" data-col="q_color" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="260" y="408" width="38" height="18" fill="#e5e5e5" data-row="2" data-col="q_color" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="260" y="426" width="38" height="18" fill="#e5e5e5" data-row="3" data-col="q_color" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="260" y="444" width="38" height="18" fill="#e5e5e5" data-row="4" data-col="q_color" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="260" y="462" width="38" height="18" fill="#e5e5e5" data-row="5" data-col="q_color" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="260" y="480" width="38" height="18" fill="#e5e5e5" data-row="6" data-col="q_color" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="260" y="498" width="38" height="18" fill="#a7a7a7" data-value="55.47" data-row="7" data-col="q_color" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="261" y="499" width="36" height="16" fill="none" stroke="#ffffff" stroke-width="1" />
+    <rect x="262" y="500" width="34" height="14" fill="none" stroke="#292929" stroke-width="1" />
+    <text x="279.0" y="512" fill="#292929" font-size="15" font-weight="normal">55.5</text>
+    <rect x="260" y="516" width="38" height="18" fill="#a7a7a7" data-value="55.47" data-row="8" data-col="q_color" stroke="#ffffff" stroke-width="0.7" />
+    <text x="279.0" y="530" fill="#292929" font-size="15" font-weight="normal">55.5</text>
+    <rect x="260" y="534" width="38" height="18" fill="#a7a7a7" data-value="55.47" data-row="9" data-col="q_color" stroke="#ffffff" stroke-width="0.7" />
+    <text x="279.0" y="548" fill="#292929" font-size="15" font-weight="normal">55.5</text>
+    <rect x="260" y="552" width="38" height="18" fill="#a7a7a7" data-value="55.47" data-row="10" data-col="q_color" stroke="#ffffff" stroke-width="0.7" />
+    <text x="279.0" y="566" fill="#292929" font-size="15" font-weight="normal">55.5</text>
+    <text x="0" y="0" text-anchor="start" transform="translate(317.0 384) rotate(-45)">Type</text>
+    <rect x="298" y="390" width="38" height="18" fill="#e5e5e5" data-row="1" data-col="q_type" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="298" y="408" width="38" height="18" fill="#e5e5e5" data-row="2" data-col="q_type" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="298" y="426" width="38" height="18" fill="#e5e5e5" data-row="3" data-col="q_type" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="298" y="444" width="38" height="18" fill="#e5e5e5" data-row="4" data-col="q_type" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="298" y="462" width="38" height="18" fill="#e5e5e5" data-row="5" data-col="q_type" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="298" y="480" width="38" height="18" fill="#e5e5e5" data-row="6" data-col="q_type" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="298" y="498" width="38" height="18" fill="#e5e5e5" data-row="7" data-col="q_type" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="298" y="516" width="38" height="18" fill="#c1c1c1" data-value="36.7" data-row="8" data-col="q_type" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="299" y="517" width="36" height="16" fill="none" stroke="#ffffff" stroke-width="1" />
+    <rect x="300" y="518" width="34" height="14" fill="none" stroke="#292929" stroke-width="1" />
+    <text x="317.0" y="530" fill="#292929" font-size="15" font-weight="normal">36.7</text>
+    <rect x="298" y="534" width="38" height="18" fill="#c1c1c1" data-value="36.7" data-row="9" data-col="q_type" stroke="#ffffff" stroke-width="0.7" />
+    <text x="317.0" y="548" fill="#292929" font-size="15" font-weight="normal">36.7</text>
+    <rect x="298" y="552" width="38" height="18" fill="#c1c1c1" data-value="36.7" data-row="10" data-col="q_type" stroke="#ffffff" stroke-width="0.7" />
+    <text x="317.0" y="566" fill="#292929" font-size="15" font-weight="normal">36.7</text>
+    <text x="0" y="0" text-anchor="start" transform="translate(355.0 384) rotate(-45)">Subcategory</text>
+    <rect x="336" y="390" width="38" height="18" fill="#e5e5e5" data-row="1" data-col="q_subcategory" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="336" y="408" width="38" height="18" fill="#e5e5e5" data-row="2" data-col="q_subcategory" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="336" y="426" width="38" height="18" fill="#e5e5e5" data-row="3" data-col="q_subcategory" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="336" y="444" width="38" height="18" fill="#e5e5e5" data-row="4" data-col="q_subcategory" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="336" y="462" width="38" height="18" fill="#e5e5e5" data-row="5" data-col="q_subcategory" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="336" y="480" width="38" height="18" fill="#e5e5e5" data-row="6" data-col="q_subcategory" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="336" y="498" width="38" height="18" fill="#e5e5e5" data-row="7" data-col="q_subcategory" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="336" y="516" width="38" height="18" fill="#e5e5e5" data-row="8" data-col="q_subcategory" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="336" y="534" width="38" height="18" fill="#adadad" data-value="51.51" data-row="9" data-col="q_subcategory" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="337" y="535" width="36" height="16" fill="none" stroke="#ffffff" stroke-width="1" />
+    <rect x="338" y="536" width="34" height="14" fill="none" stroke="#292929" stroke-width="1" />
+    <text x="355.0" y="548" fill="#292929" font-size="15" font-weight="normal">51.5</text>
+    <rect x="336" y="552" width="38" height="18" fill="#adadad" data-value="51.6" data-row="10" data-col="q_subcategory" stroke="#ffffff" stroke-width="0.7" />
+    <text x="355.0" y="566" fill="#292929" font-size="15" font-weight="normal">51.6</text>
+    <text x="0" y="0" text-anchor="start" transform="translate(393.0 384) rotate(-45)">Causal</text>
+    <rect x="374" y="390" width="38" height="18" fill="#e5e5e5" data-row="1" data-col="q_causal" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="374" y="408" width="38" height="18" fill="#e5e5e5" data-row="2" data-col="q_causal" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="374" y="426" width="38" height="18" fill="#e5e5e5" data-row="3" data-col="q_causal" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="374" y="444" width="38" height="18" fill="#e5e5e5" data-row="4" data-col="q_causal" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="374" y="462" width="38" height="18" fill="#e5e5e5" data-row="5" data-col="q_causal" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="374" y="480" width="38" height="18" fill="#e5e5e5" data-row="6" data-col="q_causal" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="374" y="498" width="38" height="18" fill="#e5e5e5" data-row="7" data-col="q_causal" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="374" y="516" width="38" height="18" fill="#e5e5e5" data-row="8" data-col="q_causal" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="374" y="534" width="38" height="18" fill="#e5e5e5" data-row="9" data-col="q_causal" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="374" y="552" width="38" height="18" fill="#e3e3e3" data-value="12.4" data-row="10" data-col="q_causal" stroke="#ffffff" stroke-width="0.7" />
+    <rect x="375" y="553" width="36" height="16" fill="none" stroke="#ffffff" stroke-width="1" />
+    <rect x="376" y="554" width="34" height="14" fill="none" stroke="#292929" stroke-width="1" />
+    <text x="393.0" y="566" fill="#292929" font-size="15" font-weight="normal">12.4</text>
+    <text x="435.0" y="384" font-weight="bold">Avg</text>
+    <rect x="416" y="390" width="38" height="18" fill="#cacaca" data-value="30.36" data-row="1" data-col="Avg" stroke="#ffffff" stroke-width="0.7" />
+    <text x="435.0" y="404" fill="#292929" font-size="15" font-weight="bold">30.4</text>
+    <rect x="416" y="408" width="38" height="18" fill="#c9c9c9" data-value="30.79" data-row="2" data-col="Avg" stroke="#ffffff" stroke-width="0.7" />
+    <text x="435.0" y="422" fill="#292929" font-size="15" font-weight="bold">30.8</text>
+    <rect x="416" y="426" width="38" height="18" fill="#b7b7b7" data-value="43.89" data-row="3" data-col="Avg" stroke="#ffffff" stroke-width="0.7" />
+    <text x="435.0" y="440" fill="#292929" font-size="15" font-weight="bold">43.9</text>
+    <rect x="416" y="444" width="38" height="18" fill="#aeaeae" data-value="50.415" data-row="4" data-col="Avg" stroke="#ffffff" stroke-width="0.7" />
+    <text x="435.0" y="458" fill="#292929" font-size="15" font-weight="bold">50.4</text>
+    <rect x="416" y="462" width="38" height="18" fill="#b1b1b1" data-value="48.6" data-row="5" data-col="Avg" stroke="#ffffff" stroke-width="0.7" />
+    <text x="435.0" y="476" fill="#292929" font-size="15" font-weight="bold">48.6</text>
+    <rect x="416" y="480" width="38" height="18" fill="#aeaeae" data-value="50.695" data-row="6" data-col="Avg" stroke="#ffffff" stroke-width="0.7" />
+    <text x="435.0" y="494" fill="#292929" font-size="15" font-weight="bold">50.7</text>
+    <rect x="416" y="498" width="38" height="18" fill="#adadad" data-value="51.45857142857143" data-row="7" data-col="Avg" stroke="#ffffff" stroke-width="0.7" />
+    <text x="435.0" y="512" fill="#292929" font-size="15" font-weight="bold">51.5</text>
+    <rect x="416" y="516" width="38" height="18" fill="#afafaf" data-value="49.625" data-row="8" data-col="Avg" stroke="#ffffff" stroke-width="0.7" />
+    <text x="435.0" y="530" fill="#292929" font-size="15" font-weight="bold">49.6</text>
+    <rect x="416" y="534" width="38" height="18" fill="#afafaf" data-value="49.855555555555554" data-row="9" data-col="Avg" stroke="#ffffff" stroke-width="0.7" />
+    <text x="435.0" y="548" fill="#292929" font-size="15" font-weight="bold">49.9</text>
+    <rect x="416" y="552" width="38" height="18" fill="#b4b4b4" data-value="46.145" data-row="10" data-col="Avg" stroke="#ffffff" stroke-width="0.7" />
+    <text x="435.0" y="566" fill="#292929" font-size="15" font-weight="bold">46.1</text>
+  </g>
+  <line x1="4" x2="452" y1="579" y2="579" stroke="#b8b8b8" />
+  <text x="4" y="599" text-anchor="start">VQA score</text>
+  <rect x="74" y="585" width="30" height="18" fill="#f4f4f4" stroke="#ffffff" stroke-width="0.7" />
+  <text x="89" y="599" fill="#292929">0</text>
+  <rect x="104" y="585" width="30" height="18" fill="#d2d2d2" stroke="#ffffff" stroke-width="0.7" />
+  <text x="119" y="599" fill="#292929">25</text>
+  <rect x="134" y="585" width="30" height="18" fill="#afafaf" stroke="#ffffff" stroke-width="0.7" />
+  <text x="149" y="599" fill="#292929">50</text>
+  <rect x="164" y="585" width="30" height="18" fill="#8c8c8c" stroke="#ffffff" stroke-width="0.7" />
+  <text x="179" y="599" fill="#000000">75</text>
+  <rect x="194" y="585" width="30" height="18" fill="#696969" stroke="#ffffff" stroke-width="0.7" />
+  <text x="209" y="599" fill="#ffffff">100</text>
+  <rect x="236" y="585" width="22" height="18" fill="#afafaf" />
+  <rect x="237" y="586" width="20" height="16" fill="none" stroke="#ffffff" stroke-width="1" />
+  <rect x="238" y="587" width="18" height="14" fill="none" stroke="#292929" stroke-width="1" />
+  <text x="263" y="599" text-anchor="start">Acquisition</text>
+  <rect x="344" y="585" width="22" height="18" fill="#e5e5e5" />
+  <text x="371" y="599" text-anchor="start">Not yet seen</text>
+</svg>

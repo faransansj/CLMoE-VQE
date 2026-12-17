@@ -1,0 +1,154 @@
+{
+  "complete": true,
+  "dataset": "vqav2",
+  "method": "Vanilla",
+  "fold": null,
+  "seed": 66666,
+  "tasks": [
+    "q_recognition",
+    "q_location",
+    "q_judge",
+    "q_commonsense",
+    "q_count",
+    "q_action",
+    "q_color",
+    "q_type",
+    "q_subcategory",
+    "q_causal"
+  ],
+  "matrices": {
+    "all": {
+      "q_recognition": {
+        "q_recognition": 35.58
+      },
+      "q_location": {
+        "q_recognition": 30.93,
+        "q_location": 34.83
+      },
+      "q_judge": {
+        "q_recognition": 2.86,
+        "q_location": 3.49,
+        "q_judge": 75.26
+      },
+      "q_commonsense": {
+        "q_recognition": 2.98,
+        "q_location": 3.08,
+        "q_judge": 76.08,
+        "q_commonsense": 71.25
+      },
+      "q_count": {
+        "q_recognition": 11.36,
+        "q_location": 7.28,
+        "q_judge": 59.27,
+        "q_commonsense": 60.71,
+        "q_count": 43.99
+      },
+      "q_action": {
+        "q_recognition": 28.31,
+        "q_location": 15.68,
+        "q_judge": 74.75,
+        "q_commonsense": 72.26,
+        "q_count": 32.22,
+        "q_action": 64.06
+      },
+      "q_color": {
+        "q_recognition": 11.14,
+        "q_location": 8.33,
+        "q_judge": 67.62,
+        "q_commonsense": 67.32,
+        "q_count": 20.98,
+        "q_action": 51.7,
+        "q_color": 64.4
+      },
+      "q_type": {
+        "q_recognition": 34.03,
+        "q_location": 22.85,
+        "q_judge": 66.77,
+        "q_commonsense": 64.27,
+        "q_count": 22.75,
+        "q_action": 60.63,
+        "q_color": 47.72,
+        "q_type": 44.1
+      },
+      "q_subcategory": {
+        "q_recognition": 34.84,
+        "q_location": 34.55,
+        "q_judge": 74.5,
+        "q_commonsense": 69.79,
+        "q_count": 33.8,
+        "q_action": 64.12,
+        "q_color": 52.57,
+        "q_type": 41.49,
+        "q_subcategory": 56.3
+      },
+      "q_causal": {
+        "q_recognition": 33.18,
+        "q_location": 29.87,
+        "q_judge": 67.65,
+        "q_commonsense": 71.23,
+        "q_count": 30.47,
+        "q_action": 59.9,
+        "q_color": 48.26,
+        "q_type": 38.03,
+        "q_subcategory": 53.11,
+        "q_causal": 14.25
+      }
+    }
+  },
+  "metrics": {
+    "all": {
+      "AP": 44.595000000000006,
+      "Forget": 6.662222222222223,
+      "BWT": -6.452222222222223
+    }
+  },
+  "profile": {
+    "dataset": "vqav2",
+    "protocol": "vqav2-standard",
+    "fold": null,
+    "scope": "full",
+    "module": "vqacl_tv",
+    "code_subdir": "VL-T5/src",
+    "tasks": [
+      "q_recognition",
+      "q_location",
+      "q_judge",
+      "q_commonsense",
+      "q_count",
+      "q_action",
+      "q_color",
+      "q_type",
+      "q_subcategory",
+      "q_causal"
+    ],
+    "seed": 66666,
+    "comp_cate": "G-1",
+    "epochs": 3,
+    "train_topk": -1,
+    "valid_topk": -1,
+    "m_size": 5000,
+    "has_composition": false,
+    "expected_group_segments": 50,
+    "method": "Vanilla",
+    "memory": false
+  },
+  "stage_sha256": {
+    "stage-00.json": "a168b69e35a0f48207485804ab54eac9a2cba9fef6b6e73a561b17452d80e760",
+    "stage-01.json": "b41ec2646c149626b3e2d190559bc617e2adedeb702173a5b4884f4307920c9e",
+    "stage-02.json": "b6e06371426ec6a890f8247e36371c06d58825e6d01cb4c9b86936290a4b79cc",
+    "stage-03.json": "1b94a30b5fb6adeb73176e3b7bb0277d2d4defae50a179f5c0961a1ee53c541d",
+    "stage-04.json": "ff660281b59cf394be9fc96aeab9155239e5cbcfba7c9158f2f35bb411e2c64f",
+    "stage-05.json": "bb4015a43aae9d1f2afd2b7cba7b5b60abc8e90b36dade61e0786130bcc8b024",
+    "stage-06.json": "430f8b8c6260608d83a268d1d7b847bae16f7341e74e07fb74d72dbd3c3e7243",
+    "stage-07.json": "1b6b7dafc768678480a78d6fcf2c1900489bc65677a6ceb8efa0189af55d6a43",
+    "stage-08.json": "b7f65c36995493d24d202b410f2a50eee2abcbcac7bce89f96f2f3a44e15825b",
+    "stage-09.json": "d84cdf42397fe5bcc402f13f72a20818457aeac2f083f75780b06a4673c07497"
+  },
+  "setup_sha256": "e4f747c4471bfb02cba4bf606110b5195ca680d44643c4eab6a6a3b318c51b25",
+  "peak_allocated": 7267747840,
+  "peak_reserved": 7614758912,
+  "started_at": 1795428430.364222,
+  "ended_at": 1795432943.5097,
+  "job": "2857412",
+  "strict_reload": true
+}

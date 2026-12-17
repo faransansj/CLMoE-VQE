@@ -1,0 +1,94 @@
+# /scratch2/faransansj/scot-continuation-20261103/full-pretrained-standard-20261103-v2/sources/public/VL-T5/src/trainer_base.py
+be09495accbed2568ddc6957090cb02cffefdcb85d9d54b95e49a23d82a77ced  /scratch2/faransansj/scot-continuation-20261103/full-pretrained-standard-20261103-v2/sources/public/VL-T5/src/trainer_base.py
+152:            if not self.args.freeze:
+158:                        "params": [p for n, p in self.model.named_parameters() if not any(nd in n for nd in no_decay)],
+162:                        "params": [p for n, p in self.model.named_parameters() if any(nd in n for nd in no_decay)],
+168:                for n, p in self.model.named_parameters():
+169:                    p.requires_grad = False
+172:                for n, p in self.model.module.shared.named_parameters():
+173:                    p.requires_grad = True
+174:                # self.model.module.encoder.prefix.requires_grad = True
+175:                # for n, p in self.model.module.encoder.prompt_pool_module.named_parameters():
+176:                #     p.requires_grad = True
+180:                        "params": [p for n, p in self.model.named_parameters() if
+181:                                   not any(nd in n for nd in no_decay) and p.requires_grad],
+185:                        "params": [p for n, p in self.model.named_parameters() if
+186:                                   any(nd in n for nd in no_decay) and p.requires_grad],
+200:                list(self.model.parameters()), self.args.lr)
+# /scratch2/faransansj/scot-continuation-20261103/full-pretrained-standard-20261103-v2/sources/public/VL-T5/src/param.py
+d89ee0d8aa5b472d9309089cc1ea8179654b1303f322295157fa7aebf34d2198  /scratch2/faransansj/scot-continuation-20261103/full-pretrained-standard-20261103-v2/sources/public/VL-T5/src/param.py
+176:    parser.add_argument("--freeze", action='store_true')
+# /scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/nextqa/trainer_base.py
+ca6ab96348f53d4539490a42ccf27ee41b662a991a27adc17e5c9cc0806bdc32  /scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/nextqa/trainer_base.py
+153:            if not self.args.freeze:
+156:                        "params": [p for n, p in self.model.named_parameters() if not any(nd in n for nd in no_decay)],
+160:                        "params": [p for n, p in self.model.named_parameters() if any(nd in n for nd in no_decay)],
+166:            #     for n, p in self.model.named_parameters():
+167:            #         p.requires_grad = False
+169:            #     for n, p in self.model.module.shared.named_parameters():
+170:            #         p.requires_grad = True
+174:            #             "params": [p for n, p in self.model.named_parameters() if
+175:            #                        not any(nd in n for nd in no_decay) and p.requires_grad],
+179:            #             "params": [p for n, p in self.model.named_parameters() if
+180:            #                        any(nd in n for nd in no_decay) and p.requires_grad],
+186:                for n, p in self.model.named_parameters():
+187:                    p.requires_grad = False
+189:                for n, p in self.model.module.shared.named_parameters():
+190:                    p.requires_grad = True
+192:                # for n, p in self.model.module.decoder.named_parameters():
+193:                #     p.requires_grad = True
+197:                        "params": [p for n, p in self.model.named_parameters() if
+198:                                   not any(nd in n for nd in no_decay) and p.requires_grad],
+202:                        "params": [p for n, p in self.model.named_parameters() if
+203:                                   any(nd in n for nd in no_decay) and p.requires_grad],
+215:                list(self.model.parameters()), self.args.lr)
+# /scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/nextqa/param.py
+1259ac1ad2653ee4fb0256a0a381fe696013b7fa435575881100530b53bdfe7c  /scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/nextqa/param.py
+176:    parser.add_argument("--freeze", action='store_true')
+# /scratch2/faransansj/scot-continuation-20261103/full-pretrained-standard-20261103-v2/sources/paper/VL-T5/src/trainer_base.py
+be09495accbed2568ddc6957090cb02cffefdcb85d9d54b95e49a23d82a77ced  /scratch2/faransansj/scot-continuation-20261103/full-pretrained-standard-20261103-v2/sources/paper/VL-T5/src/trainer_base.py
+152:            if not self.args.freeze:
+158:                        "params": [p for n, p in self.model.named_parameters() if not any(nd in n for nd in no_decay)],
+162:                        "params": [p for n, p in self.model.named_parameters() if any(nd in n for nd in no_decay)],
+168:                for n, p in self.model.named_parameters():
+169:                    p.requires_grad = False
+172:                for n, p in self.model.module.shared.named_parameters():
+173:                    p.requires_grad = True
+174:                # self.model.module.encoder.prefix.requires_grad = True
+175:                # for n, p in self.model.module.encoder.prompt_pool_module.named_parameters():
+176:                #     p.requires_grad = True
+180:                        "params": [p for n, p in self.model.named_parameters() if
+181:                                   not any(nd in n for nd in no_decay) and p.requires_grad],
+185:                        "params": [p for n, p in self.model.named_parameters() if
+186:                                   any(nd in n for nd in no_decay) and p.requires_grad],
+200:                list(self.model.parameters()), self.args.lr)
+# /scratch2/faransansj/scot-continuation-20261103/full-pretrained-standard-20261103-v2/sources/paper/VL-T5/src/param.py
+d89ee0d8aa5b472d9309089cc1ea8179654b1303f322295157fa7aebf34d2198  /scratch2/faransansj/scot-continuation-20261103/full-pretrained-standard-20261103-v2/sources/paper/VL-T5/src/param.py
+176:    parser.add_argument("--freeze", action='store_true')
+# /scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/nextqa/trainer_base.py
+ca6ab96348f53d4539490a42ccf27ee41b662a991a27adc17e5c9cc0806bdc32  /scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/nextqa/trainer_base.py
+153:            if not self.args.freeze:
+156:                        "params": [p for n, p in self.model.named_parameters() if not any(nd in n for nd in no_decay)],
+160:                        "params": [p for n, p in self.model.named_parameters() if any(nd in n for nd in no_decay)],
+166:            #     for n, p in self.model.named_parameters():
+167:            #         p.requires_grad = False
+169:            #     for n, p in self.model.module.shared.named_parameters():
+170:            #         p.requires_grad = True
+174:            #             "params": [p for n, p in self.model.named_parameters() if
+175:            #                        not any(nd in n for nd in no_decay) and p.requires_grad],
+179:            #             "params": [p for n, p in self.model.named_parameters() if
+180:            #                        any(nd in n for nd in no_decay) and p.requires_grad],
+186:                for n, p in self.model.named_parameters():
+187:                    p.requires_grad = False
+189:                for n, p in self.model.module.shared.named_parameters():
+190:                    p.requires_grad = True
+192:                # for n, p in self.model.module.decoder.named_parameters():
+193:                #     p.requires_grad = True
+197:                        "params": [p for n, p in self.model.named_parameters() if
+198:                                   not any(nd in n for nd in no_decay) and p.requires_grad],
+202:                        "params": [p for n, p in self.model.named_parameters() if
+203:                                   any(nd in n for nd in no_decay) and p.requires_grad],
+215:                list(self.model.parameters()), self.args.lr)
+# /scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/nextqa/param.py
+1259ac1ad2653ee4fb0256a0a381fe696013b7fa435575881100530b53bdfe7c  /scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/nextqa/param.py
+176:    parser.add_argument("--freeze", action='store_true')

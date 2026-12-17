@@ -1,0 +1,80 @@
+{
+  "dataset": "nextqa",
+  "method": "Vanilla",
+  "tasks": [
+    "CW",
+    "TN",
+    "TC",
+    "DL",
+    "DB",
+    "DC",
+    "DO",
+    "CH"
+  ],
+  "matrix": {
+    "CW": {
+      "CW": 13.529943641967648
+    },
+    "TN": {
+      "CW": 11.132963669174565,
+      "TN": 10.800496190672217
+    },
+    "TC": {
+      "CW": 12.177551559011969,
+      "TN": 10.507595984184368,
+      "TC": 24.604872149667536
+    },
+    "DL": {
+      "CW": 9.614746229931521,
+      "TN": 10.308937619856298,
+      "TC": 21.058578041398025,
+      "DL": 32.346040652937596
+    },
+    "DB": {
+      "CW": 10.041565123191344,
+      "TN": 8.337425596230869,
+      "TC": 15.438010856078389,
+      "DL": 25.656372960838112,
+      "DB": 72.9319139006259
+    },
+    "DC": {
+      "CW": 8.54343611675331,
+      "TN": 9.069905513302837,
+      "TC": 18.15257775326081,
+      "DL": 25.949403687077517,
+      "DB": 71.0563120655532,
+      "DC": 89.6710863672991
+    },
+    "DO": {
+      "CW": 11.135199867700504,
+      "TN": 11.01171157651652,
+      "TC": 23.05059980690075,
+      "DL": 31.924632441098222,
+      "DB": 66.442161772074,
+      "DC": 91.72588088784704,
+      "DO": 51.83017050880609
+    },
+    "CH": {
+      "CW": 10.777022354643139,
+      "TN": 9.887127783362994,
+      "TC": 22.8902202964867,
+      "DL": 26.98790277522424,
+      "DB": 51.06335936220678,
+      "DC": 91.69163431250458,
+      "DO": 49.62737656356878,
+      "CH": 18.100567787573635
+    }
+  },
+  "subset": "all",
+  "fold": "G1",
+  "seed": 6666,
+  "provenance": {
+    "source": "experiments/paper_results/logs/baseline_archive/paper-baselines-20261123.Jp3xMl/runs/Vanilla-nextqa-G1/complete.json",
+    "sha256": "4ed0999de7106e8d9fc33daa46b09815acb2665a4df39b1e66fb93b50674e028",
+    "job": "2857421",
+    "backbone_sha256": "8e8b2a789e026b4fd39cd8c324ef76d7b20139cf8901ded31feb75bebe136a83",
+    "initial_state_sha256": "a2f8970226e0276ced218367a1b94f29da8597f91cbf13d09248020dc4cbf2e1",
+    "raw_certificate": "experiments/paper_results/logs/baseline_archive/paper-baselines-20261123.Jp3xMl/certificate-Vanilla-nextqa-G1.json",
+    "note": "Controlled Protocol A port; native full-weight optimization and dropout vs frozen Ours; ER separately updates on replay."
+  }
+}

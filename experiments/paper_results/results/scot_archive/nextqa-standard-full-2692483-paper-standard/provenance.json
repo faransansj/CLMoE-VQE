@@ -1,0 +1,5578 @@
+{
+  "kind": "SCoT-protocol-training",
+  "schema_version": 1,
+  "status": "native_training_completed",
+  "precision": "bf16",
+  "dataset": "nextqa",
+  "protocol": "nextqa-standard",
+  "fold": null,
+  "scope": "full",
+  "variant": "paper",
+  "readiness": "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/readiness.json",
+  "readiness_sha256": "fe88b978193e6e9a01320c58d62e7f6e842eb1c19221f388771ba2cc0c553ed4",
+  "script_sha256": "2a572786d9340d393c054aaf7685231886f961f2111c887bafdaece21290dfb6",
+  "run": "/scratch2/faransansj/scot-continuation-20261103/runs/nextqa-standard-full-2692483-paper-standard",
+  "code": "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper",
+  "profile": {
+    "dataset": "nextqa",
+    "protocol": "nextqa-standard",
+    "fold": null,
+    "scope": "full",
+    "module": "nextqa_tv",
+    "code_subdir": "VL-T5/nextqa",
+    "tasks": [
+      "CW",
+      "TN",
+      "TC",
+      "DL",
+      "DB",
+      "DC",
+      "DO",
+      "CH"
+    ],
+    "seed": 10,
+    "comp_cate": "G5",
+    "epochs": 3,
+    "train_topk": -1,
+    "valid_topk": -1,
+    "m_size": 500,
+    "has_composition": false,
+    "expected_group_segments": 40
+  },
+  "tasks": [
+    "CW",
+    "TN",
+    "TC",
+    "DL",
+    "DB",
+    "DC",
+    "DO",
+    "CH"
+  ],
+  "source_files_sha256": {
+    "Question_type.py": "7401aa992f0e17f5d644953df830ffc61f1c8859cdfc3b0041bb743e2b72adb9",
+    "Question_type_nextqa.py": "95c8c0c4ca38e233c55de8861768e2fe85af316ea61c0b20ac005d980e1db5ea",
+    "README.md": "748e5536f999d13a4396a85389f3b7613b019a7a89d887e89f860ce2327df64a",
+    "VL-T5/init.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "VL-T5/nextqa/dist_utils.py": "c2adfb5e3d81e8f6dd13c2b4df7b04534b8c7489979233d4d7c62cb73f47c8ff",
+    "VL-T5/nextqa/init.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "VL-T5/nextqa/modeling_t5_our.py": "3ae184fff06e552314522e9b12b4a13da5313787938d237a7e3a5107ae8e92b4",
+    "VL-T5/nextqa/nextqa_data.py": "531e25236c2ed38987250a00e3ec5944fd42c62cd4271f9dbf272c9d2b8a2320",
+    "VL-T5/nextqa/nextqa_tv.py": "cc8bc346fa789b43a04cc94298bc28c0290b09193a1f20f79dc2a2cf28165047",
+    "VL-T5/nextqa/nltk_data/corpora/init.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "VL-T5/nextqa/nltk_data/corpora/wordnet.zip": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+    "VL-T5/nextqa/nltk_data/init.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "VL-T5/nextqa/nltk_data/tokenizers/init.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "VL-T5/nextqa/nltk_data/tokenizers/punkt.zip": "51c3078994aeaf650bfc8e028be4fb42b4a0d177d41c012b6a983979653660ec",
+    "VL-T5/nextqa/nltk_data/tokenizers/punkt_tab.zip": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+    "VL-T5/nextqa/param.py": "1259ac1ad2653ee4fb0256a0a381fe696013b7fa435575881100530b53bdfe7c",
+    "VL-T5/nextqa/stopwords.txt": "75541a04474c54c42ce69c2c1c0dcaadb90c2d3e61843dbc807aeef72e15eda5",
+    "VL-T5/nextqa/task_vector.py": "92c4e1f41ba1210d9f486c4f09584ef7a464e4d619745418640370de29bd3d2c",
+    "VL-T5/nextqa/tokenization.py": "69267ed4f23b1e6eb94705eb0daa1f3f81c8cb4e1e0e789e84e2cf61b60a00c0",
+    "VL-T5/nextqa/train_job.sh": "066422a4a2da88cd4c4d07719e9fbd6a3e56e66b13a93422bc7ff4e873dba04e",
+    "VL-T5/nextqa/train_tv.sh": "69ad14ab09f91246fba3abea6ea94032f09d26a799f0abd2e4174a18e02b5170",
+    "VL-T5/nextqa/trainer_base.py": "ca6ab96348f53d4539490a42ccf27ee41b662a991a27adc17e5c9cc0806bdc32",
+    "VL-T5/nextqa/utils.py": "c1fa03d7f489b62cb2dea9cb381d1b6209e4e9fcdb96b660ce37672e56f4d0f9",
+    "VL-T5/nextqa/vqa_model_nextqa.py": "d8c23826291f2bfdce08ba5e19c6a73964264a375c45db40925c72a19ef01441",
+    "VL-T5/scripts/VQACL.sh": "3ca704b625888a67029697d28b4ce56926e8a663edb5f4355007b80d6f985689",
+    "VL-T5/scripts/VQACL_COMP.sh": "d1b2c98f73a69bfd7e9fc1559d621f25d6f740378ee3d3b9682d2f6f723a06bd",
+    "VL-T5/scripts/VQACL_COMP_train.sh": "48388e67e919565bcb33c0933f9021064cc3ac0f344500a4aa53fc15d286c3e5",
+    "VL-T5/scripts/VQACL_train.sh": "9a399ad30c88d000789f8f2da64a2746e42a0e82ba5c60d4f9a1979d4fbac918",
+    "VL-T5/scripts/init.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "VL-T5/src/dist_utils.py": "c2adfb5e3d81e8f6dd13c2b4df7b04534b8c7489979233d4d7c62cb73f47c8ff",
+    "VL-T5/src/init.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "VL-T5/src/modeling_t5_our.py": "9b28d35bcfc85ffb29fb6ded9de235da4bbb76b21eb363d070e6caa8a9de906f",
+    "VL-T5/src/param.py": "d89ee0d8aa5b472d9309089cc1ea8179654b1303f322295157fa7aebf34d2198",
+    "VL-T5/src/task_vector.py": "92c4e1f41ba1210d9f486c4f09584ef7a464e4d619745418640370de29bd3d2c",
+    "VL-T5/src/tokenization.py": "69267ed4f23b1e6eb94705eb0daa1f3f81c8cb4e1e0e789e84e2cf61b60a00c0",
+    "VL-T5/src/trainer_base.py": "be09495accbed2568ddc6957090cb02cffefdcb85d9d54b95e49a23d82a77ced",
+    "VL-T5/src/utils.py": "8bdc727c88f47ef8b4ffacedbb293fff849ae4b7977255d0e39aad3884049930",
+    "VL-T5/src/vqa_data.py": "ea69c314f6b95338a1c43edb26a3ed2ac77bc981b4f666b37fbb4d99deef1638",
+    "VL-T5/src/vqa_data_memory.py": "573149bbd1fa3a06efa5b1061f2e8a095605be2cfbd2ca6575c5c99b99dfb08f",
+    "VL-T5/src/vqa_model.py": "d3ff0c3815b4463fac5800f8c990e335a059638642cd812904f0ef4a1d3891e6",
+    "VL-T5/src/vqacl_comp_tv.py": "171d147b99427d4aa256fcf7258bdf5baf84896bc407b2fedc3b81a360507f60",
+    "VL-T5/src/vqacl_tv.py": "949f114b9981476c981b49c37accfbb8e13cc6bf4d4ff06c3d8c0cf7ec708423",
+    "download_backbones.py": "29455b621c3ebb7e1601ff462fff38cb3989ac3e03251583c0a528626dcc3662",
+    "index.html": "926d4ad4469cd4d0be9b4f4da5d69161995b590d834fbedee64e33f753662614",
+    "static/css/bulma-carousel.min.css": "9d586b0d953f9dedc8ff3e8b5d611bc943849afefdb0f18a11bb0fed258b9072",
+    "static/css/bulma-slider.min.css": "9bd5f05ad71360d0e87f21dd3d07d94c080486342f335ff041f5394c6aa6dac9",
+    "static/css/bulma.css.map.txt": "2dd7317e7daa3390397b28665ad4398be313b93114747cb9e0052030b771143f",
+    "static/css/bulma.min.css": "58b28659220961ead137cb5b346b5759562750ce703094d70fc786e0db467033",
+    "static/css/fontawesome.all.min.css": "af1e6edc875a382b338bb25bd7c5c3f474a7f1b36212002a5896dd06f2186325",
+    "static/css/index.css": "747bae5899d9a93f21caa423e264b2b7ed7ec2b12e1f57be1a715f8103c5c744",
+    "static/images/analysis.png": "c47565f443d8f1707b24d6395cb0171c8778c1b910639303254988b170b403c4",
+    "static/images/model.png": "dc158e6e22e564a7619f715c5527093fce0d9a4a1b75f830118c2117d22d24f9",
+    "static/images/results.png": "c61d3c6267a8a0b6843159946409266520ba140b0f28df7aa712237a0619aa4b",
+    "static/images/stability_plasticity_vqav5.jpg": "4249d632f95a70a8a54163df476ae8f96a347346ea7cec4fe8be65e24367ade1",
+    "static/images/stability_plasticity_vqav5.pdf": "44ba1528ded0110323d693dfb9f727d44541767dc0b2c08f79f163fcda498316",
+    "static/images/teaser.png": "95c641854df49c16019081b1524f3fa3602cf1ec5bf17c268bc8c945ee6ef31a",
+    "static/js/bulma-carousel.js": "ee6667c8ae6dabe1bb14d8792b32687fb9d130c31f3dcf582b03c611c2f0edf1",
+    "static/js/bulma-carousel.min.js": "a8a47bef2cd50640d82aea128360690086ccb6617c6858ee4c71559c88e4a732",
+    "static/js/bulma-slider.js": "a77efa04a36ff2815e057a0bf0ee911216f3c03904b94726018d636057f1e723",
+    "static/js/bulma-slider.min.js": "e520e9ef6e3223ecfbb50b4649d238af5a85af9161800ad1d003dac80d748f24",
+    "static/js/fontawesome.all.min.js": "20a3ef6979bbe5e4de1afaecc703e1d34cbc5e3ceab36d378539506327692d72",
+    "static/js/index.js": "e3bfc9cf8875689f97ef1a79cafd61f00c0bb25e4a89ba151113b4e990db3f5a"
+  },
+  "source_patches": [
+    {
+      "path": "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/patches/0006-nextqa-execution.patch",
+      "sha256": "198fcaa16d9e29e960049088c0acebf81b4129efe7ad31b1005a7e90776f52bf"
+    },
+    {
+      "path": "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/patches/0007-nextqa-paper-consolidation.patch",
+      "sha256": "f6adf3fd118c2c0a1084ea6f87322186dfce6df81321122ad7af8c2f96851215"
+    }
+  ],
+  "training_flags": [
+    "--distributed",
+    "--multiGPU",
+    "--optim",
+    "adamw",
+    "--warmup_ratio",
+    "0.1",
+    "--clip_grad_norm",
+    "5",
+    "--lr",
+    "1e-4",
+    "--epochs",
+    "3",
+    "--num_workers",
+    "4",
+    "--backbone",
+    "models/t5-base",
+    "--output",
+    "/scratch2/faransansj/scot-continuation-20261103/runs/nextqa-standard-full-2692483-paper-standard/snap",
+    "--num_beams",
+    "5",
+    "--batch_size",
+    "80",
+    "--valid_batch_size",
+    "100",
+    "--comp_cate",
+    "G5",
+    "--now_train",
+    "--memory",
+    "--m_size",
+    "500",
+    "--seed",
+    "10",
+    "--train_topk",
+    "-1",
+    "--valid_topk",
+    "-1",
+    "--fp16",
+    "--ifseed",
+    "--proto_beta",
+    "0.5",
+    "--proto_alpha",
+    "0.3",
+    "--gradient_accumulation_steps",
+    "1"
+  ],
+  "native_train_argv": [
+    "/scratch2/faransansj/scot-continuation-20261103/venv-nextqa-20261104/bin/python",
+    "-m",
+    "nextqa_tv",
+    "--distributed",
+    "--multiGPU",
+    "--optim",
+    "adamw",
+    "--warmup_ratio",
+    "0.1",
+    "--clip_grad_norm",
+    "5",
+    "--lr",
+    "1e-4",
+    "--epochs",
+    "3",
+    "--num_workers",
+    "4",
+    "--backbone",
+    "models/t5-base",
+    "--output",
+    "/scratch2/faransansj/scot-continuation-20261103/runs/nextqa-standard-full-2692483-paper-standard/snap",
+    "--num_beams",
+    "5",
+    "--batch_size",
+    "80",
+    "--valid_batch_size",
+    "100",
+    "--comp_cate",
+    "G5",
+    "--now_train",
+    "--memory",
+    "--m_size",
+    "500",
+    "--seed",
+    "10",
+    "--train_topk",
+    "-1",
+    "--valid_topk",
+    "-1",
+    "--fp16",
+    "--ifseed",
+    "--proto_beta",
+    "0.5",
+    "--proto_alpha",
+    "0.3",
+    "--gradient_accumulation_steps",
+    "1"
+  ],
+  "slurm_job_id": "2692483",
+  "original_paper_reproduction": false,
+  "diagnostic_only": false,
+  "native_boundaries": [
+    {
+      "kind": "native_stage_groups",
+      "line": "[STAGE] task=CW active_groups=['G3', 'G2', 'G1', 'G0', 'G4'] holdout=G5"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G3",
+      "task": "CW",
+      "line": "-------- Training the cate group  G3  of task  CW ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G2",
+      "task": "CW",
+      "line": "-------- Training the cate group  G2  of task  CW ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G1",
+      "task": "CW",
+      "line": "-------- Training the cate group  G1  of task  CW ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G0",
+      "task": "CW",
+      "line": "-------- Training the cate group  G0  of task  CW ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G4",
+      "task": "CW",
+      "line": "-------- Training the cate group  G4  of task  CW ------"
+    },
+    {
+      "kind": "native_consolidation_begin",
+      "task": "CW",
+      "index": "0",
+      "line": "[CONSOLIDATE] task=CW index=0 begin"
+    },
+    {
+      "kind": "native_consolidation_end",
+      "task": "CW",
+      "checkpoint": "/scratch2/faransansj/scot-continuation-20261103/runs/nextqa-standard-full-2692483-paper-standard/snap/CW_ft.pth",
+      "line": "[CONSOLIDATE] task=CW end checkpoint=/scratch2/faransansj/scot-continuation-20261103/runs/nextqa-standard-full-2692483-paper-standard/snap/CW_ft.pth"
+    },
+    {
+      "kind": "native_stage_groups",
+      "line": "[STAGE] task=TN active_groups=['G1', 'G0', 'G2', 'G4', 'G3'] holdout=G5"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G1",
+      "task": "TN",
+      "line": "-------- Training the cate group  G1  of task  TN ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G0",
+      "task": "TN",
+      "line": "-------- Training the cate group  G0  of task  TN ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G2",
+      "task": "TN",
+      "line": "-------- Training the cate group  G2  of task  TN ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G4",
+      "task": "TN",
+      "line": "-------- Training the cate group  G4  of task  TN ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G3",
+      "task": "TN",
+      "line": "-------- Training the cate group  G3  of task  TN ------"
+    },
+    {
+      "kind": "native_consolidation_begin",
+      "task": "TN",
+      "index": "1",
+      "line": "[CONSOLIDATE] task=TN index=1 begin"
+    },
+    {
+      "kind": "native_consolidation_end",
+      "task": "TN",
+      "checkpoint": "/scratch2/faransansj/scot-continuation-20261103/runs/nextqa-standard-full-2692483-paper-standard/snap/TN_ft.pth",
+      "line": "[CONSOLIDATE] task=TN end checkpoint=/scratch2/faransansj/scot-continuation-20261103/runs/nextqa-standard-full-2692483-paper-standard/snap/TN_ft.pth"
+    },
+    {
+      "kind": "native_stage_groups",
+      "line": "[STAGE] task=TC active_groups=['G0', 'G1', 'G4', 'G3', 'G2'] holdout=G5"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G0",
+      "task": "TC",
+      "line": "-------- Training the cate group  G0  of task  TC ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G1",
+      "task": "TC",
+      "line": "-------- Training the cate group  G1  of task  TC ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G4",
+      "task": "TC",
+      "line": "-------- Training the cate group  G4  of task  TC ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G3",
+      "task": "TC",
+      "line": "-------- Training the cate group  G3  of task  TC ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G2",
+      "task": "TC",
+      "line": "-------- Training the cate group  G2  of task  TC ------"
+    },
+    {
+      "kind": "native_consolidation_begin",
+      "task": "TC",
+      "index": "2",
+      "line": "[CONSOLIDATE] task=TC index=2 begin"
+    },
+    {
+      "kind": "native_consolidation_end",
+      "task": "TC",
+      "checkpoint": "/scratch2/faransansj/scot-continuation-20261103/runs/nextqa-standard-full-2692483-paper-standard/snap/TC_ft.pth",
+      "line": "[CONSOLIDATE] task=TC end checkpoint=/scratch2/faransansj/scot-continuation-20261103/runs/nextqa-standard-full-2692483-paper-standard/snap/TC_ft.pth"
+    },
+    {
+      "kind": "native_stage_groups",
+      "line": "[STAGE] task=DL active_groups=['G2', 'G1', 'G4', 'G0', 'G3'] holdout=G5"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G2",
+      "task": "DL",
+      "line": "-------- Training the cate group  G2  of task  DL ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G1",
+      "task": "DL",
+      "line": "-------- Training the cate group  G1  of task  DL ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G4",
+      "task": "DL",
+      "line": "-------- Training the cate group  G4  of task  DL ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G0",
+      "task": "DL",
+      "line": "-------- Training the cate group  G0  of task  DL ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G3",
+      "task": "DL",
+      "line": "-------- Training the cate group  G3  of task  DL ------"
+    },
+    {
+      "kind": "native_consolidation_begin",
+      "task": "DL",
+      "index": "3",
+      "line": "[CONSOLIDATE] task=DL index=3 begin"
+    },
+    {
+      "kind": "native_consolidation_end",
+      "task": "DL",
+      "checkpoint": "/scratch2/faransansj/scot-continuation-20261103/runs/nextqa-standard-full-2692483-paper-standard/snap/DL_ft.pth",
+      "line": "[CONSOLIDATE] task=DL end checkpoint=/scratch2/faransansj/scot-continuation-20261103/runs/nextqa-standard-full-2692483-paper-standard/snap/DL_ft.pth"
+    },
+    {
+      "kind": "native_stage_groups",
+      "line": "[STAGE] task=DB active_groups=['G1', 'G3', 'G0', 'G4', 'G2'] holdout=G5"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G1",
+      "task": "DB",
+      "line": "-------- Training the cate group  G1  of task  DB ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G3",
+      "task": "DB",
+      "line": "-------- Training the cate group  G3  of task  DB ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G0",
+      "task": "DB",
+      "line": "-------- Training the cate group  G0  of task  DB ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G4",
+      "task": "DB",
+      "line": "-------- Training the cate group  G4  of task  DB ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G2",
+      "task": "DB",
+      "line": "-------- Training the cate group  G2  of task  DB ------"
+    },
+    {
+      "kind": "native_consolidation_begin",
+      "task": "DB",
+      "index": "4",
+      "line": "[CONSOLIDATE] task=DB index=4 begin"
+    },
+    {
+      "kind": "native_consolidation_end",
+      "task": "DB",
+      "checkpoint": "/scratch2/faransansj/scot-continuation-20261103/runs/nextqa-standard-full-2692483-paper-standard/snap/DB_ft.pth",
+      "line": "[CONSOLIDATE] task=DB end checkpoint=/scratch2/faransansj/scot-continuation-20261103/runs/nextqa-standard-full-2692483-paper-standard/snap/DB_ft.pth"
+    },
+    {
+      "kind": "native_stage_groups",
+      "line": "[STAGE] task=DC active_groups=['G4', 'G2', 'G1', 'G0', 'G3'] holdout=G5"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G4",
+      "task": "DC",
+      "line": "-------- Training the cate group  G4  of task  DC ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G2",
+      "task": "DC",
+      "line": "-------- Training the cate group  G2  of task  DC ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G1",
+      "task": "DC",
+      "line": "-------- Training the cate group  G1  of task  DC ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G0",
+      "task": "DC",
+      "line": "-------- Training the cate group  G0  of task  DC ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G3",
+      "task": "DC",
+      "line": "-------- Training the cate group  G3  of task  DC ------"
+    },
+    {
+      "kind": "native_consolidation_begin",
+      "task": "DC",
+      "index": "5",
+      "line": "[CONSOLIDATE] task=DC index=5 begin"
+    },
+    {
+      "kind": "native_consolidation_end",
+      "task": "DC",
+      "checkpoint": "/scratch2/faransansj/scot-continuation-20261103/runs/nextqa-standard-full-2692483-paper-standard/snap/DC_ft.pth",
+      "line": "[CONSOLIDATE] task=DC end checkpoint=/scratch2/faransansj/scot-continuation-20261103/runs/nextqa-standard-full-2692483-paper-standard/snap/DC_ft.pth"
+    },
+    {
+      "kind": "native_stage_groups",
+      "line": "[STAGE] task=DO active_groups=['G1', 'G4', 'G0', 'G3', 'G2'] holdout=G5"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G1",
+      "task": "DO",
+      "line": "-------- Training the cate group  G1  of task  DO ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G4",
+      "task": "DO",
+      "line": "-------- Training the cate group  G4  of task  DO ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G0",
+      "task": "DO",
+      "line": "-------- Training the cate group  G0  of task  DO ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G3",
+      "task": "DO",
+      "line": "-------- Training the cate group  G3  of task  DO ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G2",
+      "task": "DO",
+      "line": "-------- Training the cate group  G2  of task  DO ------"
+    },
+    {
+      "kind": "native_consolidation_begin",
+      "task": "DO",
+      "index": "6",
+      "line": "[CONSOLIDATE] task=DO index=6 begin"
+    },
+    {
+      "kind": "native_consolidation_end",
+      "task": "DO",
+      "checkpoint": "/scratch2/faransansj/scot-continuation-20261103/runs/nextqa-standard-full-2692483-paper-standard/snap/DO_ft.pth",
+      "line": "[CONSOLIDATE] task=DO end checkpoint=/scratch2/faransansj/scot-continuation-20261103/runs/nextqa-standard-full-2692483-paper-standard/snap/DO_ft.pth"
+    },
+    {
+      "kind": "native_stage_groups",
+      "line": "[STAGE] task=CH active_groups=['G2', 'G1', 'G0', 'G3', 'G4'] holdout=G5"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G2",
+      "task": "CH",
+      "line": "-------- Training the cate group  G2  of task  CH ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G1",
+      "task": "CH",
+      "line": "-------- Training the cate group  G1  of task  CH ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G0",
+      "task": "CH",
+      "line": "-------- Training the cate group  G0  of task  CH ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G3",
+      "task": "CH",
+      "line": "-------- Training the cate group  G3  of task  CH ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G4",
+      "task": "CH",
+      "line": "-------- Training the cate group  G4  of task  CH ------"
+    },
+    {
+      "kind": "native_consolidation_begin",
+      "task": "CH",
+      "index": "7",
+      "line": "[CONSOLIDATE] task=CH index=7 begin"
+    },
+    {
+      "kind": "native_consolidation_end",
+      "task": "CH",
+      "checkpoint": "/scratch2/faransansj/scot-continuation-20261103/runs/nextqa-standard-full-2692483-paper-standard/snap/final_model_tv.pth",
+      "line": "[CONSOLIDATE] task=CH end checkpoint=/scratch2/faransansj/scot-continuation-20261103/runs/nextqa-standard-full-2692483-paper-standard/snap/final_model_tv.pth"
+    }
+  ],
+  "checkpoint_writes": [
+    {
+      "name": "initial_weights.pth",
+      "ordinal": 0,
+      "sha256": "bc706d4a9acdc12029554617f717b0ba7afb7f87b00be4218928895e351705e1",
+      "actual_optimizer_calls": 0
+    },
+    {
+      "name": "CW_LAST.pth",
+      "ordinal": 1,
+      "sha256": "5f21b2a1465030f623f41cf28af979a210fb932a00b10c8edf7cdcd20ff33216",
+      "actual_optimizer_calls": 513
+    },
+    {
+      "name": "CW_ft.pth",
+      "ordinal": 2,
+      "sha256": "31e97ac168bf930c8da6a47753126bd012c66db8d802e18eac46e518a779bb94",
+      "actual_optimizer_calls": 513
+    },
+    {
+      "name": "TN_LAST.pth",
+      "ordinal": 3,
+      "sha256": "4e032f2025136094c5d6d63aaac6f75a5ba472359ceffccbf2523a4279996ae1",
+      "actual_optimizer_calls": 945
+    },
+    {
+      "name": "TN_ft.pth",
+      "ordinal": 4,
+      "sha256": "e9be4028c3aa96005909cc4e16606f9ebce15ff4131b82e93a691f4824f7dadf",
+      "actual_optimizer_calls": 945
+    },
+    {
+      "name": "TC_LAST.pth",
+      "ordinal": 5,
+      "sha256": "c7fcb76795e42d2029b798e24391b96b2126e39a93056915bd32225f31b8a0a6",
+      "actual_optimizer_calls": 1317
+    },
+    {
+      "name": "TC_ft.pth",
+      "ordinal": 6,
+      "sha256": "39e66c2eb9e8c4f9c4dd40bb42945f6344ae83a073eb878d75f67da6e0ee93aa",
+      "actual_optimizer_calls": 1317
+    },
+    {
+      "name": "DL_LAST.pth",
+      "ordinal": 7,
+      "sha256": "58c58f3e1ada51c0253c6d5e319276ce8a60633052c4cfc2fe6f9ecf009165bd",
+      "actual_optimizer_calls": 1479
+    },
+    {
+      "name": "DL_ft.pth",
+      "ordinal": 8,
+      "sha256": "3f050aa952dcaef51b906b2362af39c4b1ee8a2902b6783c70b9c548abe4d278",
+      "actual_optimizer_calls": 1479
+    },
+    {
+      "name": "DB_LAST.pth",
+      "ordinal": 9,
+      "sha256": "7cdb5ad9915e84f0c7c075166266abf1b295f43c80db070433d5fc29051fd878",
+      "actual_optimizer_calls": 1713
+    },
+    {
+      "name": "DB_ft.pth",
+      "ordinal": 10,
+      "sha256": "5612e0438bc2d600e1f6936406bd1dd27656f92b29e6ee8f4b933addbbbe4d62",
+      "actual_optimizer_calls": 1713
+    },
+    {
+      "name": "DC_LAST.pth",
+      "ordinal": 11,
+      "sha256": "07c0a3b8dfcef69010f634b35963b04f3271164f590c085e1d88ab592b39ced0",
+      "actual_optimizer_calls": 1833
+    },
+    {
+      "name": "DC_ft.pth",
+      "ordinal": 12,
+      "sha256": "c888d0c54b740e8f29f0b029c6bb69c1b2272bd745997d765dd205035ea364ac",
+      "actual_optimizer_calls": 1833
+    },
+    {
+      "name": "DO_LAST.pth",
+      "ordinal": 13,
+      "sha256": "6d865112af05f63119132c5dd2b645183e1a27900dcdfc8f6168408e40330c18",
+      "actual_optimizer_calls": 2037
+    },
+    {
+      "name": "DO_ft.pth",
+      "ordinal": 14,
+      "sha256": "a2417260ebe975e777a28cbf668f6b1da58a679774b35b4e03d2ba5eb2a49ace",
+      "actual_optimizer_calls": 2037
+    },
+    {
+      "name": "CH_LAST.pth",
+      "ordinal": 15,
+      "sha256": "f6d34f2402f51c6bdb44f666e1cc695220da5edabf26a2e3864d892fd1b157a2",
+      "actual_optimizer_calls": 2385
+    },
+    {
+      "name": "final_model_tv.pth",
+      "ordinal": 16,
+      "sha256": "7155c604728e9314084553768f761d4c989f4730ecd55df975b226ddfcdf7a5a",
+      "actual_optimizer_calls": 2385
+    }
+  ],
+  "precision_policy": {
+    "native_fp16_flag": "legacy AMP enable gate",
+    "persistent_grad_scaler": "unchanged",
+    "inference_autocast": "unchanged native behavior"
+  },
+  "original_manifest_sha256": "c899c872adc9eab1c66ac453345cbc7bc915d94279be7f963977a0c0a6106107",
+  "original_readiness_sha256": "2c3fb2e79934693bc32dd9db46bcd726b50533eb72972d3b399436dc9905303f",
+  "original_training_stage": "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-train-download-yazzxpc7",
+  "runtime": {
+    "python": "3.10.21",
+    "torch": "2.2.2+cu121",
+    "transformers": "4.30.2",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "nextqa_packages": {
+      "pandas": "1.5.3",
+      "nltk": "3.9.2",
+      "pytz": "2025.2",
+      "joblib": "1.5.2"
+    }
+  },
+  "loss_observation": {
+    "calls": 2385,
+    "finite": true
+  },
+  "optimizer_update": {
+    "actual_optimizer_calls": 2385,
+    "finite_changed_update_observed": true,
+    "finite_gradient_checked_updates": 2385,
+    "all_applied_gradients_finite": true,
+    "model_sha256_before_first_actual_update": "8c1d35affbcd4968ea14de34026094f8e1d8eabd73f195a5072f00c072fed5f5",
+    "optimizer_parameters_finite": true,
+    "changed_at_optimizer_call": 2,
+    "model_sha256_before_changed_update": "8c1d35affbcd4968ea14de34026094f8e1d8eabd73f195a5072f00c072fed5f5",
+    "model_sha256_after_changed_update": "b01bbbd84139729ac5c1968ff24678d9e04ef687cf569fbbca794b34b79b5b7d"
+  },
+  "autocast_observation": {
+    "dtype": "torch.bfloat16",
+    "calls": 2385,
+    "contexts": 2385
+  },
+  "amp_observer_sha256": "544a6f8271f2a0fc2511dcf4a19b51203c99b515fcd2578bccf0d1fb3861fb6f",
+  "parsed_args": {
+    "ifseed": true,
+    "seed": 10,
+    "train": "train",
+    "valid": "valid",
+    "test": null,
+    "test_only": false,
+    "submit": false,
+    "train_topk": -1,
+    "valid_topk": -1,
+    "output": "/scratch2/faransansj/scot-continuation-20261103/runs/nextqa-standard-full-2692483-paper-standard/snap",
+    "load": null,
+    "from_scratch": false,
+    "multiGPU": true,
+    "fp16": true,
+    "distributed": true,
+    "num_workers": 4,
+    "backbone": "models/t5-base",
+    "tokenizer": null,
+    "feat_dim": 2048,
+    "pos_dim": 4,
+    "use_vision": true,
+    "use_vis_order_embedding": true,
+    "use_vis_layer_norm": true,
+    "individual_vis_layer_norm": true,
+    "share_vis_lang_layer_norm": false,
+    "n_boxes": 36,
+    "max_n_boxes": 36,
+    "max_text_length": 20,
+    "batch_size": 80,
+    "valid_batch_size": 100,
+    "optim": "adamw",
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01,
+    "clip_grad_norm": 5.0,
+    "gradient_accumulation_steps": 1,
+    "lr": 0.0001,
+    "adam_eps": 1e-06,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "epochs": 3,
+    "dropout": 0.1,
+    "losses": "lm,obj,attr,feat",
+    "log_train_accuracy": false,
+    "n_ground": 1,
+    "word_mask_rate": 0.15,
+    "obj_mask_rate": 0.15,
+    "num_beams": 5,
+    "gen_max_length": 20,
+    "caption_only": false,
+    "coco_only": false,
+    "caption_cocoonly": true,
+    "do_lower_case": false,
+    "oscar_tags": false,
+    "prefix": null,
+    "ground_upsample": 1,
+    "ground_weight": 1,
+    "itm_cocoonly": true,
+    "single_vqa_prefix": false,
+    "no_prefix": false,
+    "raw_label": false,
+    "answer_normalize": false,
+    "classifier": false,
+    "test_answerable": false,
+    "RefCOCO_GT": false,
+    "RefCOCO_BUTD": false,
+    "shuffle_boxes": false,
+    "vis_pointer": false,
+    "multitask_sampling": "roundrobin",
+    "tasks": "",
+    "comment": "",
+    "dry": false,
+    "memory": true,
+    "m_size": 500,
+    "checkpoint": "None",
+    "Q": "All_Q_v4",
+    "pull_constraint_coeff": 1.0,
+    "freeze": false,
+    "lambda_Q": 0.01,
+    "lambda_V": 0.1,
+    "lambda_Q_new": 0,
+    "lambda_V_new": 0,
+    "comp_cate": "G5",
+    "ewc_loss_weight": 100.0,
+    "lambda_neighbor": 10,
+    "reg_lambda": 10000,
+    "now_train": true,
+    "proto_alpha": 0.3,
+    "proto_beta": 0.5,
+    "max_split_size_mb": 32,
+    "step_counter": 0,
+    "optimizer": "adamw"
+  },
+  "trainer_args": {
+    "ifseed": true,
+    "seed": 10,
+    "train": "train",
+    "valid": "valid",
+    "test": null,
+    "test_only": false,
+    "submit": false,
+    "train_topk": -1,
+    "valid_topk": -1,
+    "output": "/scratch2/faransansj/scot-continuation-20261103/runs/nextqa-standard-full-2692483-paper-standard/snap",
+    "load": null,
+    "from_scratch": false,
+    "multiGPU": true,
+    "fp16": true,
+    "distributed": true,
+    "num_workers": 4,
+    "backbone": "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/models/t5-base",
+    "tokenizer": "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/models/t5-base",
+    "feat_dim": 2048,
+    "pos_dim": 4,
+    "use_vision": true,
+    "use_vis_order_embedding": true,
+    "use_vis_layer_norm": true,
+    "individual_vis_layer_norm": true,
+    "share_vis_lang_layer_norm": false,
+    "n_boxes": 36,
+    "max_n_boxes": 36,
+    "max_text_length": 20,
+    "batch_size": 80,
+    "valid_batch_size": 100,
+    "optim": "adamw",
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01,
+    "clip_grad_norm": 5.0,
+    "gradient_accumulation_steps": 1,
+    "lr": 0.0001,
+    "adam_eps": 1e-06,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "epochs": 3,
+    "dropout": 0.1,
+    "losses": "lm,obj,attr,feat",
+    "log_train_accuracy": false,
+    "n_ground": 1,
+    "word_mask_rate": 0.15,
+    "obj_mask_rate": 0.15,
+    "num_beams": 5,
+    "gen_max_length": 20,
+    "caption_only": false,
+    "coco_only": false,
+    "caption_cocoonly": true,
+    "do_lower_case": false,
+    "oscar_tags": false,
+    "prefix": null,
+    "ground_upsample": 1,
+    "ground_weight": 1,
+    "itm_cocoonly": true,
+    "single_vqa_prefix": false,
+    "no_prefix": false,
+    "raw_label": false,
+    "answer_normalize": false,
+    "classifier": false,
+    "test_answerable": false,
+    "RefCOCO_GT": false,
+    "RefCOCO_BUTD": false,
+    "shuffle_boxes": false,
+    "vis_pointer": false,
+    "multitask_sampling": "roundrobin",
+    "tasks": "",
+    "comment": "",
+    "dry": false,
+    "memory": true,
+    "m_size": 500,
+    "checkpoint": "None",
+    "Q": "All_Q_v4",
+    "pull_constraint_coeff": 1.0,
+    "freeze": false,
+    "lambda_Q": 0.01,
+    "lambda_V": 0.1,
+    "lambda_Q_new": 0,
+    "lambda_V_new": 0,
+    "comp_cate": "G5",
+    "ewc_loss_weight": 100.0,
+    "lambda_neighbor": 10,
+    "reg_lambda": 10000,
+    "now_train": true,
+    "proto_alpha": 0.3,
+    "proto_beta": 0.5,
+    "max_split_size_mb": 32,
+    "step_counter": 0,
+    "optimizer": "adamw",
+    "world_size": 1,
+    "run_name": "Nov06_08-05_GPU1_scrach",
+    "gpu": 0,
+    "rank": 0
+  },
+  "initialization": {
+    "all_pretrained_tensors_preserved": true,
+    "backbone_sha256": "8e8b2a789e026b4fd39cd8c324ef76d7b20139cf8901ded31feb75bebe136a83",
+    "tensors": [
+      {
+        "name": "shared.weight",
+        "pretrained_shape": [
+          32128,
+          768
+        ],
+        "native_shape": [
+          32200,
+          768
+        ],
+        "compared_prefix_rows": 32128,
+        "equal": true
+      },
+      {
+        "name": "encoder.embed_tokens.weight",
+        "pretrained_shape": [
+          32128,
+          768
+        ],
+        "native_shape": [
+          32200,
+          768
+        ],
+        "compared_prefix_rows": 32128,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.0.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.0.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.0.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.0.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.0.layer.0.SelfAttention.relative_attention_bias.weight",
+        "pretrained_shape": [
+          32,
+          12
+        ],
+        "native_shape": [
+          32,
+          12
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.0.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.0.layer.1.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.0.layer.1.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.0.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.1.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.1.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.1.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.1.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.1.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.1.layer.1.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.1.layer.1.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.1.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.2.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.2.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.2.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.2.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.2.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.2.layer.1.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.2.layer.1.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.2.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.3.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.3.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.3.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.3.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.3.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.3.layer.1.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.3.layer.1.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.3.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.4.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.4.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.4.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.4.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.4.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.4.layer.1.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.4.layer.1.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.4.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.5.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.5.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.5.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.5.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.5.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.5.layer.1.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.5.layer.1.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.5.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.6.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.6.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.6.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.6.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.6.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.6.layer.1.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.6.layer.1.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.6.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.7.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.7.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.7.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.7.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.7.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.7.layer.1.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.7.layer.1.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.7.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.8.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.8.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.8.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.8.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.8.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.8.layer.1.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.8.layer.1.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.8.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.9.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.9.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.9.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.9.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.9.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.9.layer.1.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.9.layer.1.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.9.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.10.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.10.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.10.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.10.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.10.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.10.layer.1.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.10.layer.1.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.10.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.11.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.11.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.11.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.11.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.11.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.11.layer.1.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.11.layer.1.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.11.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.final_layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.embed_tokens.weight",
+        "pretrained_shape": [
+          32128,
+          768
+        ],
+        "native_shape": [
+          32200,
+          768
+        ],
+        "compared_prefix_rows": 32128,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.0.SelfAttention.relative_attention_bias.weight",
+        "pretrained_shape": [
+          32,
+          12
+        ],
+        "native_shape": [
+          32,
+          12
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.1.EncDecAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.1.EncDecAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.1.EncDecAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.1.EncDecAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.2.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.2.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.2.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.1.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.1.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.1.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.1.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.1.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.1.layer.1.EncDecAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.1.layer.1.EncDecAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.1.layer.1.EncDecAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.1.layer.1.EncDecAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.1.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.1.layer.2.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.1.layer.2.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.1.layer.2.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.2.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.2.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.2.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.2.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.2.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.2.layer.1.EncDecAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.2.layer.1.EncDecAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.2.layer.1.EncDecAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.2.layer.1.EncDecAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.2.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.2.layer.2.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.2.layer.2.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.2.layer.2.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.3.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.3.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.3.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.3.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.3.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.3.layer.1.EncDecAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.3.layer.1.EncDecAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.3.layer.1.EncDecAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.3.layer.1.EncDecAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.3.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.3.layer.2.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.3.layer.2.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.3.layer.2.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.4.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.4.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.4.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.4.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.4.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.4.layer.1.EncDecAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.4.layer.1.EncDecAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.4.layer.1.EncDecAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.4.layer.1.EncDecAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.4.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.4.layer.2.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.4.layer.2.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.4.layer.2.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.5.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.5.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.5.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.5.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.5.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.5.layer.1.EncDecAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.5.layer.1.EncDecAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.5.layer.1.EncDecAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.5.layer.1.EncDecAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.5.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.5.layer.2.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.5.layer.2.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.5.layer.2.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.6.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.6.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.6.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.6.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.6.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.6.layer.1.EncDecAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.6.layer.1.EncDecAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.6.layer.1.EncDecAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.6.layer.1.EncDecAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.6.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.6.layer.2.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.6.layer.2.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.6.layer.2.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.7.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.7.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.7.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.7.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.7.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.7.layer.1.EncDecAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.7.layer.1.EncDecAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.7.layer.1.EncDecAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.7.layer.1.EncDecAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.7.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.7.layer.2.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.7.layer.2.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.7.layer.2.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.8.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.8.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.8.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.8.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.8.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.8.layer.1.EncDecAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.8.layer.1.EncDecAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.8.layer.1.EncDecAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.8.layer.1.EncDecAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.8.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.8.layer.2.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.8.layer.2.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.8.layer.2.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.9.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.9.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.9.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.9.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.9.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.9.layer.1.EncDecAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.9.layer.1.EncDecAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.9.layer.1.EncDecAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.9.layer.1.EncDecAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.9.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.9.layer.2.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.9.layer.2.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.9.layer.2.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.10.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.10.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.10.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.10.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.10.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.10.layer.1.EncDecAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.10.layer.1.EncDecAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.10.layer.1.EncDecAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.10.layer.1.EncDecAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.10.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.10.layer.2.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.10.layer.2.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.10.layer.2.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.11.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.11.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.11.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.11.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.11.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.11.layer.1.EncDecAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.11.layer.1.EncDecAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.11.layer.1.EncDecAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.11.layer.1.EncDecAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.11.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.11.layer.2.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.11.layer.2.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.11.layer.2.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.final_layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "lm_head.weight",
+        "pretrained_shape": [
+          32128,
+          768
+        ],
+        "native_shape": [
+          32200,
+          768
+        ],
+        "compared_prefix_rows": 32128,
+        "equal": true
+      }
+    ],
+    "ignored_native_unexpected_keys": [],
+    "embedding_aliases": [
+      {
+        "name": "shared.weight",
+        "shared_storage": true,
+        "preserved_prefix_rows": 32128
+      },
+      {
+        "name": "encoder.embed_tokens.weight",
+        "shared_storage": true,
+        "preserved_prefix_rows": 32128
+      },
+      {
+        "name": "decoder.embed_tokens.weight",
+        "shared_storage": true,
+        "preserved_prefix_rows": 32128
+      },
+      {
+        "name": "lm_head.weight",
+        "shared_storage": true,
+        "preserved_prefix_rows": 32128
+      },
+      {
+        "name": "encoder.visual_embedding.obj_order_embedding.weight",
+        "shared_storage": true,
+        "preserved_prefix_rows": 32128
+      }
+    ],
+    "model_state_sha256_before_training": "8c1d35affbcd4968ea14de34026094f8e1d8eabd73f195a5072f00c072fed5f5",
+    "new_visual_and_extra_vocabulary_parameters": "native initialization unchanged; not pretrained tensors",
+    "native_initial_checkpoint_state_sha256": "7b1947f47e14621ca7e7d1738e51c664a9dd8bcb036b300a7a3770b073678f27",
+    "native_initial_checkpoint_prefix": "module.",
+    "canonical_initial_checkpoint_state_sha256": "8c1d35affbcd4968ea14de34026094f8e1d8eabd73f195a5072f00c072fed5f5"
+  },
+  "amp_audit": {
+    "kind": "SCoT-AMP-audit",
+    "probe_only": false,
+    "native_completed": true,
+    "amp_attempts": 2385,
+    "optimizer_steps": 2385,
+    "skipped_steps": 0,
+    "scaler_instances": 1,
+    "nonfinite_gradient_attempts": 0,
+    "error": null,
+    "stop_reason": "native_return",
+    "probe_stop_boundary": null,
+    "incomplete_amp_attempt": null
+  },
+  "group_segments": [
+    {
+      "kind": "native_group_begin",
+      "group": "G3",
+      "task": "CW",
+      "line": "-------- Training the cate group  G3  of task  CW ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G2",
+      "task": "CW",
+      "line": "-------- Training the cate group  G2  of task  CW ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G1",
+      "task": "CW",
+      "line": "-------- Training the cate group  G1  of task  CW ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G0",
+      "task": "CW",
+      "line": "-------- Training the cate group  G0  of task  CW ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G4",
+      "task": "CW",
+      "line": "-------- Training the cate group  G4  of task  CW ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G1",
+      "task": "TN",
+      "line": "-------- Training the cate group  G1  of task  TN ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G0",
+      "task": "TN",
+      "line": "-------- Training the cate group  G0  of task  TN ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G2",
+      "task": "TN",
+      "line": "-------- Training the cate group  G2  of task  TN ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G4",
+      "task": "TN",
+      "line": "-------- Training the cate group  G4  of task  TN ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G3",
+      "task": "TN",
+      "line": "-------- Training the cate group  G3  of task  TN ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G0",
+      "task": "TC",
+      "line": "-------- Training the cate group  G0  of task  TC ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G1",
+      "task": "TC",
+      "line": "-------- Training the cate group  G1  of task  TC ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G4",
+      "task": "TC",
+      "line": "-------- Training the cate group  G4  of task  TC ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G3",
+      "task": "TC",
+      "line": "-------- Training the cate group  G3  of task  TC ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G2",
+      "task": "TC",
+      "line": "-------- Training the cate group  G2  of task  TC ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G2",
+      "task": "DL",
+      "line": "-------- Training the cate group  G2  of task  DL ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G1",
+      "task": "DL",
+      "line": "-------- Training the cate group  G1  of task  DL ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G4",
+      "task": "DL",
+      "line": "-------- Training the cate group  G4  of task  DL ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G0",
+      "task": "DL",
+      "line": "-------- Training the cate group  G0  of task  DL ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G3",
+      "task": "DL",
+      "line": "-------- Training the cate group  G3  of task  DL ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G1",
+      "task": "DB",
+      "line": "-------- Training the cate group  G1  of task  DB ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G3",
+      "task": "DB",
+      "line": "-------- Training the cate group  G3  of task  DB ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G0",
+      "task": "DB",
+      "line": "-------- Training the cate group  G0  of task  DB ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G4",
+      "task": "DB",
+      "line": "-------- Training the cate group  G4  of task  DB ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G2",
+      "task": "DB",
+      "line": "-------- Training the cate group  G2  of task  DB ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G4",
+      "task": "DC",
+      "line": "-------- Training the cate group  G4  of task  DC ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G2",
+      "task": "DC",
+      "line": "-------- Training the cate group  G2  of task  DC ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G1",
+      "task": "DC",
+      "line": "-------- Training the cate group  G1  of task  DC ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G0",
+      "task": "DC",
+      "line": "-------- Training the cate group  G0  of task  DC ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G3",
+      "task": "DC",
+      "line": "-------- Training the cate group  G3  of task  DC ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G1",
+      "task": "DO",
+      "line": "-------- Training the cate group  G1  of task  DO ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G4",
+      "task": "DO",
+      "line": "-------- Training the cate group  G4  of task  DO ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G0",
+      "task": "DO",
+      "line": "-------- Training the cate group  G0  of task  DO ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G3",
+      "task": "DO",
+      "line": "-------- Training the cate group  G3  of task  DO ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G2",
+      "task": "DO",
+      "line": "-------- Training the cate group  G2  of task  DO ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G2",
+      "task": "CH",
+      "line": "-------- Training the cate group  G2  of task  CH ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G1",
+      "task": "CH",
+      "line": "-------- Training the cate group  G1  of task  CH ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G0",
+      "task": "CH",
+      "line": "-------- Training the cate group  G0  of task  CH ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G3",
+      "task": "CH",
+      "line": "-------- Training the cate group  G3  of task  CH ------"
+    },
+    {
+      "kind": "native_group_begin",
+      "group": "G4",
+      "task": "CH",
+      "line": "-------- Training the cate group  G4  of task  CH ------"
+    }
+  ],
+  "group_segment_count": 40,
+  "native_checkpoint_count": 17,
+  "consolidation_count": 8,
+  "matrices": {
+    "all": {
+      "path": "snap/results_matrix.json",
+      "sha256": "7fedf300b50d10fbe976b1f5d49836ab0c47d7ef92253bd9d65ea68677be0bf5",
+      "score_count": 36,
+      "metrics": {
+        "AP": 37.544939005266514,
+        "Forget": -0.8626771360058031,
+        "BWT": 6.405754345447092
+      },
+      "final_stage_scores": {
+        "CW": 12.077203341948167,
+        "TN": 9.641138765299063,
+        "TC": 23.027422000018703,
+        "DL": 34.70032809887347,
+        "DB": 67.5670456745793,
+        "DC": 91.69163431250458,
+        "DO": 46.05410431581084,
+        "CH": 15.600635533097998
+      }
+    }
+  },
+  "final_stage_scores": {
+    "CW": 12.077203341948167,
+    "TN": 9.641138765299063,
+    "TC": 23.027422000018703,
+    "DL": 34.70032809887347,
+    "DB": 67.5670456745793,
+    "DC": 91.69163431250458,
+    "DO": 46.05410431581084,
+    "CH": 15.600635533097998
+  },
+  "matrix_score_count": 36,
+  "cuda_memory": {
+    "max_allocated_bytes": 7796569088,
+    "max_reserved_bytes": 24809308160
+  },
+  "input_source_stats": {
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/models/t5-base/config.json": {
+      "size": 1353,
+      "mtime_ns": 1793687646000000000,
+      "device": 2302757182,
+      "inode": 162131773025726085
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/models/t5-base/pytorch_model.bin": {
+      "size": 891729425,
+      "mtime_ns": 1793687653000000000,
+      "device": 2302757182,
+      "inode": 162131773025726086
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/models/t5-base/special_tokens_map.json": {
+      "size": 1786,
+      "mtime_ns": 1793687653000000000,
+      "device": 2302757182,
+      "inode": 162131773025726454
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/models/t5-base/spiece.model": {
+      "size": 791656,
+      "mtime_ns": 1793687654000000000,
+      "device": 2302757182,
+      "inode": 162131773025726455
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/models/t5-base/tokenizer_config.json": {
+      "size": 1856,
+      "mtime_ns": 1793687654000000000,
+      "device": 2302757182,
+      "inode": 162131773025726456
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/nextqa-assets-20261104/NExT-OE.zip": {
+      "size": 1875122,
+      "mtime_ns": 1680615630000000000,
+      "device": 2302757182,
+      "inode": 162131774619562861
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/nextqa-assets-20261104/app_mot_test.h5": {
+      "size": 262154048,
+      "mtime_ns": 1684301568000000000,
+      "device": 2302757182,
+      "inode": 162131774619566237
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/nextqa-assets-20261104/next-oe-a83f8f5.tar.gz": {
+      "size": 2546959,
+      "mtime_ns": 1793843034000000000,
+      "device": 2302757182,
+      "inode": 162131774619564016
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/nextqa-assets-20261104/vid_feat-user-bac0caf8.zip": {
+      "size": 1030938126,
+      "mtime_ns": 1793869545000000000,
+      "device": 2302757182,
+      "inode": 162131775072501761
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/Partition_Q/test_CH.csv": {
+      "size": 129042,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218101
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/Partition_Q/test_CW.csv": {
+      "size": 384594,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218094
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/Partition_Q/test_DB.csv": {
+      "size": 46845,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218098
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/Partition_Q/test_DC.csv": {
+      "size": 30687,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218099
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/Partition_Q/test_DL.csv": {
+      "size": 37971,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218097
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/Partition_Q/test_DO.csv": {
+      "size": 66777,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218100
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/Partition_Q/test_TC.csv": {
+      "size": 134277,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218096
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/Partition_Q/test_TN.csv": {
+      "size": 175045,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218095
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/Partition_Q/train_CH.csv": {
+      "size": 504537,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218083
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/Partition_Q/train_CW.csv": {
+      "size": 1628956,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218076
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/Partition_Q/train_DB.csv": {
+      "size": 278144,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218080
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/Partition_Q/train_DC.csv": {
+      "size": 118462,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218081
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/Partition_Q/train_DL.csv": {
+      "size": 156708,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218079
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/Partition_Q/train_DO.csv": {
+      "size": 259843,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218082
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/Partition_Q/train_TC.csv": {
+      "size": 562025,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218078
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/Partition_Q/train_TN.csv": {
+      "size": 723140,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218077
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/Partition_Q/val_CH.csv": {
+      "size": 75841,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218092
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/Partition_Q/val_CW.csv": {
+      "size": 224637,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218085
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/Partition_Q/val_DB.csv": {
+      "size": 26363,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218089
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/Partition_Q/val_DC.csv": {
+      "size": 16141,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218090
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/Partition_Q/val_DL.csv": {
+      "size": 23063,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218088
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/Partition_Q/val_DO.csv": {
+      "size": 35707,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218091
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/Partition_Q/val_TC.csv": {
+      "size": 76476,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218087
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/Partition_Q/val_TN.csv": {
+      "size": 111833,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218086
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/add_reference_answer_test.json": {
+      "size": 166056,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218103
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/test.csv": {
+      "size": 899595,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218102
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/train.csv": {
+      "size": 3729576,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218084
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/val.csv": {
+      "size": 528915,
+      "mtime_ns": 1793905583000000000,
+      "device": 2302757182,
+      "inode": 162131775022218093
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/vid_feat/app_mot_test.h5": {
+      "size": 262154048,
+      "mtime_ns": 1793905590000000000,
+      "device": 2302757182,
+      "inode": 162131775022218107
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/vid_feat/app_mot_train.h5": {
+      "size": 1014530288,
+      "mtime_ns": 1793905589000000000,
+      "device": 2302757182,
+      "inode": 162131775022218105
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/datasets/nextqa/vid_feat/app_mot_val.h5": {
+      "size": 149428688,
+      "mtime_ns": 1793905590000000000,
+      "device": 2302757182,
+      "inode": 162131775022218106
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/nltk_data/tokenizers/punkt_tab/english/abbrev_types.txt": {
+      "size": 619,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218290
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/nltk_data/tokenizers/punkt_tab/english/collocations.tab": {
+      "size": 594,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218288
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/nltk_data/tokenizers/punkt_tab/english/ortho_context.tab": {
+      "size": 236303,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218291
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/nltk_data/tokenizers/punkt_tab/english/sent_starters.txt": {
+      "size": 241,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218289
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/patches/0006-nextqa-execution.patch": {
+      "size": 32323,
+      "mtime_ns": 1793905590000000000,
+      "device": 2302757182,
+      "inode": 162131775022218109
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/patches/0007-nextqa-paper-consolidation.patch": {
+      "size": 5437,
+      "mtime_ns": 1793905590000000000,
+      "device": 2302757182,
+      "inode": 162131775022218110
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/Question_type.py": {
+      "size": 6342,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218199
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/Question_type_nextqa.py": {
+      "size": 6610,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218201
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/README.md": {
+      "size": 5705,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218203
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/init.py": {
+      "size": 1,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218205
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/nextqa/dist_utils.py": {
+      "size": 9219,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218207
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/nextqa/init.py": {
+      "size": 1,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218208
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/nextqa/modeling_t5_our.py": {
+      "size": 37497,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218209
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/nextqa/nextqa_data.py": {
+      "size": 40349,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218274
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/nextqa/nextqa_tv.py": {
+      "size": 35518,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218279
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/nextqa/nltk_data/corpora/init.py": {
+      "size": 1,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218214
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/nextqa/nltk_data/corpora/wordnet.zip": {
+      "size": 10775600,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218215
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/nextqa/nltk_data/init.py": {
+      "size": 1,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218216
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/nextqa/nltk_data/tokenizers/init.py": {
+      "size": 1,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218218
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/nextqa/nltk_data/tokenizers/punkt.zip": {
+      "size": 13905355,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218219
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/nextqa/nltk_data/tokenizers/punkt_tab.zip": {
+      "size": 4319076,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218220
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/nextqa/param.py": {
+      "size": 9124,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218276
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/nextqa/stopwords.txt": {
+      "size": 824,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218222
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/nextqa/task_vector.py": {
+      "size": 9078,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218280
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/nextqa/tokenization.py": {
+      "size": 7349,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218224
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/nextqa/train_job.sh": {
+      "size": 539,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218225
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/nextqa/train_tv.sh": {
+      "size": 1424,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218277
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/nextqa/trainer_base.py": {
+      "size": 10641,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218278
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/nextqa/utils.py": {
+      "size": 3663,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218228
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/nextqa/vqa_model_nextqa.py": {
+      "size": 4385,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218229
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/scripts/VQACL.sh": {
+      "size": 764,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218231
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/scripts/VQACL_COMP.sh": {
+      "size": 803,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218232
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/scripts/VQACL_COMP_train.sh": {
+      "size": 902,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218233
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/scripts/VQACL_train.sh": {
+      "size": 1064,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218234
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/scripts/init.py": {
+      "size": 1,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218235
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/src/dist_utils.py": {
+      "size": 9219,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218237
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/src/init.py": {
+      "size": 1,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218238
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/src/modeling_t5_our.py": {
+      "size": 37498,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218239
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/src/param.py": {
+      "size": 9340,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218240
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/src/task_vector.py": {
+      "size": 9078,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218241
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/src/tokenization.py": {
+      "size": 7349,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218242
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/src/trainer_base.py": {
+      "size": 10135,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218243
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/src/utils.py": {
+      "size": 3851,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218244
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/src/vqa_data.py": {
+      "size": 30107,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218245
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/src/vqa_data_memory.py": {
+      "size": 46004,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218246
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/src/vqa_model.py": {
+      "size": 4260,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218247
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/src/vqacl_comp_tv.py": {
+      "size": 42220,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218248
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/VL-T5/src/vqacl_tv.py": {
+      "size": 38507,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218249
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/download_backbones.py": {
+      "size": 547,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218250
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/index.html": {
+      "size": 13655,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218251
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/static/css/bulma-carousel.min.css": {
+      "size": 3645,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218254
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/static/css/bulma-slider.min.css": {
+      "size": 13782,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218255
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/static/css/bulma.css.map.txt": {
+      "size": 96528,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218256
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/static/css/bulma.min.css": {
+      "size": 204030,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218257
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/static/css/fontawesome.all.min.css": {
+      "size": 59344,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218258
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/static/css/index.css": {
+      "size": 2118,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218259
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/static/images/analysis.png": {
+      "size": 300021,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218261
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/static/images/model.png": {
+      "size": 438251,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218262
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/static/images/results.png": {
+      "size": 186162,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218263
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/static/images/stability_plasticity_vqav5.jpg": {
+      "size": 1113781,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218264
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/static/images/stability_plasticity_vqav5.pdf": {
+      "size": 43979,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218265
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/static/images/teaser.png": {
+      "size": 150246,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218266
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/static/js/bulma-carousel.js": {
+      "size": 82823,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218268
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/static/js/bulma-carousel.min.js": {
+      "size": 40723,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218269
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/static/js/bulma-slider.js": {
+      "size": 16404,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218270
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/static/js/bulma-slider.min.js": {
+      "size": 6926,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218271
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/static/js/fontawesome.all.min.js": {
+      "size": 1194960,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218272
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/paper/static/js/index.js": {
+      "size": 2344,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218273
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/Question_type.py": {
+      "size": 6342,
+      "mtime_ns": 1793905590000000000,
+      "device": 2302757182,
+      "inode": 162131775022218114
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/Question_type_nextqa.py": {
+      "size": 6610,
+      "mtime_ns": 1793905590000000000,
+      "device": 2302757182,
+      "inode": 162131775022218116
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/README.md": {
+      "size": 5705,
+      "mtime_ns": 1793905590000000000,
+      "device": 2302757182,
+      "inode": 162131775022218118
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/init.py": {
+      "size": 1,
+      "mtime_ns": 1793905590000000000,
+      "device": 2302757182,
+      "inode": 162131775022218120
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/nextqa/dist_utils.py": {
+      "size": 9219,
+      "mtime_ns": 1793905590000000000,
+      "device": 2302757182,
+      "inode": 162131775022218122
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/nextqa/init.py": {
+      "size": 1,
+      "mtime_ns": 1793905590000000000,
+      "device": 2302757182,
+      "inode": 162131775022218123
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/nextqa/modeling_t5_our.py": {
+      "size": 37497,
+      "mtime_ns": 1793905590000000000,
+      "device": 2302757182,
+      "inode": 162131775022218124
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/nextqa/nextqa_data.py": {
+      "size": 40349,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218189
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/nextqa/nextqa_tv.py": {
+      "size": 35546,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218190
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/nextqa/nltk_data/corpora/init.py": {
+      "size": 1,
+      "mtime_ns": 1793905590000000000,
+      "device": 2302757182,
+      "inode": 162131775022218129
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/nextqa/nltk_data/corpora/wordnet.zip": {
+      "size": 10775600,
+      "mtime_ns": 1793905590000000000,
+      "device": 2302757182,
+      "inode": 162131775022218130
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/nextqa/nltk_data/init.py": {
+      "size": 1,
+      "mtime_ns": 1793905590000000000,
+      "device": 2302757182,
+      "inode": 162131775022218131
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/nextqa/nltk_data/tokenizers/init.py": {
+      "size": 1,
+      "mtime_ns": 1793905590000000000,
+      "device": 2302757182,
+      "inode": 162131775022218133
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/nextqa/nltk_data/tokenizers/punkt.zip": {
+      "size": 13905355,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218134
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/nextqa/nltk_data/tokenizers/punkt_tab.zip": {
+      "size": 4319076,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218135
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/nextqa/param.py": {
+      "size": 9124,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218191
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/nextqa/stopwords.txt": {
+      "size": 824,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218137
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/nextqa/task_vector.py": {
+      "size": 11235,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218138
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/nextqa/tokenization.py": {
+      "size": 7349,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218139
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/nextqa/train_job.sh": {
+      "size": 539,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218140
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/nextqa/train_tv.sh": {
+      "size": 1424,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218192
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/nextqa/trainer_base.py": {
+      "size": 10641,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218193
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/nextqa/utils.py": {
+      "size": 3663,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218143
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/nextqa/vqa_model_nextqa.py": {
+      "size": 4385,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218144
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/scripts/VQACL.sh": {
+      "size": 764,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218146
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/scripts/VQACL_COMP.sh": {
+      "size": 803,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218147
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/scripts/VQACL_COMP_train.sh": {
+      "size": 902,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218148
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/scripts/VQACL_train.sh": {
+      "size": 1064,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218149
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/scripts/init.py": {
+      "size": 1,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218150
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/src/dist_utils.py": {
+      "size": 9219,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218152
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/src/init.py": {
+      "size": 1,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218153
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/src/modeling_t5_our.py": {
+      "size": 37498,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218154
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/src/param.py": {
+      "size": 9340,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218155
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/src/task_vector.py": {
+      "size": 11235,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218156
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/src/tokenization.py": {
+      "size": 7349,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218157
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/src/trainer_base.py": {
+      "size": 10135,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218158
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/src/utils.py": {
+      "size": 3851,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218159
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/src/vqa_data.py": {
+      "size": 30107,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218160
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/src/vqa_data_memory.py": {
+      "size": 46004,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218161
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/src/vqa_model.py": {
+      "size": 4260,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218162
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/src/vqacl_comp_tv.py": {
+      "size": 42220,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218163
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/VL-T5/src/vqacl_tv.py": {
+      "size": 38543,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218164
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/download_backbones.py": {
+      "size": 547,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218165
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/index.html": {
+      "size": 13655,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218166
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/static/css/bulma-carousel.min.css": {
+      "size": 3645,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218169
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/static/css/bulma-slider.min.css": {
+      "size": 13782,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218170
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/static/css/bulma.css.map.txt": {
+      "size": 96528,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218171
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/static/css/bulma.min.css": {
+      "size": 204030,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218172
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/static/css/fontawesome.all.min.css": {
+      "size": 59344,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218173
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/static/css/index.css": {
+      "size": 2118,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218174
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/static/images/analysis.png": {
+      "size": 300021,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218176
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/static/images/model.png": {
+      "size": 438251,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218177
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/static/images/results.png": {
+      "size": 186162,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218178
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/static/images/stability_plasticity_vqav5.jpg": {
+      "size": 1113781,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218179
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/static/images/stability_plasticity_vqav5.pdf": {
+      "size": 43979,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218180
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/static/images/teaser.png": {
+      "size": 150246,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218181
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/static/js/bulma-carousel.js": {
+      "size": 82823,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218183
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/static/js/bulma-carousel.min.js": {
+      "size": 40723,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218184
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/static/js/bulma-slider.js": {
+      "size": 16404,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218185
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/static/js/bulma-slider.min.js": {
+      "size": 6926,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218186
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/static/js/fontawesome.all.min.js": {
+      "size": 1194960,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218187
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-nextqa-matrix-2692481/sources/public/static/js/index.js": {
+      "size": 2344,
+      "mtime_ns": 1793905591000000000,
+      "device": 2302757182,
+      "inode": 162131775022218188
+    }
+  },
+  "source_invariance": {
+    "ok": true,
+    "verification": "source inventory, SHA256, stat snapshot, patches, and asset links"
+  },
+  "input_invariance": {
+    "ok": true,
+    "verification": "original control, model SHA256, input SHA256 and stat snapshot; HDF5 size+mtime_ns"
+  },
+  "exit_code": 0,
+  "artifacts_sha256": {
+    "native.log": "c3de6431cfac30e83cafae44127bb21133de4fa41b04adca1b2ec97f49e39bbb",
+    "progress.jsonl": "5a5d2e3d883d15588b5578d04d569a07c4474d9a1a599c9d8c0a29a6015eac09",
+    "parsed-args.json": "b86a4b03503882859945d437b6b26a72fd1555ec6310282bafb5155d45d7d6f7",
+    "initialization-proof.json": "3957b879673514ca43d10945b2db9c3a0420f9223220fffa506f3d715ddd6a85",
+    "optimizer-update-proof.json": "6c6c4aa1f51c324ad1b4626a2e7b263561dc9bf3e0b8778e10986f3e76e146a0",
+    "amp-step-audit.jsonl": "85a7b039b5ac757d70e62c54305788b5687b3ba4f30651ed9b161472698e7a0d",
+    "amp-audit-summary.json": "4ab1b3eac29b8257603b0ddc89d2344d832f7577fcf74674f9f48e1ac7f0db77",
+    "snap/initial_weights.pth": "bc706d4a9acdc12029554617f717b0ba7afb7f87b00be4218928895e351705e1",
+    "snap/CW_LAST.pth": "5f21b2a1465030f623f41cf28af979a210fb932a00b10c8edf7cdcd20ff33216",
+    "snap/CW_ft.pth": "31e97ac168bf930c8da6a47753126bd012c66db8d802e18eac46e518a779bb94",
+    "snap/TN_LAST.pth": "4e032f2025136094c5d6d63aaac6f75a5ba472359ceffccbf2523a4279996ae1",
+    "snap/TN_ft.pth": "e9be4028c3aa96005909cc4e16606f9ebce15ff4131b82e93a691f4824f7dadf",
+    "snap/TC_LAST.pth": "c7fcb76795e42d2029b798e24391b96b2126e39a93056915bd32225f31b8a0a6",
+    "snap/TC_ft.pth": "39e66c2eb9e8c4f9c4dd40bb42945f6344ae83a073eb878d75f67da6e0ee93aa",
+    "snap/DL_LAST.pth": "58c58f3e1ada51c0253c6d5e319276ce8a60633052c4cfc2fe6f9ecf009165bd",
+    "snap/DL_ft.pth": "3f050aa952dcaef51b906b2362af39c4b1ee8a2902b6783c70b9c548abe4d278",
+    "snap/DB_LAST.pth": "7cdb5ad9915e84f0c7c075166266abf1b295f43c80db070433d5fc29051fd878",
+    "snap/DB_ft.pth": "5612e0438bc2d600e1f6936406bd1dd27656f92b29e6ee8f4b933addbbbe4d62",
+    "snap/DC_LAST.pth": "07c0a3b8dfcef69010f634b35963b04f3271164f590c085e1d88ab592b39ced0",
+    "snap/DC_ft.pth": "c888d0c54b740e8f29f0b029c6bb69c1b2272bd745997d765dd205035ea364ac",
+    "snap/DO_LAST.pth": "6d865112af05f63119132c5dd2b645183e1a27900dcdfc8f6168408e40330c18",
+    "snap/DO_ft.pth": "a2417260ebe975e777a28cbf668f6b1da58a679774b35b4e03d2ba5eb2a49ace",
+    "snap/CH_LAST.pth": "f6d34f2402f51c6bdb44f666e1cc695220da5edabf26a2e3864d892fd1b157a2",
+    "snap/final_model_tv.pth": "7155c604728e9314084553768f761d4c989f4730ecd55df975b226ddfcdf7a5a",
+    "snap/results_matrix.json": "7fedf300b50d10fbe976b1f5d49836ab0c47d7ef92253bd9d65ea68677be0bf5"
+  }
+}

@@ -1,0 +1,12 @@
+# /scratch2/faransansj/scot-continuation-20261103/runs/standard-full-2671703-public/progress.jsonl
+{"event": "parsed_args_authenticated", "utc": "2026-11-03T10:59:09.856281+00:00", "scope": "full", "epochs": 3, "train_topk": -1, "valid_topk": -1, "seed": 66666, "batch_size": 80, "m_size": 5000, "fp16": true, "memory": true, "now_train": true, "distributed": true, "multiGPU": true}
+{"event": "native_stage_completed", "utc": "2026-11-03T16:22:43.075941+00:00", "stage": "q_causal", "stage_index": 9, "scores": {"q_recognition": 37.11, "q_location": 34.5, "q_judge": 72.93, "q_commonsense": 69.59, "q_count": 38.01, "q_action": 64.07, "q_color": 51.25, "q_type": 40.84, "q_subcategory": 54.59, "q_causal": 13.25}}
+# /scratch2/faransansj/scot-continuation-20261103/runs/standard-full-2671704-paper/progress.jsonl
+{"event": "parsed_args_authenticated", "utc": "2026-11-03T10:59:20.765567+00:00", "scope": "full", "epochs": 3, "train_topk": -1, "valid_topk": -1, "seed": 66666, "batch_size": 80, "m_size": 5000, "fp16": true, "memory": true, "now_train": true, "distributed": true, "multiGPU": true}
+{"event": "native_stage_completed", "utc": "2026-11-03T16:18:45.334804+00:00", "stage": "q_causal", "stage_index": 9, "scores": {"q_recognition": 37.41, "q_location": 33.98, "q_judge": 72.37, "q_commonsense": 70.55, "q_count": 38.43, "q_action": 63.64, "q_color": 51.28, "q_type": 41.66, "q_subcategory": 54.1, "q_causal": 14.6}}
+# /scratch2/faransansj/scot-continuation-20261103/runs/nextqa-standard-full-2692482-public-standard/progress.jsonl
+{"event": "parsed_args_authenticated", "utc": "2026-11-05T22:38:34.210546+00:00", "protocol": "nextqa-standard", "scope": "full"}
+{"event": "execution_finished", "utc": "2026-11-05T23:37:57.507670+00:00", "status": "native_training_completed", "exit_code": 0}
+# /scratch2/faransansj/scot-continuation-20261103/runs/nextqa-standard-full-2692483-paper-standard/progress.jsonl
+{"event": "parsed_args_authenticated", "utc": "2026-11-05T23:05:01.760446+00:00", "protocol": "nextqa-standard", "scope": "full"}
+{"event": "execution_finished", "utc": "2026-11-06T00:08:48.188515+00:00", "status": "native_training_completed", "exit_code": 0}

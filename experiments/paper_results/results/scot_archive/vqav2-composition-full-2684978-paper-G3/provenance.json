@@ -1,0 +1,6486 @@
+{
+  "kind": "SCoT-protocol-training",
+  "schema_version": 1,
+  "status": "native_training_completed",
+  "precision": "bf16",
+  "dataset": "vqav2",
+  "protocol": "vqav2-composition",
+  "fold": "G3",
+  "scope": "full",
+  "variant": "paper",
+  "readiness": "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/readiness.json",
+  "readiness_sha256": "e7990e2138490c25171cf3bcf632f20845984348ab5be522c86ae0c896cb3cc4",
+  "script_sha256": "05e036edab995a1cf8a63b3dbf0a05145c737004a2ccd5db1be589d66595b856",
+  "run": "/scratch2/faransansj/scot-continuation-20261103/runs/vqav2-composition-full-2684978-paper-G3",
+  "code": "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper",
+  "profile": {
+    "dataset": "vqav2",
+    "protocol": "vqav2-composition",
+    "fold": "G3",
+    "scope": "full",
+    "module": "vqacl_comp_tv",
+    "code_subdir": "VL-T5/src",
+    "tasks": [
+      "q_recognition",
+      "q_location",
+      "q_judge",
+      "q_commonsense",
+      "q_count",
+      "q_action",
+      "q_color",
+      "q_type",
+      "q_subcategory",
+      "q_causal"
+    ],
+    "seed": 66666,
+    "comp_cate": "G3",
+    "epochs": 3,
+    "train_topk": -1,
+    "valid_topk": -1,
+    "m_size": 5000,
+    "has_composition": true,
+    "expected_group_segments": 41
+  },
+  "tasks": [
+    "q_recognition",
+    "q_location",
+    "q_judge",
+    "q_commonsense",
+    "q_count",
+    "q_action",
+    "q_color",
+    "q_type",
+    "q_subcategory",
+    "q_causal"
+  ],
+  "source_files_sha256": {
+    "Question_type.py": "7401aa992f0e17f5d644953df830ffc61f1c8859cdfc3b0041bb743e2b72adb9",
+    "Question_type_nextqa.py": "95c8c0c4ca38e233c55de8861768e2fe85af316ea61c0b20ac005d980e1db5ea",
+    "README.md": "748e5536f999d13a4396a85389f3b7613b019a7a89d887e89f860ce2327df64a",
+    "VL-T5/init.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "VL-T5/nextqa/dist_utils.py": "c2adfb5e3d81e8f6dd13c2b4df7b04534b8c7489979233d4d7c62cb73f47c8ff",
+    "VL-T5/nextqa/init.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "VL-T5/nextqa/modeling_t5_our.py": "3ae184fff06e552314522e9b12b4a13da5313787938d237a7e3a5107ae8e92b4",
+    "VL-T5/nextqa/nextqa_data.py": "9bb8e772c6bf917d134da03e47a0490d8fbfcee70f0a191b3d3251d366e86c38",
+    "VL-T5/nextqa/nextqa_tv.py": "7473a26cccbc5fb95ed3f87d5f092f42b8f28256aa235ee51e72ac366fce7666",
+    "VL-T5/nextqa/nltk_data/corpora/init.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "VL-T5/nextqa/nltk_data/corpora/wordnet.zip": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+    "VL-T5/nextqa/nltk_data/init.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "VL-T5/nextqa/nltk_data/tokenizers/init.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "VL-T5/nextqa/nltk_data/tokenizers/punkt.zip": "51c3078994aeaf650bfc8e028be4fb42b4a0d177d41c012b6a983979653660ec",
+    "VL-T5/nextqa/nltk_data/tokenizers/punkt_tab.zip": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+    "VL-T5/nextqa/param.py": "d8ba2f38a2097abaec2dbf221652cd83781212d32a6386bfedee6e4b6fc9becb",
+    "VL-T5/nextqa/stopwords.txt": "75541a04474c54c42ce69c2c1c0dcaadb90c2d3e61843dbc807aeef72e15eda5",
+    "VL-T5/nextqa/task_vector.py": "c3d670a6b136bd536568f6475029a269a9dc9d95f847fba52abc3795853ee1c5",
+    "VL-T5/nextqa/tokenization.py": "69267ed4f23b1e6eb94705eb0daa1f3f81c8cb4e1e0e789e84e2cf61b60a00c0",
+    "VL-T5/nextqa/train_job.sh": "066422a4a2da88cd4c4d07719e9fbd6a3e56e66b13a93422bc7ff4e873dba04e",
+    "VL-T5/nextqa/train_tv.sh": "3ef01190f8c3405420f9fce17afcf9dd9c7ce91e2fdc8d0072ca11e26b79f45a",
+    "VL-T5/nextqa/trainer_base.py": "cba432203a4461d6ad282a628c7e5fc096edab2d3d48b4f5a9a3dac55aa46922",
+    "VL-T5/nextqa/utils.py": "c1fa03d7f489b62cb2dea9cb381d1b6209e4e9fcdb96b660ce37672e56f4d0f9",
+    "VL-T5/nextqa/vqa_model_nextqa.py": "d8c23826291f2bfdce08ba5e19c6a73964264a375c45db40925c72a19ef01441",
+    "VL-T5/scripts/VQACL.sh": "3ca704b625888a67029697d28b4ce56926e8a663edb5f4355007b80d6f985689",
+    "VL-T5/scripts/VQACL_COMP.sh": "d1b2c98f73a69bfd7e9fc1559d621f25d6f740378ee3d3b9682d2f6f723a06bd",
+    "VL-T5/scripts/VQACL_COMP_train.sh": "48388e67e919565bcb33c0933f9021064cc3ac0f344500a4aa53fc15d286c3e5",
+    "VL-T5/scripts/VQACL_train.sh": "9a399ad30c88d000789f8f2da64a2746e42a0e82ba5c60d4f9a1979d4fbac918",
+    "VL-T5/scripts/init.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "VL-T5/src/dist_utils.py": "c2adfb5e3d81e8f6dd13c2b4df7b04534b8c7489979233d4d7c62cb73f47c8ff",
+    "VL-T5/src/init.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "VL-T5/src/modeling_t5_our.py": "9b28d35bcfc85ffb29fb6ded9de235da4bbb76b21eb363d070e6caa8a9de906f",
+    "VL-T5/src/param.py": "d89ee0d8aa5b472d9309089cc1ea8179654b1303f322295157fa7aebf34d2198",
+    "VL-T5/src/task_vector.py": "92c4e1f41ba1210d9f486c4f09584ef7a464e4d619745418640370de29bd3d2c",
+    "VL-T5/src/tokenization.py": "69267ed4f23b1e6eb94705eb0daa1f3f81c8cb4e1e0e789e84e2cf61b60a00c0",
+    "VL-T5/src/trainer_base.py": "be09495accbed2568ddc6957090cb02cffefdcb85d9d54b95e49a23d82a77ced",
+    "VL-T5/src/utils.py": "8bdc727c88f47ef8b4ffacedbb293fff849ae4b7977255d0e39aad3884049930",
+    "VL-T5/src/vqa_data.py": "ea69c314f6b95338a1c43edb26a3ed2ac77bc981b4f666b37fbb4d99deef1638",
+    "VL-T5/src/vqa_data_memory.py": "573149bbd1fa3a06efa5b1061f2e8a095605be2cfbd2ca6575c5c99b99dfb08f",
+    "VL-T5/src/vqa_model.py": "d3ff0c3815b4463fac5800f8c990e335a059638642cd812904f0ef4a1d3891e6",
+    "VL-T5/src/vqacl_comp_tv.py": "73d3f5b9a3159fd1d48fc803e162c59fbe4ecfb669a431777c20d1f3701c6928",
+    "VL-T5/src/vqacl_tv.py": "949f114b9981476c981b49c37accfbb8e13cc6bf4d4ff06c3d8c0cf7ec708423",
+    "download_backbones.py": "29455b621c3ebb7e1601ff462fff38cb3989ac3e03251583c0a528626dcc3662",
+    "index.html": "926d4ad4469cd4d0be9b4f4da5d69161995b590d834fbedee64e33f753662614",
+    "static/css/bulma-carousel.min.css": "9d586b0d953f9dedc8ff3e8b5d611bc943849afefdb0f18a11bb0fed258b9072",
+    "static/css/bulma-slider.min.css": "9bd5f05ad71360d0e87f21dd3d07d94c080486342f335ff041f5394c6aa6dac9",
+    "static/css/bulma.css.map.txt": "2dd7317e7daa3390397b28665ad4398be313b93114747cb9e0052030b771143f",
+    "static/css/bulma.min.css": "58b28659220961ead137cb5b346b5759562750ce703094d70fc786e0db467033",
+    "static/css/fontawesome.all.min.css": "af1e6edc875a382b338bb25bd7c5c3f474a7f1b36212002a5896dd06f2186325",
+    "static/css/index.css": "747bae5899d9a93f21caa423e264b2b7ed7ec2b12e1f57be1a715f8103c5c744",
+    "static/images/analysis.png": "c47565f443d8f1707b24d6395cb0171c8778c1b910639303254988b170b403c4",
+    "static/images/model.png": "dc158e6e22e564a7619f715c5527093fce0d9a4a1b75f830118c2117d22d24f9",
+    "static/images/results.png": "c61d3c6267a8a0b6843159946409266520ba140b0f28df7aa712237a0619aa4b",
+    "static/images/stability_plasticity_vqav5.jpg": "4249d632f95a70a8a54163df476ae8f96a347346ea7cec4fe8be65e24367ade1",
+    "static/images/stability_plasticity_vqav5.pdf": "44ba1528ded0110323d693dfb9f727d44541767dc0b2c08f79f163fcda498316",
+    "static/images/teaser.png": "95c641854df49c16019081b1524f3fa3602cf1ec5bf17c268bc8c945ee6ef31a",
+    "static/js/bulma-carousel.js": "ee6667c8ae6dabe1bb14d8792b32687fb9d130c31f3dcf582b03c611c2f0edf1",
+    "static/js/bulma-carousel.min.js": "a8a47bef2cd50640d82aea128360690086ccb6617c6858ee4c71559c88e4a732",
+    "static/js/bulma-slider.js": "a77efa04a36ff2815e057a0bf0ee911216f3c03904b94726018d636057f1e723",
+    "static/js/bulma-slider.min.js": "e520e9ef6e3223ecfbb50b4649d238af5a85af9161800ad1d003dac80d748f24",
+    "static/js/fontawesome.all.min.js": "20a3ef6979bbe5e4de1afaecc703e1d34cbc5e3ceab36d378539506327692d72",
+    "static/js/index.js": "e3bfc9cf8875689f97ef1a79cafd61f00c0bb25e4a89ba151113b4e990db3f5a"
+  },
+  "source_patches": [
+    {
+      "path": "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/patches/0004-composition-execution.patch",
+      "sha256": "03c7d9f33822523b722f7f081be18998eb0280a292f8a027746709bdd3f08257"
+    },
+    {
+      "path": "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/patches/0005-composition-paper-cosine.patch",
+      "sha256": "e9f93e4fe2c3e21ed3701f3f11d25dcf9d74094469d1c0bf77e01eab6ba3dbeb"
+    }
+  ],
+  "training_flags": [
+    "--distributed",
+    "--multiGPU",
+    "--optim",
+    "adamw",
+    "--warmup_ratio",
+    "0.1",
+    "--clip_grad_norm",
+    "5",
+    "--lr",
+    "1e-4",
+    "--epochs",
+    "3",
+    "--num_workers",
+    "4",
+    "--backbone",
+    "models/t5-base",
+    "--output",
+    "/scratch2/faransansj/scot-continuation-20261103/runs/vqav2-composition-full-2684978-paper-G3/snap",
+    "--num_beams",
+    "5",
+    "--batch_size",
+    "80",
+    "--valid_batch_size",
+    "100",
+    "--comp_cate",
+    "G3",
+    "--now_train",
+    "--memory",
+    "--m_size",
+    "5000",
+    "--seed",
+    "66666",
+    "--train_topk",
+    "-1",
+    "--valid_topk",
+    "-1",
+    "--fp16",
+    "--train",
+    "karpathy_train",
+    "--valid",
+    "karpathy_val",
+    "--test",
+    "karpathy_test"
+  ],
+  "native_train_argv": [
+    "/scratch2/faransansj/scot-continuation-20261103/venv-native/bin/python",
+    "-m",
+    "vqacl_comp_tv",
+    "--distributed",
+    "--multiGPU",
+    "--optim",
+    "adamw",
+    "--warmup_ratio",
+    "0.1",
+    "--clip_grad_norm",
+    "5",
+    "--lr",
+    "1e-4",
+    "--epochs",
+    "3",
+    "--num_workers",
+    "4",
+    "--backbone",
+    "models/t5-base",
+    "--output",
+    "/scratch2/faransansj/scot-continuation-20261103/runs/vqav2-composition-full-2684978-paper-G3/snap",
+    "--num_beams",
+    "5",
+    "--batch_size",
+    "80",
+    "--valid_batch_size",
+    "100",
+    "--comp_cate",
+    "G3",
+    "--now_train",
+    "--memory",
+    "--m_size",
+    "5000",
+    "--seed",
+    "66666",
+    "--train_topk",
+    "-1",
+    "--valid_topk",
+    "-1",
+    "--fp16",
+    "--train",
+    "karpathy_train",
+    "--valid",
+    "karpathy_val",
+    "--test",
+    "karpathy_test"
+  ],
+  "slurm_job_id": "2684978",
+  "original_paper_reproduction": false,
+  "diagnostic_only": false,
+  "native_boundaries": [
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "0",
+      "task": "q_recognition",
+      "group": "G1",
+      "epochs": "3",
+      "train_questions": "51084",
+      "replay_questions": "0",
+      "train_batches": "639",
+      "line": "SCOT_GROUP_BEGIN task_idx=0 task=q_recognition group=G1 epochs=3 train_questions=51084 replay_questions=0 train_batches=639"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "0",
+      "task": "q_recognition",
+      "group": "G1",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=0 task=q_recognition group=G1 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "0",
+      "task": "q_recognition",
+      "group": "G2",
+      "epochs": "3",
+      "train_questions": "17399",
+      "replay_questions": "0",
+      "train_batches": "218",
+      "line": "SCOT_GROUP_BEGIN task_idx=0 task=q_recognition group=G2 epochs=3 train_questions=17399 replay_questions=0 train_batches=218"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "0",
+      "task": "q_recognition",
+      "group": "G2",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=0 task=q_recognition group=G2 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "0",
+      "task": "q_recognition",
+      "group": "G4",
+      "epochs": "3",
+      "train_questions": "19275",
+      "replay_questions": "0",
+      "train_batches": "241",
+      "line": "SCOT_GROUP_BEGIN task_idx=0 task=q_recognition group=G4 epochs=3 train_questions=19275 replay_questions=0 train_batches=241"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "0",
+      "task": "q_recognition",
+      "group": "G4",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=0 task=q_recognition group=G4 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "0",
+      "task": "q_recognition",
+      "group": "G5",
+      "epochs": "3",
+      "train_questions": "19064",
+      "replay_questions": "0",
+      "train_batches": "239",
+      "line": "SCOT_GROUP_BEGIN task_idx=0 task=q_recognition group=G5 epochs=3 train_questions=19064 replay_questions=0 train_batches=239"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "0",
+      "task": "q_recognition",
+      "group": "G5",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=0 task=q_recognition group=G5 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "0",
+      "task": "q_recognition",
+      "group": "G3",
+      "epochs": "3",
+      "train_questions": "24656",
+      "replay_questions": "0",
+      "train_batches": "309",
+      "line": "SCOT_GROUP_BEGIN task_idx=0 task=q_recognition group=G3 epochs=3 train_questions=24656 replay_questions=0 train_batches=309"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "0",
+      "task": "q_recognition",
+      "group": "G3",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=0 task=q_recognition group=G3 epochs=3"
+    },
+    {
+      "kind": "SCOT_CONSOLIDATION_BEGIN",
+      "task_idx": "0",
+      "task": "q_recognition",
+      "line": "SCOT_CONSOLIDATION_BEGIN task_idx=0 task=q_recognition"
+    },
+    {
+      "kind": "SCOT_CONSOLIDATION_END",
+      "task_idx": "0",
+      "task": "q_recognition",
+      "checkpoint": "/scratch2/faransansj/scot-continuation-20261103/runs/vqav2-composition-full-2684978-paper-G3/snap/q_recognition_ft.pth",
+      "line": "SCOT_CONSOLIDATION_END task_idx=0 task=q_recognition checkpoint=/scratch2/faransansj/scot-continuation-20261103/runs/vqav2-composition-full-2684978-paper-G3/snap/q_recognition_ft.pth"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "1",
+      "task": "q_location",
+      "group": "G4",
+      "epochs": "3",
+      "train_questions": "1691",
+      "replay_questions": "1000",
+      "train_batches": "22",
+      "line": "SCOT_GROUP_BEGIN task_idx=1 task=q_location group=G4 epochs=3 train_questions=1691 replay_questions=1000 train_batches=22"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "1",
+      "task": "q_location",
+      "group": "G4",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=1 task=q_location group=G4 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "1",
+      "task": "q_location",
+      "group": "G2",
+      "epochs": "3",
+      "train_questions": "1777",
+      "replay_questions": "1000",
+      "train_batches": "23",
+      "line": "SCOT_GROUP_BEGIN task_idx=1 task=q_location group=G2 epochs=3 train_questions=1777 replay_questions=1000 train_batches=23"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "1",
+      "task": "q_location",
+      "group": "G2",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=1 task=q_location group=G2 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "1",
+      "task": "q_location",
+      "group": "G5",
+      "epochs": "3",
+      "train_questions": "2129",
+      "replay_questions": "1000",
+      "train_batches": "27",
+      "line": "SCOT_GROUP_BEGIN task_idx=1 task=q_location group=G5 epochs=3 train_questions=2129 replay_questions=1000 train_batches=27"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "1",
+      "task": "q_location",
+      "group": "G5",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=1 task=q_location group=G5 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_SKIP",
+      "task_idx": "1",
+      "task": "q_location",
+      "group": "G3",
+      "reason": "composition_holdout",
+      "line": "SCOT_GROUP_SKIP task_idx=1 task=q_location group=G3 reason=composition_holdout"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "1",
+      "task": "q_location",
+      "group": "G1",
+      "epochs": "3",
+      "train_questions": "4559",
+      "replay_questions": "1000",
+      "train_batches": "57",
+      "line": "SCOT_GROUP_BEGIN task_idx=1 task=q_location group=G1 epochs=3 train_questions=4559 replay_questions=1000 train_batches=57"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "1",
+      "task": "q_location",
+      "group": "G1",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=1 task=q_location group=G1 epochs=3"
+    },
+    {
+      "kind": "SCOT_CONSOLIDATION_BEGIN",
+      "task_idx": "1",
+      "task": "q_location",
+      "line": "SCOT_CONSOLIDATION_BEGIN task_idx=1 task=q_location"
+    },
+    {
+      "kind": "SCOT_CONSOLIDATION_END",
+      "task_idx": "1",
+      "task": "q_location",
+      "checkpoint": "/scratch2/faransansj/scot-continuation-20261103/runs/vqav2-composition-full-2684978-paper-G3/snap/q_location_ft.pth",
+      "line": "SCOT_CONSOLIDATION_END task_idx=1 task=q_location checkpoint=/scratch2/faransansj/scot-continuation-20261103/runs/vqav2-composition-full-2684978-paper-G3/snap/q_location_ft.pth"
+    },
+    {
+      "kind": "SCOT_GROUP_SKIP",
+      "task_idx": "2",
+      "task": "q_judge",
+      "group": "G3",
+      "reason": "composition_holdout",
+      "line": "SCOT_GROUP_SKIP task_idx=2 task=q_judge group=G3 reason=composition_holdout"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "2",
+      "task": "q_judge",
+      "group": "G5",
+      "epochs": "3",
+      "train_questions": "23834",
+      "replay_questions": "1000",
+      "train_batches": "298",
+      "line": "SCOT_GROUP_BEGIN task_idx=2 task=q_judge group=G5 epochs=3 train_questions=23834 replay_questions=1000 train_batches=298"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "2",
+      "task": "q_judge",
+      "group": "G5",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=2 task=q_judge group=G5 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "2",
+      "task": "q_judge",
+      "group": "G2",
+      "epochs": "3",
+      "train_questions": "23788",
+      "replay_questions": "1000",
+      "train_batches": "298",
+      "line": "SCOT_GROUP_BEGIN task_idx=2 task=q_judge group=G2 epochs=3 train_questions=23788 replay_questions=1000 train_batches=298"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "2",
+      "task": "q_judge",
+      "group": "G2",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=2 task=q_judge group=G2 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "2",
+      "task": "q_judge",
+      "group": "G1",
+      "epochs": "3",
+      "train_questions": "59161",
+      "replay_questions": "1000",
+      "train_batches": "740",
+      "line": "SCOT_GROUP_BEGIN task_idx=2 task=q_judge group=G1 epochs=3 train_questions=59161 replay_questions=1000 train_batches=740"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "2",
+      "task": "q_judge",
+      "group": "G1",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=2 task=q_judge group=G1 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "2",
+      "task": "q_judge",
+      "group": "G4",
+      "epochs": "3",
+      "train_questions": "21886",
+      "replay_questions": "1000",
+      "train_batches": "274",
+      "line": "SCOT_GROUP_BEGIN task_idx=2 task=q_judge group=G4 epochs=3 train_questions=21886 replay_questions=1000 train_batches=274"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "2",
+      "task": "q_judge",
+      "group": "G4",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=2 task=q_judge group=G4 epochs=3"
+    },
+    {
+      "kind": "SCOT_CONSOLIDATION_BEGIN",
+      "task_idx": "2",
+      "task": "q_judge",
+      "line": "SCOT_CONSOLIDATION_BEGIN task_idx=2 task=q_judge"
+    },
+    {
+      "kind": "SCOT_CONSOLIDATION_END",
+      "task_idx": "2",
+      "task": "q_judge",
+      "checkpoint": "/scratch2/faransansj/scot-continuation-20261103/runs/vqav2-composition-full-2684978-paper-G3/snap/q_judge_ft.pth",
+      "line": "SCOT_CONSOLIDATION_END task_idx=2 task=q_judge checkpoint=/scratch2/faransansj/scot-continuation-20261103/runs/vqav2-composition-full-2684978-paper-G3/snap/q_judge_ft.pth"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "3",
+      "task": "q_commonsense",
+      "group": "G5",
+      "epochs": "3",
+      "train_questions": "3919",
+      "replay_questions": "999",
+      "train_batches": "49",
+      "line": "SCOT_GROUP_BEGIN task_idx=3 task=q_commonsense group=G5 epochs=3 train_questions=3919 replay_questions=999 train_batches=49"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "3",
+      "task": "q_commonsense",
+      "group": "G5",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=3 task=q_commonsense group=G5 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "3",
+      "task": "q_commonsense",
+      "group": "G1",
+      "epochs": "3",
+      "train_questions": "9484",
+      "replay_questions": "999",
+      "train_batches": "119",
+      "line": "SCOT_GROUP_BEGIN task_idx=3 task=q_commonsense group=G1 epochs=3 train_questions=9484 replay_questions=999 train_batches=119"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "3",
+      "task": "q_commonsense",
+      "group": "G1",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=3 task=q_commonsense group=G1 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "3",
+      "task": "q_commonsense",
+      "group": "G2",
+      "epochs": "3",
+      "train_questions": "3797",
+      "replay_questions": "999",
+      "train_batches": "48",
+      "line": "SCOT_GROUP_BEGIN task_idx=3 task=q_commonsense group=G2 epochs=3 train_questions=3797 replay_questions=999 train_batches=48"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "3",
+      "task": "q_commonsense",
+      "group": "G2",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=3 task=q_commonsense group=G2 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_SKIP",
+      "task_idx": "3",
+      "task": "q_commonsense",
+      "group": "G3",
+      "reason": "composition_holdout",
+      "line": "SCOT_GROUP_SKIP task_idx=3 task=q_commonsense group=G3 reason=composition_holdout"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "3",
+      "task": "q_commonsense",
+      "group": "G4",
+      "epochs": "3",
+      "train_questions": "3264",
+      "replay_questions": "999",
+      "train_batches": "41",
+      "line": "SCOT_GROUP_BEGIN task_idx=3 task=q_commonsense group=G4 epochs=3 train_questions=3264 replay_questions=999 train_batches=41"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "3",
+      "task": "q_commonsense",
+      "group": "G4",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=3 task=q_commonsense group=G4 epochs=3"
+    },
+    {
+      "kind": "SCOT_CONSOLIDATION_BEGIN",
+      "task_idx": "3",
+      "task": "q_commonsense",
+      "line": "SCOT_CONSOLIDATION_BEGIN task_idx=3 task=q_commonsense"
+    },
+    {
+      "kind": "SCOT_CONSOLIDATION_END",
+      "task_idx": "3",
+      "task": "q_commonsense",
+      "checkpoint": "/scratch2/faransansj/scot-continuation-20261103/runs/vqav2-composition-full-2684978-paper-G3/snap/q_commonsense_ft.pth",
+      "line": "SCOT_CONSOLIDATION_END task_idx=3 task=q_commonsense checkpoint=/scratch2/faransansj/scot-continuation-20261103/runs/vqav2-composition-full-2684978-paper-G3/snap/q_commonsense_ft.pth"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "4",
+      "task": "q_count",
+      "group": "G2",
+      "epochs": "3",
+      "train_questions": "9778",
+      "replay_questions": "1000",
+      "train_batches": "123",
+      "line": "SCOT_GROUP_BEGIN task_idx=4 task=q_count group=G2 epochs=3 train_questions=9778 replay_questions=1000 train_batches=123"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "4",
+      "task": "q_count",
+      "group": "G2",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=4 task=q_count group=G2 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "4",
+      "task": "q_count",
+      "group": "G1",
+      "epochs": "3",
+      "train_questions": "22685",
+      "replay_questions": "1000",
+      "train_batches": "284",
+      "line": "SCOT_GROUP_BEGIN task_idx=4 task=q_count group=G1 epochs=3 train_questions=22685 replay_questions=1000 train_batches=284"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "4",
+      "task": "q_count",
+      "group": "G1",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=4 task=q_count group=G1 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_SKIP",
+      "task_idx": "4",
+      "task": "q_count",
+      "group": "G3",
+      "reason": "composition_holdout",
+      "line": "SCOT_GROUP_SKIP task_idx=4 task=q_count group=G3 reason=composition_holdout"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "4",
+      "task": "q_count",
+      "group": "G4",
+      "epochs": "3",
+      "train_questions": "8200",
+      "replay_questions": "1000",
+      "train_batches": "103",
+      "line": "SCOT_GROUP_BEGIN task_idx=4 task=q_count group=G4 epochs=3 train_questions=8200 replay_questions=1000 train_batches=103"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "4",
+      "task": "q_count",
+      "group": "G4",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=4 task=q_count group=G4 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "4",
+      "task": "q_count",
+      "group": "G5",
+      "epochs": "3",
+      "train_questions": "8893",
+      "replay_questions": "1000",
+      "train_batches": "112",
+      "line": "SCOT_GROUP_BEGIN task_idx=4 task=q_count group=G5 epochs=3 train_questions=8893 replay_questions=1000 train_batches=112"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "4",
+      "task": "q_count",
+      "group": "G5",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=4 task=q_count group=G5 epochs=3"
+    },
+    {
+      "kind": "SCOT_CONSOLIDATION_BEGIN",
+      "task_idx": "4",
+      "task": "q_count",
+      "line": "SCOT_CONSOLIDATION_BEGIN task_idx=4 task=q_count"
+    },
+    {
+      "kind": "SCOT_CONSOLIDATION_END",
+      "task_idx": "4",
+      "task": "q_count",
+      "checkpoint": "/scratch2/faransansj/scot-continuation-20261103/runs/vqav2-composition-full-2684978-paper-G3/snap/q_count_ft.pth",
+      "line": "SCOT_CONSOLIDATION_END task_idx=4 task=q_count checkpoint=/scratch2/faransansj/scot-continuation-20261103/runs/vqav2-composition-full-2684978-paper-G3/snap/q_count_ft.pth"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "5",
+      "task": "q_action",
+      "group": "G5",
+      "epochs": "3",
+      "train_questions": "3574",
+      "replay_questions": "1000",
+      "train_batches": "45",
+      "line": "SCOT_GROUP_BEGIN task_idx=5 task=q_action group=G5 epochs=3 train_questions=3574 replay_questions=1000 train_batches=45"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "5",
+      "task": "q_action",
+      "group": "G5",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=5 task=q_action group=G5 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "5",
+      "task": "q_action",
+      "group": "G4",
+      "epochs": "3",
+      "train_questions": "5043",
+      "replay_questions": "1000",
+      "train_batches": "64",
+      "line": "SCOT_GROUP_BEGIN task_idx=5 task=q_action group=G4 epochs=3 train_questions=5043 replay_questions=1000 train_batches=64"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "5",
+      "task": "q_action",
+      "group": "G4",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=5 task=q_action group=G4 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_SKIP",
+      "task_idx": "5",
+      "task": "q_action",
+      "group": "G3",
+      "reason": "composition_holdout",
+      "line": "SCOT_GROUP_SKIP task_idx=5 task=q_action group=G3 reason=composition_holdout"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "5",
+      "task": "q_action",
+      "group": "G1",
+      "epochs": "3",
+      "train_questions": "17874",
+      "replay_questions": "1000",
+      "train_batches": "224",
+      "line": "SCOT_GROUP_BEGIN task_idx=5 task=q_action group=G1 epochs=3 train_questions=17874 replay_questions=1000 train_batches=224"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "5",
+      "task": "q_action",
+      "group": "G1",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=5 task=q_action group=G1 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "5",
+      "task": "q_action",
+      "group": "G2",
+      "epochs": "3",
+      "train_questions": "3526",
+      "replay_questions": "1000",
+      "train_batches": "45",
+      "line": "SCOT_GROUP_BEGIN task_idx=5 task=q_action group=G2 epochs=3 train_questions=3526 replay_questions=1000 train_batches=45"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "5",
+      "task": "q_action",
+      "group": "G2",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=5 task=q_action group=G2 epochs=3"
+    },
+    {
+      "kind": "SCOT_CONSOLIDATION_BEGIN",
+      "task_idx": "5",
+      "task": "q_action",
+      "line": "SCOT_CONSOLIDATION_BEGIN task_idx=5 task=q_action"
+    },
+    {
+      "kind": "SCOT_CONSOLIDATION_END",
+      "task_idx": "5",
+      "task": "q_action",
+      "checkpoint": "/scratch2/faransansj/scot-continuation-20261103/runs/vqav2-composition-full-2684978-paper-G3/snap/q_action_ft.pth",
+      "line": "SCOT_CONSOLIDATION_END task_idx=5 task=q_action checkpoint=/scratch2/faransansj/scot-continuation-20261103/runs/vqav2-composition-full-2684978-paper-G3/snap/q_action_ft.pth"
+    },
+    {
+      "kind": "SCOT_GROUP_SKIP",
+      "task_idx": "6",
+      "task": "q_color",
+      "group": "G3",
+      "reason": "composition_holdout",
+      "line": "SCOT_GROUP_SKIP task_idx=6 task=q_color group=G3 reason=composition_holdout"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "6",
+      "task": "q_color",
+      "group": "G4",
+      "epochs": "3",
+      "train_questions": "7616",
+      "replay_questions": "996",
+      "train_batches": "96",
+      "line": "SCOT_GROUP_BEGIN task_idx=6 task=q_color group=G4 epochs=3 train_questions=7616 replay_questions=996 train_batches=96"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "6",
+      "task": "q_color",
+      "group": "G4",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=6 task=q_color group=G4 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "6",
+      "task": "q_color",
+      "group": "G5",
+      "epochs": "3",
+      "train_questions": "8235",
+      "replay_questions": "996",
+      "train_batches": "103",
+      "line": "SCOT_GROUP_BEGIN task_idx=6 task=q_color group=G5 epochs=3 train_questions=8235 replay_questions=996 train_batches=103"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "6",
+      "task": "q_color",
+      "group": "G5",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=6 task=q_color group=G5 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "6",
+      "task": "q_color",
+      "group": "G1",
+      "epochs": "3",
+      "train_questions": "20291",
+      "replay_questions": "996",
+      "train_batches": "254",
+      "line": "SCOT_GROUP_BEGIN task_idx=6 task=q_color group=G1 epochs=3 train_questions=20291 replay_questions=996 train_batches=254"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "6",
+      "task": "q_color",
+      "group": "G1",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=6 task=q_color group=G1 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "6",
+      "task": "q_color",
+      "group": "G2",
+      "epochs": "3",
+      "train_questions": "5755",
+      "replay_questions": "996",
+      "train_batches": "72",
+      "line": "SCOT_GROUP_BEGIN task_idx=6 task=q_color group=G2 epochs=3 train_questions=5755 replay_questions=996 train_batches=72"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "6",
+      "task": "q_color",
+      "group": "G2",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=6 task=q_color group=G2 epochs=3"
+    },
+    {
+      "kind": "SCOT_CONSOLIDATION_BEGIN",
+      "task_idx": "6",
+      "task": "q_color",
+      "line": "SCOT_CONSOLIDATION_BEGIN task_idx=6 task=q_color"
+    },
+    {
+      "kind": "SCOT_CONSOLIDATION_END",
+      "task_idx": "6",
+      "task": "q_color",
+      "checkpoint": "/scratch2/faransansj/scot-continuation-20261103/runs/vqav2-composition-full-2684978-paper-G3/snap/q_color_ft.pth",
+      "line": "SCOT_CONSOLIDATION_END task_idx=6 task=q_color checkpoint=/scratch2/faransansj/scot-continuation-20261103/runs/vqav2-composition-full-2684978-paper-G3/snap/q_color_ft.pth"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "7",
+      "task": "q_type",
+      "group": "G4",
+      "epochs": "3",
+      "train_questions": "3414",
+      "replay_questions": "994",
+      "train_batches": "43",
+      "line": "SCOT_GROUP_BEGIN task_idx=7 task=q_type group=G4 epochs=3 train_questions=3414 replay_questions=994 train_batches=43"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "7",
+      "task": "q_type",
+      "group": "G4",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=7 task=q_type group=G4 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_SKIP",
+      "task_idx": "7",
+      "task": "q_type",
+      "group": "G3",
+      "reason": "composition_holdout",
+      "line": "SCOT_GROUP_SKIP task_idx=7 task=q_type group=G3 reason=composition_holdout"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "7",
+      "task": "q_type",
+      "group": "G1",
+      "epochs": "3",
+      "train_questions": "8096",
+      "replay_questions": "994",
+      "train_batches": "102",
+      "line": "SCOT_GROUP_BEGIN task_idx=7 task=q_type group=G1 epochs=3 train_questions=8096 replay_questions=994 train_batches=102"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "7",
+      "task": "q_type",
+      "group": "G1",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=7 task=q_type group=G1 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "7",
+      "task": "q_type",
+      "group": "G2",
+      "epochs": "3",
+      "train_questions": "3704",
+      "replay_questions": "994",
+      "train_batches": "47",
+      "line": "SCOT_GROUP_BEGIN task_idx=7 task=q_type group=G2 epochs=3 train_questions=3704 replay_questions=994 train_batches=47"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "7",
+      "task": "q_type",
+      "group": "G2",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=7 task=q_type group=G2 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "7",
+      "task": "q_type",
+      "group": "G5",
+      "epochs": "3",
+      "train_questions": "3719",
+      "replay_questions": "994",
+      "train_batches": "47",
+      "line": "SCOT_GROUP_BEGIN task_idx=7 task=q_type group=G5 epochs=3 train_questions=3719 replay_questions=994 train_batches=47"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "7",
+      "task": "q_type",
+      "group": "G5",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=7 task=q_type group=G5 epochs=3"
+    },
+    {
+      "kind": "SCOT_CONSOLIDATION_BEGIN",
+      "task_idx": "7",
+      "task": "q_type",
+      "line": "SCOT_CONSOLIDATION_BEGIN task_idx=7 task=q_type"
+    },
+    {
+      "kind": "SCOT_CONSOLIDATION_END",
+      "task_idx": "7",
+      "task": "q_type",
+      "checkpoint": "/scratch2/faransansj/scot-continuation-20261103/runs/vqav2-composition-full-2684978-paper-G3/snap/q_type_ft.pth",
+      "line": "SCOT_CONSOLIDATION_END task_idx=7 task=q_type checkpoint=/scratch2/faransansj/scot-continuation-20261103/runs/vqav2-composition-full-2684978-paper-G3/snap/q_type_ft.pth"
+    },
+    {
+      "kind": "SCOT_GROUP_SKIP",
+      "task_idx": "8",
+      "task": "q_subcategory",
+      "group": "G3",
+      "reason": "composition_holdout",
+      "line": "SCOT_GROUP_SKIP task_idx=8 task=q_subcategory group=G3 reason=composition_holdout"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "8",
+      "task": "q_subcategory",
+      "group": "G5",
+      "epochs": "3",
+      "train_questions": "4136",
+      "replay_questions": "1000",
+      "train_batches": "52",
+      "line": "SCOT_GROUP_BEGIN task_idx=8 task=q_subcategory group=G5 epochs=3 train_questions=4136 replay_questions=1000 train_batches=52"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "8",
+      "task": "q_subcategory",
+      "group": "G5",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=8 task=q_subcategory group=G5 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "8",
+      "task": "q_subcategory",
+      "group": "G4",
+      "epochs": "3",
+      "train_questions": "4928",
+      "replay_questions": "1000",
+      "train_batches": "62",
+      "line": "SCOT_GROUP_BEGIN task_idx=8 task=q_subcategory group=G4 epochs=3 train_questions=4928 replay_questions=1000 train_batches=62"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "8",
+      "task": "q_subcategory",
+      "group": "G4",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=8 task=q_subcategory group=G4 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "8",
+      "task": "q_subcategory",
+      "group": "G2",
+      "epochs": "3",
+      "train_questions": "4012",
+      "replay_questions": "1000",
+      "train_batches": "51",
+      "line": "SCOT_GROUP_BEGIN task_idx=8 task=q_subcategory group=G2 epochs=3 train_questions=4012 replay_questions=1000 train_batches=51"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "8",
+      "task": "q_subcategory",
+      "group": "G2",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=8 task=q_subcategory group=G2 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "8",
+      "task": "q_subcategory",
+      "group": "G1",
+      "epochs": "3",
+      "train_questions": "12667",
+      "replay_questions": "1000",
+      "train_batches": "159",
+      "line": "SCOT_GROUP_BEGIN task_idx=8 task=q_subcategory group=G1 epochs=3 train_questions=12667 replay_questions=1000 train_batches=159"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "8",
+      "task": "q_subcategory",
+      "group": "G1",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=8 task=q_subcategory group=G1 epochs=3"
+    },
+    {
+      "kind": "SCOT_CONSOLIDATION_BEGIN",
+      "task_idx": "8",
+      "task": "q_subcategory",
+      "line": "SCOT_CONSOLIDATION_BEGIN task_idx=8 task=q_subcategory"
+    },
+    {
+      "kind": "SCOT_CONSOLIDATION_END",
+      "task_idx": "8",
+      "task": "q_subcategory",
+      "checkpoint": "/scratch2/faransansj/scot-continuation-20261103/runs/vqav2-composition-full-2684978-paper-G3/snap/q_subcategory_ft.pth",
+      "line": "SCOT_CONSOLIDATION_END task_idx=8 task=q_subcategory checkpoint=/scratch2/faransansj/scot-continuation-20261103/runs/vqav2-composition-full-2684978-paper-G3/snap/q_subcategory_ft.pth"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "9",
+      "task": "q_causal",
+      "group": "G4",
+      "epochs": "3",
+      "train_questions": "805",
+      "replay_questions": "999",
+      "train_batches": "11",
+      "line": "SCOT_GROUP_BEGIN task_idx=9 task=q_causal group=G4 epochs=3 train_questions=805 replay_questions=999 train_batches=11"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "9",
+      "task": "q_causal",
+      "group": "G4",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=9 task=q_causal group=G4 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "9",
+      "task": "q_causal",
+      "group": "G2",
+      "epochs": "3",
+      "train_questions": "728",
+      "replay_questions": "999",
+      "train_batches": "10",
+      "line": "SCOT_GROUP_BEGIN task_idx=9 task=q_causal group=G2 epochs=3 train_questions=728 replay_questions=999 train_batches=10"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "9",
+      "task": "q_causal",
+      "group": "G2",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=9 task=q_causal group=G2 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_SKIP",
+      "task_idx": "9",
+      "task": "q_causal",
+      "group": "G3",
+      "reason": "composition_holdout",
+      "line": "SCOT_GROUP_SKIP task_idx=9 task=q_causal group=G3 reason=composition_holdout"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "9",
+      "task": "q_causal",
+      "group": "G5",
+      "epochs": "3",
+      "train_questions": "798",
+      "replay_questions": "999",
+      "train_batches": "10",
+      "line": "SCOT_GROUP_BEGIN task_idx=9 task=q_causal group=G5 epochs=3 train_questions=798 replay_questions=999 train_batches=10"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "9",
+      "task": "q_causal",
+      "group": "G5",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=9 task=q_causal group=G5 epochs=3"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "9",
+      "task": "q_causal",
+      "group": "G1",
+      "epochs": "3",
+      "train_questions": "2515",
+      "replay_questions": "999",
+      "train_batches": "32",
+      "line": "SCOT_GROUP_BEGIN task_idx=9 task=q_causal group=G1 epochs=3 train_questions=2515 replay_questions=999 train_batches=32"
+    },
+    {
+      "kind": "SCOT_GROUP_END",
+      "task_idx": "9",
+      "task": "q_causal",
+      "group": "G1",
+      "epochs": "3",
+      "line": "SCOT_GROUP_END task_idx=9 task=q_causal group=G1 epochs=3"
+    },
+    {
+      "kind": "SCOT_CONSOLIDATION_BEGIN",
+      "task_idx": "9",
+      "task": "q_causal",
+      "line": "SCOT_CONSOLIDATION_BEGIN task_idx=9 task=q_causal"
+    },
+    {
+      "kind": "SCOT_CONSOLIDATION_END",
+      "task_idx": "9",
+      "task": "q_causal",
+      "checkpoint": "/scratch2/faransansj/scot-continuation-20261103/runs/vqav2-composition-full-2684978-paper-G3/snap/final_model_tv.pth",
+      "line": "SCOT_CONSOLIDATION_END task_idx=9 task=q_causal checkpoint=/scratch2/faransansj/scot-continuation-20261103/runs/vqav2-composition-full-2684978-paper-G3/snap/final_model_tv.pth"
+    }
+  ],
+  "checkpoint_writes": [
+    {
+      "name": "initial_weights.pth",
+      "ordinal": 0,
+      "sha256": "5062b381ab267f437c4a1a897dcbeb4b750571e06eea4faa88c0893cffa8c8b5",
+      "actual_optimizer_calls": 0
+    },
+    {
+      "name": "q_recognition_LAST.pth",
+      "ordinal": 1,
+      "sha256": "4531aef7318c5b8f747e759186c68e35e07831ae8e86029003cbd8a92340dc57",
+      "actual_optimizer_calls": 4938
+    },
+    {
+      "name": "q_recognition_ft.pth",
+      "ordinal": 2,
+      "sha256": "59ed4783e3cf463ed5e20fbe2963ca0c542474e2b29395a5ab3e0f9ac70c6c1b",
+      "actual_optimizer_calls": 4938
+    },
+    {
+      "name": "q_location_LAST.pth",
+      "ordinal": 3,
+      "sha256": "b68bb04d28aee534a28311c28c0c12a1b7c3f1cfe4384301979341f5e4760797",
+      "actual_optimizer_calls": 5712
+    },
+    {
+      "name": "q_location_ft.pth",
+      "ordinal": 4,
+      "sha256": "06f48c7678f1b296a101a69d3279ad46bfe8b948e6a0328473a1d0222cfb2eb0",
+      "actual_optimizer_calls": 5712
+    },
+    {
+      "name": "q_judge_LAST.pth",
+      "ordinal": 5,
+      "sha256": "3f231bea4b4cbebd818c74714eca89b92ee8747a26e16cf16294dbfdf382fa4e",
+      "actual_optimizer_calls": 15372
+    },
+    {
+      "name": "q_judge_ft.pth",
+      "ordinal": 6,
+      "sha256": "1332ff14d5d750ebb47cb7782e8f6f0ab9cdedf7bcb1ea0bcd0a4853781cbbfc",
+      "actual_optimizer_calls": 15372
+    },
+    {
+      "name": "q_commonsense_LAST.pth",
+      "ordinal": 7,
+      "sha256": "298270fce38c298d6edbdbe58f8f09680be62c74dbd2fc9f88dccbd7beab642e",
+      "actual_optimizer_calls": 16914
+    },
+    {
+      "name": "q_commonsense_ft.pth",
+      "ordinal": 8,
+      "sha256": "ee2c79bdd8db7cfc5868caebc1dc86541777aa70b0048452b004b8c5b7b86e63",
+      "actual_optimizer_calls": 16914
+    },
+    {
+      "name": "q_count_LAST.pth",
+      "ordinal": 9,
+      "sha256": "6dc7fe02ff1dc93c220a3348d055829b4a2cd8e247606513cc1361319f94218e",
+      "actual_optimizer_calls": 20646
+    },
+    {
+      "name": "q_count_ft.pth",
+      "ordinal": 10,
+      "sha256": "40bcb543035448b65625b77a4cc182d4afd7edb9de1ce36953b33178c77ca8b8",
+      "actual_optimizer_calls": 20646
+    },
+    {
+      "name": "q_action_LAST.pth",
+      "ordinal": 11,
+      "sha256": "e91f9fde05b4d68b4bfbfe7333bed35c0362bbb4286da43e1523bfd9ca72112c",
+      "actual_optimizer_calls": 22914
+    },
+    {
+      "name": "q_action_ft.pth",
+      "ordinal": 12,
+      "sha256": "71ae3038c1c297711c443a57a172249d4e7d64b6c1d71aa34134431caab694b0",
+      "actual_optimizer_calls": 22914
+    },
+    {
+      "name": "q_color_LAST.pth",
+      "ordinal": 13,
+      "sha256": "e7e4e33e858dd9a398457f01045236c71b3b0f31426d7e9334749fea4b9c014e",
+      "actual_optimizer_calls": 26064
+    },
+    {
+      "name": "q_color_ft.pth",
+      "ordinal": 14,
+      "sha256": "43e006d369437b5f0f9545fa3f46fdee43a9e054768c51e49be7157ca4336a06",
+      "actual_optimizer_calls": 26064
+    },
+    {
+      "name": "q_type_LAST.pth",
+      "ordinal": 15,
+      "sha256": "0368d4af639b2e3e006ed541d0042bcbd64ae6b19930516b073a77df064cdad5",
+      "actual_optimizer_calls": 27498
+    },
+    {
+      "name": "q_type_ft.pth",
+      "ordinal": 16,
+      "sha256": "be70a1e136ee4eda1ee56dd0af6ca2aaedfbaed1dd3be96f39c9ce7c1bfac885",
+      "actual_optimizer_calls": 27498
+    },
+    {
+      "name": "q_subcategory_LAST.pth",
+      "ordinal": 17,
+      "sha256": "d8ce38663694a40871f52a4ab6b3a434f60d452c8eb858b30d4f88025aec2d26",
+      "actual_optimizer_calls": 29442
+    },
+    {
+      "name": "q_subcategory_ft.pth",
+      "ordinal": 18,
+      "sha256": "61a65a1e5ddd599e337ee3953371a7a982542b3dca4b63823fb8b3fc265932a0",
+      "actual_optimizer_calls": 29442
+    },
+    {
+      "name": "q_causal_LAST.pth",
+      "ordinal": 19,
+      "sha256": "77e6e36b0d7838d041a408671f4306ed50b81275d5216733cd7eb839de3a8eed",
+      "actual_optimizer_calls": 29820
+    },
+    {
+      "name": "final_model_tv.pth",
+      "ordinal": 20,
+      "sha256": "7d6ca9131adb47ef9480f98ad91db05cf990c7921fe21966937d449e44748adc",
+      "actual_optimizer_calls": 29820
+    }
+  ],
+  "precision_policy": {
+    "native_fp16_flag": "legacy AMP enable gate",
+    "persistent_grad_scaler": "unchanged",
+    "inference_autocast": "unchanged native behavior"
+  },
+  "original_manifest_sha256": "c899c872adc9eab1c66ac453345cbc7bc915d94279be7f963977a0c0a6106107",
+  "original_readiness_sha256": "2c3fb2e79934693bc32dd9db46bcd726b50533eb72972d3b399436dc9905303f",
+  "original_training_stage": "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-train-download-yazzxpc7",
+  "runtime": {
+    "python": "3.10.21",
+    "torch": "2.2.2+cu121",
+    "transformers": "4.30.2",
+    "gpu": "NVIDIA GeForce RTX 3090"
+  },
+  "loss_observation": {
+    "calls": 29820,
+    "finite": true
+  },
+  "optimizer_update": {
+    "actual_optimizer_calls": 29820,
+    "finite_changed_update_observed": true,
+    "finite_gradient_checked_updates": 29820,
+    "all_applied_gradients_finite": true,
+    "model_sha256_before_first_actual_update": "b82b07597bd46a91946185829d51cd203c7184ab41d14325728cd3be9e24dc0d",
+    "optimizer_parameters_finite": true,
+    "changed_at_optimizer_call": 2,
+    "model_sha256_before_changed_update": "b82b07597bd46a91946185829d51cd203c7184ab41d14325728cd3be9e24dc0d",
+    "model_sha256_after_changed_update": "cf774a1a9a4da1c4ea47b4e77abbb9772495e487182d29fdf4fb70900b14e9f0"
+  },
+  "autocast_observation": {
+    "dtype": "torch.bfloat16",
+    "calls": 29820,
+    "contexts": 29820
+  },
+  "amp_observer_sha256": "544a6f8271f2a0fc2511dcf4a19b51203c99b515fcd2578bccf0d1fb3861fb6f",
+  "parsed_args": {
+    "ifseed": false,
+    "seed": 66666,
+    "train": "karpathy_train",
+    "valid": "karpathy_val",
+    "test": "karpathy_test",
+    "test_only": false,
+    "submit": false,
+    "train_topk": -1,
+    "valid_topk": -1,
+    "output": "/scratch2/faransansj/scot-continuation-20261103/runs/vqav2-composition-full-2684978-paper-G3/snap",
+    "load": null,
+    "from_scratch": false,
+    "multiGPU": true,
+    "fp16": true,
+    "distributed": true,
+    "num_workers": 4,
+    "backbone": "models/t5-base",
+    "tokenizer": null,
+    "feat_dim": 2048,
+    "pos_dim": 4,
+    "use_vision": true,
+    "use_vis_order_embedding": true,
+    "use_vis_layer_norm": true,
+    "individual_vis_layer_norm": true,
+    "share_vis_lang_layer_norm": false,
+    "n_boxes": 36,
+    "max_n_boxes": 36,
+    "max_text_length": 20,
+    "batch_size": 80,
+    "valid_batch_size": 100,
+    "optim": "adamw",
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01,
+    "clip_grad_norm": 5.0,
+    "gradient_accumulation_steps": 1,
+    "lr": 0.0001,
+    "adam_eps": 1e-06,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "epochs": 3,
+    "dropout": 0.1,
+    "losses": "lm,obj,attr,feat",
+    "log_train_accuracy": false,
+    "n_ground": 1,
+    "word_mask_rate": 0.15,
+    "obj_mask_rate": 0.15,
+    "num_beams": 5,
+    "gen_max_length": 20,
+    "caption_only": false,
+    "coco_only": false,
+    "caption_cocoonly": true,
+    "do_lower_case": false,
+    "oscar_tags": false,
+    "prefix": null,
+    "ground_upsample": 1,
+    "ground_weight": 1,
+    "itm_cocoonly": true,
+    "single_vqa_prefix": false,
+    "no_prefix": false,
+    "raw_label": false,
+    "answer_normalize": false,
+    "classifier": false,
+    "test_answerable": false,
+    "RefCOCO_GT": false,
+    "RefCOCO_BUTD": false,
+    "shuffle_boxes": false,
+    "vis_pointer": false,
+    "multitask_sampling": "roundrobin",
+    "tasks": "",
+    "comment": "",
+    "dry": false,
+    "memory": true,
+    "m_size": 5000,
+    "checkpoint": "None",
+    "Q": "All_Q_v4",
+    "pull_constraint_coeff": 1.0,
+    "freeze": false,
+    "lambda_Q": 0.01,
+    "lambda_V": 0.1,
+    "lambda_Q_new": 0,
+    "lambda_V_new": 0,
+    "comp_cate": "G3",
+    "ewc_loss_weight": 100.0,
+    "lambda_neighbor": 10,
+    "reg_lambda": 10000,
+    "now_train": true,
+    "proto_alpha": 0.5,
+    "proto_beta": 0.3,
+    "max_split_size_mb": 32,
+    "step_counter": 0,
+    "optimizer": "adamw"
+  },
+  "trainer_args": {
+    "ifseed": false,
+    "seed": 66666,
+    "train": "karpathy_train",
+    "valid": "karpathy_val",
+    "test": "karpathy_test",
+    "test_only": false,
+    "submit": false,
+    "train_topk": -1,
+    "valid_topk": -1,
+    "output": "/scratch2/faransansj/scot-continuation-20261103/runs/vqav2-composition-full-2684978-paper-G3/snap",
+    "load": null,
+    "from_scratch": false,
+    "multiGPU": true,
+    "fp16": true,
+    "distributed": true,
+    "num_workers": 4,
+    "backbone": "models/t5-base",
+    "tokenizer": "models/t5-base",
+    "feat_dim": 2048,
+    "pos_dim": 4,
+    "use_vision": true,
+    "use_vis_order_embedding": true,
+    "use_vis_layer_norm": true,
+    "individual_vis_layer_norm": true,
+    "share_vis_lang_layer_norm": false,
+    "n_boxes": 36,
+    "max_n_boxes": 36,
+    "max_text_length": 20,
+    "batch_size": 80,
+    "valid_batch_size": 100,
+    "optim": "adamw",
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01,
+    "clip_grad_norm": 5.0,
+    "gradient_accumulation_steps": 1,
+    "lr": 0.0001,
+    "adam_eps": 1e-06,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "epochs": 3,
+    "dropout": 0.1,
+    "losses": "lm,obj,attr,feat",
+    "log_train_accuracy": false,
+    "n_ground": 1,
+    "word_mask_rate": 0.15,
+    "obj_mask_rate": 0.15,
+    "num_beams": 5,
+    "gen_max_length": 20,
+    "caption_only": false,
+    "coco_only": false,
+    "caption_cocoonly": true,
+    "do_lower_case": false,
+    "oscar_tags": false,
+    "prefix": null,
+    "ground_upsample": 1,
+    "ground_weight": 1,
+    "itm_cocoonly": true,
+    "single_vqa_prefix": false,
+    "no_prefix": false,
+    "raw_label": false,
+    "answer_normalize": false,
+    "classifier": false,
+    "test_answerable": false,
+    "RefCOCO_GT": false,
+    "RefCOCO_BUTD": false,
+    "shuffle_boxes": false,
+    "vis_pointer": false,
+    "multitask_sampling": "roundrobin",
+    "tasks": "",
+    "comment": "",
+    "dry": false,
+    "memory": true,
+    "m_size": 5000,
+    "checkpoint": "None",
+    "Q": "All_Q_v4",
+    "pull_constraint_coeff": 1.0,
+    "freeze": false,
+    "lambda_Q": 0.01,
+    "lambda_V": 0.1,
+    "lambda_Q_new": 0,
+    "lambda_V_new": 0,
+    "comp_cate": "G3",
+    "ewc_loss_weight": 100.0,
+    "lambda_neighbor": 10,
+    "reg_lambda": 10000,
+    "now_train": true,
+    "proto_alpha": 0.5,
+    "proto_beta": 0.3,
+    "max_split_size_mb": 32,
+    "step_counter": 0,
+    "optimizer": "adamw",
+    "world_size": 1,
+    "run_name": "Nov05_12-13_GPU1_scrach",
+    "gpu": 0,
+    "rank": 0
+  },
+  "initialization": {
+    "all_pretrained_tensors_preserved": true,
+    "backbone_sha256": "8e8b2a789e026b4fd39cd8c324ef76d7b20139cf8901ded31feb75bebe136a83",
+    "tensors": [
+      {
+        "name": "shared.weight",
+        "pretrained_shape": [
+          32128,
+          768
+        ],
+        "native_shape": [
+          32200,
+          768
+        ],
+        "compared_prefix_rows": 32128,
+        "equal": true
+      },
+      {
+        "name": "encoder.embed_tokens.weight",
+        "pretrained_shape": [
+          32128,
+          768
+        ],
+        "native_shape": [
+          32200,
+          768
+        ],
+        "compared_prefix_rows": 32128,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.0.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.0.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.0.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.0.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.0.layer.0.SelfAttention.relative_attention_bias.weight",
+        "pretrained_shape": [
+          32,
+          12
+        ],
+        "native_shape": [
+          32,
+          12
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.0.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.0.layer.1.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.0.layer.1.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.0.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.1.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.1.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.1.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.1.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.1.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.1.layer.1.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.1.layer.1.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.1.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.2.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.2.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.2.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.2.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.2.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.2.layer.1.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.2.layer.1.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.2.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.3.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.3.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.3.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.3.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.3.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.3.layer.1.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.3.layer.1.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.3.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.4.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.4.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.4.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.4.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.4.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.4.layer.1.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.4.layer.1.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.4.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.5.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.5.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.5.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.5.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.5.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.5.layer.1.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.5.layer.1.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.5.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.6.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.6.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.6.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.6.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.6.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.6.layer.1.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.6.layer.1.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.6.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.7.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.7.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.7.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.7.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.7.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.7.layer.1.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.7.layer.1.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.7.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.8.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.8.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.8.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.8.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.8.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.8.layer.1.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.8.layer.1.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.8.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.9.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.9.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.9.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.9.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.9.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.9.layer.1.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.9.layer.1.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.9.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.10.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.10.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.10.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.10.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.10.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.10.layer.1.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.10.layer.1.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.10.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.11.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.11.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.11.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.11.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.11.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.11.layer.1.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.11.layer.1.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.block.11.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "encoder.final_layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.embed_tokens.weight",
+        "pretrained_shape": [
+          32128,
+          768
+        ],
+        "native_shape": [
+          32200,
+          768
+        ],
+        "compared_prefix_rows": 32128,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.0.SelfAttention.relative_attention_bias.weight",
+        "pretrained_shape": [
+          32,
+          12
+        ],
+        "native_shape": [
+          32,
+          12
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.1.EncDecAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.1.EncDecAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.1.EncDecAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.1.EncDecAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.2.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.2.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.0.layer.2.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.1.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.1.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.1.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.1.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.1.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.1.layer.1.EncDecAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.1.layer.1.EncDecAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.1.layer.1.EncDecAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.1.layer.1.EncDecAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.1.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.1.layer.2.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.1.layer.2.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.1.layer.2.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.2.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.2.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.2.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.2.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.2.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.2.layer.1.EncDecAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.2.layer.1.EncDecAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.2.layer.1.EncDecAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.2.layer.1.EncDecAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.2.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.2.layer.2.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.2.layer.2.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.2.layer.2.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.3.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.3.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.3.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.3.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.3.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.3.layer.1.EncDecAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.3.layer.1.EncDecAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.3.layer.1.EncDecAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.3.layer.1.EncDecAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.3.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.3.layer.2.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.3.layer.2.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.3.layer.2.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.4.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.4.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.4.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.4.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.4.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.4.layer.1.EncDecAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.4.layer.1.EncDecAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.4.layer.1.EncDecAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.4.layer.1.EncDecAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.4.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.4.layer.2.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.4.layer.2.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.4.layer.2.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.5.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.5.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.5.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.5.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.5.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.5.layer.1.EncDecAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.5.layer.1.EncDecAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.5.layer.1.EncDecAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.5.layer.1.EncDecAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.5.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.5.layer.2.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.5.layer.2.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.5.layer.2.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.6.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.6.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.6.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.6.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.6.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.6.layer.1.EncDecAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.6.layer.1.EncDecAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.6.layer.1.EncDecAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.6.layer.1.EncDecAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.6.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.6.layer.2.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.6.layer.2.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.6.layer.2.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.7.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.7.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.7.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.7.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.7.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.7.layer.1.EncDecAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.7.layer.1.EncDecAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.7.layer.1.EncDecAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.7.layer.1.EncDecAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.7.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.7.layer.2.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.7.layer.2.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.7.layer.2.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.8.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.8.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.8.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.8.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.8.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.8.layer.1.EncDecAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.8.layer.1.EncDecAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.8.layer.1.EncDecAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.8.layer.1.EncDecAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.8.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.8.layer.2.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.8.layer.2.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.8.layer.2.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.9.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.9.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.9.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.9.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.9.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.9.layer.1.EncDecAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.9.layer.1.EncDecAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.9.layer.1.EncDecAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.9.layer.1.EncDecAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.9.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.9.layer.2.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.9.layer.2.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.9.layer.2.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.10.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.10.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.10.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.10.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.10.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.10.layer.1.EncDecAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.10.layer.1.EncDecAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.10.layer.1.EncDecAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.10.layer.1.EncDecAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.10.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.10.layer.2.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.10.layer.2.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.10.layer.2.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.11.layer.0.SelfAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.11.layer.0.SelfAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.11.layer.0.SelfAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.11.layer.0.SelfAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.11.layer.0.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.11.layer.1.EncDecAttention.q.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.11.layer.1.EncDecAttention.k.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.11.layer.1.EncDecAttention.v.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.11.layer.1.EncDecAttention.o.weight",
+        "pretrained_shape": [
+          768,
+          768
+        ],
+        "native_shape": [
+          768,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.11.layer.1.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.11.layer.2.DenseReluDense.wi.weight",
+        "pretrained_shape": [
+          3072,
+          768
+        ],
+        "native_shape": [
+          3072,
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.11.layer.2.DenseReluDense.wo.weight",
+        "pretrained_shape": [
+          768,
+          3072
+        ],
+        "native_shape": [
+          768,
+          3072
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.block.11.layer.2.layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "decoder.final_layer_norm.weight",
+        "pretrained_shape": [
+          768
+        ],
+        "native_shape": [
+          768
+        ],
+        "compared_prefix_rows": null,
+        "equal": true
+      },
+      {
+        "name": "lm_head.weight",
+        "pretrained_shape": [
+          32128,
+          768
+        ],
+        "native_shape": [
+          32200,
+          768
+        ],
+        "compared_prefix_rows": 32128,
+        "equal": true
+      }
+    ],
+    "ignored_native_unexpected_keys": [],
+    "embedding_aliases": [
+      {
+        "name": "shared.weight",
+        "shared_storage": true,
+        "preserved_prefix_rows": 32128
+      },
+      {
+        "name": "encoder.embed_tokens.weight",
+        "shared_storage": true,
+        "preserved_prefix_rows": 32128
+      },
+      {
+        "name": "decoder.embed_tokens.weight",
+        "shared_storage": true,
+        "preserved_prefix_rows": 32128
+      },
+      {
+        "name": "lm_head.weight",
+        "shared_storage": true,
+        "preserved_prefix_rows": 32128
+      },
+      {
+        "name": "encoder.visual_embedding.obj_order_embedding.weight",
+        "shared_storage": true,
+        "preserved_prefix_rows": 32128
+      }
+    ],
+    "model_state_sha256_before_training": "b82b07597bd46a91946185829d51cd203c7184ab41d14325728cd3be9e24dc0d",
+    "new_visual_and_extra_vocabulary_parameters": "native initialization unchanged; not pretrained tensors",
+    "native_initial_checkpoint_state_sha256": "dc267afb9a4a20db2b3fb262737447bafa412d7c9865e6c680407463288849c4",
+    "native_initial_checkpoint_prefix": "module.",
+    "canonical_initial_checkpoint_state_sha256": "b82b07597bd46a91946185829d51cd203c7184ab41d14325728cd3be9e24dc0d"
+  },
+  "amp_audit": {
+    "kind": "SCoT-AMP-audit",
+    "probe_only": false,
+    "native_completed": true,
+    "amp_attempts": 29820,
+    "optimizer_steps": 29820,
+    "skipped_steps": 0,
+    "scaler_instances": 1,
+    "nonfinite_gradient_attempts": 0,
+    "error": null,
+    "stop_reason": "native_return",
+    "probe_stop_boundary": null,
+    "incomplete_amp_attempt": null
+  },
+  "group_segments": [
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "0",
+      "task": "q_recognition",
+      "group": "G1",
+      "epochs": "3",
+      "train_questions": "51084",
+      "replay_questions": "0",
+      "train_batches": "639",
+      "line": "SCOT_GROUP_BEGIN task_idx=0 task=q_recognition group=G1 epochs=3 train_questions=51084 replay_questions=0 train_batches=639"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "0",
+      "task": "q_recognition",
+      "group": "G2",
+      "epochs": "3",
+      "train_questions": "17399",
+      "replay_questions": "0",
+      "train_batches": "218",
+      "line": "SCOT_GROUP_BEGIN task_idx=0 task=q_recognition group=G2 epochs=3 train_questions=17399 replay_questions=0 train_batches=218"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "0",
+      "task": "q_recognition",
+      "group": "G4",
+      "epochs": "3",
+      "train_questions": "19275",
+      "replay_questions": "0",
+      "train_batches": "241",
+      "line": "SCOT_GROUP_BEGIN task_idx=0 task=q_recognition group=G4 epochs=3 train_questions=19275 replay_questions=0 train_batches=241"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "0",
+      "task": "q_recognition",
+      "group": "G5",
+      "epochs": "3",
+      "train_questions": "19064",
+      "replay_questions": "0",
+      "train_batches": "239",
+      "line": "SCOT_GROUP_BEGIN task_idx=0 task=q_recognition group=G5 epochs=3 train_questions=19064 replay_questions=0 train_batches=239"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "0",
+      "task": "q_recognition",
+      "group": "G3",
+      "epochs": "3",
+      "train_questions": "24656",
+      "replay_questions": "0",
+      "train_batches": "309",
+      "line": "SCOT_GROUP_BEGIN task_idx=0 task=q_recognition group=G3 epochs=3 train_questions=24656 replay_questions=0 train_batches=309"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "1",
+      "task": "q_location",
+      "group": "G4",
+      "epochs": "3",
+      "train_questions": "1691",
+      "replay_questions": "1000",
+      "train_batches": "22",
+      "line": "SCOT_GROUP_BEGIN task_idx=1 task=q_location group=G4 epochs=3 train_questions=1691 replay_questions=1000 train_batches=22"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "1",
+      "task": "q_location",
+      "group": "G2",
+      "epochs": "3",
+      "train_questions": "1777",
+      "replay_questions": "1000",
+      "train_batches": "23",
+      "line": "SCOT_GROUP_BEGIN task_idx=1 task=q_location group=G2 epochs=3 train_questions=1777 replay_questions=1000 train_batches=23"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "1",
+      "task": "q_location",
+      "group": "G5",
+      "epochs": "3",
+      "train_questions": "2129",
+      "replay_questions": "1000",
+      "train_batches": "27",
+      "line": "SCOT_GROUP_BEGIN task_idx=1 task=q_location group=G5 epochs=3 train_questions=2129 replay_questions=1000 train_batches=27"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "1",
+      "task": "q_location",
+      "group": "G1",
+      "epochs": "3",
+      "train_questions": "4559",
+      "replay_questions": "1000",
+      "train_batches": "57",
+      "line": "SCOT_GROUP_BEGIN task_idx=1 task=q_location group=G1 epochs=3 train_questions=4559 replay_questions=1000 train_batches=57"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "2",
+      "task": "q_judge",
+      "group": "G5",
+      "epochs": "3",
+      "train_questions": "23834",
+      "replay_questions": "1000",
+      "train_batches": "298",
+      "line": "SCOT_GROUP_BEGIN task_idx=2 task=q_judge group=G5 epochs=3 train_questions=23834 replay_questions=1000 train_batches=298"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "2",
+      "task": "q_judge",
+      "group": "G2",
+      "epochs": "3",
+      "train_questions": "23788",
+      "replay_questions": "1000",
+      "train_batches": "298",
+      "line": "SCOT_GROUP_BEGIN task_idx=2 task=q_judge group=G2 epochs=3 train_questions=23788 replay_questions=1000 train_batches=298"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "2",
+      "task": "q_judge",
+      "group": "G1",
+      "epochs": "3",
+      "train_questions": "59161",
+      "replay_questions": "1000",
+      "train_batches": "740",
+      "line": "SCOT_GROUP_BEGIN task_idx=2 task=q_judge group=G1 epochs=3 train_questions=59161 replay_questions=1000 train_batches=740"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "2",
+      "task": "q_judge",
+      "group": "G4",
+      "epochs": "3",
+      "train_questions": "21886",
+      "replay_questions": "1000",
+      "train_batches": "274",
+      "line": "SCOT_GROUP_BEGIN task_idx=2 task=q_judge group=G4 epochs=3 train_questions=21886 replay_questions=1000 train_batches=274"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "3",
+      "task": "q_commonsense",
+      "group": "G5",
+      "epochs": "3",
+      "train_questions": "3919",
+      "replay_questions": "999",
+      "train_batches": "49",
+      "line": "SCOT_GROUP_BEGIN task_idx=3 task=q_commonsense group=G5 epochs=3 train_questions=3919 replay_questions=999 train_batches=49"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "3",
+      "task": "q_commonsense",
+      "group": "G1",
+      "epochs": "3",
+      "train_questions": "9484",
+      "replay_questions": "999",
+      "train_batches": "119",
+      "line": "SCOT_GROUP_BEGIN task_idx=3 task=q_commonsense group=G1 epochs=3 train_questions=9484 replay_questions=999 train_batches=119"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "3",
+      "task": "q_commonsense",
+      "group": "G2",
+      "epochs": "3",
+      "train_questions": "3797",
+      "replay_questions": "999",
+      "train_batches": "48",
+      "line": "SCOT_GROUP_BEGIN task_idx=3 task=q_commonsense group=G2 epochs=3 train_questions=3797 replay_questions=999 train_batches=48"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "3",
+      "task": "q_commonsense",
+      "group": "G4",
+      "epochs": "3",
+      "train_questions": "3264",
+      "replay_questions": "999",
+      "train_batches": "41",
+      "line": "SCOT_GROUP_BEGIN task_idx=3 task=q_commonsense group=G4 epochs=3 train_questions=3264 replay_questions=999 train_batches=41"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "4",
+      "task": "q_count",
+      "group": "G2",
+      "epochs": "3",
+      "train_questions": "9778",
+      "replay_questions": "1000",
+      "train_batches": "123",
+      "line": "SCOT_GROUP_BEGIN task_idx=4 task=q_count group=G2 epochs=3 train_questions=9778 replay_questions=1000 train_batches=123"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "4",
+      "task": "q_count",
+      "group": "G1",
+      "epochs": "3",
+      "train_questions": "22685",
+      "replay_questions": "1000",
+      "train_batches": "284",
+      "line": "SCOT_GROUP_BEGIN task_idx=4 task=q_count group=G1 epochs=3 train_questions=22685 replay_questions=1000 train_batches=284"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "4",
+      "task": "q_count",
+      "group": "G4",
+      "epochs": "3",
+      "train_questions": "8200",
+      "replay_questions": "1000",
+      "train_batches": "103",
+      "line": "SCOT_GROUP_BEGIN task_idx=4 task=q_count group=G4 epochs=3 train_questions=8200 replay_questions=1000 train_batches=103"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "4",
+      "task": "q_count",
+      "group": "G5",
+      "epochs": "3",
+      "train_questions": "8893",
+      "replay_questions": "1000",
+      "train_batches": "112",
+      "line": "SCOT_GROUP_BEGIN task_idx=4 task=q_count group=G5 epochs=3 train_questions=8893 replay_questions=1000 train_batches=112"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "5",
+      "task": "q_action",
+      "group": "G5",
+      "epochs": "3",
+      "train_questions": "3574",
+      "replay_questions": "1000",
+      "train_batches": "45",
+      "line": "SCOT_GROUP_BEGIN task_idx=5 task=q_action group=G5 epochs=3 train_questions=3574 replay_questions=1000 train_batches=45"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "5",
+      "task": "q_action",
+      "group": "G4",
+      "epochs": "3",
+      "train_questions": "5043",
+      "replay_questions": "1000",
+      "train_batches": "64",
+      "line": "SCOT_GROUP_BEGIN task_idx=5 task=q_action group=G4 epochs=3 train_questions=5043 replay_questions=1000 train_batches=64"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "5",
+      "task": "q_action",
+      "group": "G1",
+      "epochs": "3",
+      "train_questions": "17874",
+      "replay_questions": "1000",
+      "train_batches": "224",
+      "line": "SCOT_GROUP_BEGIN task_idx=5 task=q_action group=G1 epochs=3 train_questions=17874 replay_questions=1000 train_batches=224"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "5",
+      "task": "q_action",
+      "group": "G2",
+      "epochs": "3",
+      "train_questions": "3526",
+      "replay_questions": "1000",
+      "train_batches": "45",
+      "line": "SCOT_GROUP_BEGIN task_idx=5 task=q_action group=G2 epochs=3 train_questions=3526 replay_questions=1000 train_batches=45"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "6",
+      "task": "q_color",
+      "group": "G4",
+      "epochs": "3",
+      "train_questions": "7616",
+      "replay_questions": "996",
+      "train_batches": "96",
+      "line": "SCOT_GROUP_BEGIN task_idx=6 task=q_color group=G4 epochs=3 train_questions=7616 replay_questions=996 train_batches=96"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "6",
+      "task": "q_color",
+      "group": "G5",
+      "epochs": "3",
+      "train_questions": "8235",
+      "replay_questions": "996",
+      "train_batches": "103",
+      "line": "SCOT_GROUP_BEGIN task_idx=6 task=q_color group=G5 epochs=3 train_questions=8235 replay_questions=996 train_batches=103"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "6",
+      "task": "q_color",
+      "group": "G1",
+      "epochs": "3",
+      "train_questions": "20291",
+      "replay_questions": "996",
+      "train_batches": "254",
+      "line": "SCOT_GROUP_BEGIN task_idx=6 task=q_color group=G1 epochs=3 train_questions=20291 replay_questions=996 train_batches=254"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "6",
+      "task": "q_color",
+      "group": "G2",
+      "epochs": "3",
+      "train_questions": "5755",
+      "replay_questions": "996",
+      "train_batches": "72",
+      "line": "SCOT_GROUP_BEGIN task_idx=6 task=q_color group=G2 epochs=3 train_questions=5755 replay_questions=996 train_batches=72"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "7",
+      "task": "q_type",
+      "group": "G4",
+      "epochs": "3",
+      "train_questions": "3414",
+      "replay_questions": "994",
+      "train_batches": "43",
+      "line": "SCOT_GROUP_BEGIN task_idx=7 task=q_type group=G4 epochs=3 train_questions=3414 replay_questions=994 train_batches=43"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "7",
+      "task": "q_type",
+      "group": "G1",
+      "epochs": "3",
+      "train_questions": "8096",
+      "replay_questions": "994",
+      "train_batches": "102",
+      "line": "SCOT_GROUP_BEGIN task_idx=7 task=q_type group=G1 epochs=3 train_questions=8096 replay_questions=994 train_batches=102"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "7",
+      "task": "q_type",
+      "group": "G2",
+      "epochs": "3",
+      "train_questions": "3704",
+      "replay_questions": "994",
+      "train_batches": "47",
+      "line": "SCOT_GROUP_BEGIN task_idx=7 task=q_type group=G2 epochs=3 train_questions=3704 replay_questions=994 train_batches=47"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "7",
+      "task": "q_type",
+      "group": "G5",
+      "epochs": "3",
+      "train_questions": "3719",
+      "replay_questions": "994",
+      "train_batches": "47",
+      "line": "SCOT_GROUP_BEGIN task_idx=7 task=q_type group=G5 epochs=3 train_questions=3719 replay_questions=994 train_batches=47"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "8",
+      "task": "q_subcategory",
+      "group": "G5",
+      "epochs": "3",
+      "train_questions": "4136",
+      "replay_questions": "1000",
+      "train_batches": "52",
+      "line": "SCOT_GROUP_BEGIN task_idx=8 task=q_subcategory group=G5 epochs=3 train_questions=4136 replay_questions=1000 train_batches=52"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "8",
+      "task": "q_subcategory",
+      "group": "G4",
+      "epochs": "3",
+      "train_questions": "4928",
+      "replay_questions": "1000",
+      "train_batches": "62",
+      "line": "SCOT_GROUP_BEGIN task_idx=8 task=q_subcategory group=G4 epochs=3 train_questions=4928 replay_questions=1000 train_batches=62"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "8",
+      "task": "q_subcategory",
+      "group": "G2",
+      "epochs": "3",
+      "train_questions": "4012",
+      "replay_questions": "1000",
+      "train_batches": "51",
+      "line": "SCOT_GROUP_BEGIN task_idx=8 task=q_subcategory group=G2 epochs=3 train_questions=4012 replay_questions=1000 train_batches=51"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "8",
+      "task": "q_subcategory",
+      "group": "G1",
+      "epochs": "3",
+      "train_questions": "12667",
+      "replay_questions": "1000",
+      "train_batches": "159",
+      "line": "SCOT_GROUP_BEGIN task_idx=8 task=q_subcategory group=G1 epochs=3 train_questions=12667 replay_questions=1000 train_batches=159"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "9",
+      "task": "q_causal",
+      "group": "G4",
+      "epochs": "3",
+      "train_questions": "805",
+      "replay_questions": "999",
+      "train_batches": "11",
+      "line": "SCOT_GROUP_BEGIN task_idx=9 task=q_causal group=G4 epochs=3 train_questions=805 replay_questions=999 train_batches=11"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "9",
+      "task": "q_causal",
+      "group": "G2",
+      "epochs": "3",
+      "train_questions": "728",
+      "replay_questions": "999",
+      "train_batches": "10",
+      "line": "SCOT_GROUP_BEGIN task_idx=9 task=q_causal group=G2 epochs=3 train_questions=728 replay_questions=999 train_batches=10"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "9",
+      "task": "q_causal",
+      "group": "G5",
+      "epochs": "3",
+      "train_questions": "798",
+      "replay_questions": "999",
+      "train_batches": "10",
+      "line": "SCOT_GROUP_BEGIN task_idx=9 task=q_causal group=G5 epochs=3 train_questions=798 replay_questions=999 train_batches=10"
+    },
+    {
+      "kind": "SCOT_GROUP_BEGIN",
+      "task_idx": "9",
+      "task": "q_causal",
+      "group": "G1",
+      "epochs": "3",
+      "train_questions": "2515",
+      "replay_questions": "999",
+      "train_batches": "32",
+      "line": "SCOT_GROUP_BEGIN task_idx=9 task=q_causal group=G1 epochs=3 train_questions=2515 replay_questions=999 train_batches=32"
+    }
+  ],
+  "group_segment_count": 41,
+  "native_checkpoint_count": 21,
+  "consolidation_count": 10,
+  "matrices": {
+    "all": {
+      "path": "snap/results_matrix.json",
+      "sha256": "d8b4b8c4cee52026cf3e2dbaa14a3180d41e4248b729bf537446476311da48e2",
+      "score_count": 55,
+      "metrics": {
+        "AP": 46.492,
+        "Forget": 0.5433333333333342,
+        "BWT": 2.4388888888888896
+      },
+      "final_stage_scores": {
+        "q_recognition": 34.69,
+        "q_location": 33.73,
+        "q_judge": 70.84,
+        "q_commonsense": 71.55,
+        "q_count": 33.83,
+        "q_action": 63.0,
+        "q_color": 47.14,
+        "q_type": 40.57,
+        "q_subcategory": 53.02,
+        "q_causal": 16.55
+      }
+    },
+    "novel": {
+      "path": "snap/results_matrix_comp.json",
+      "sha256": "ee414c58cda1ab0069a782e8b0cb41380fc74ec8e21a0e4a7d2ac7c31beabe7d",
+      "score_count": 45,
+      "metrics": {
+        "AP": 48.43555555555556,
+        "Forget": 0.46875,
+        "BWT": 4.75125
+      },
+      "final_stage_scores": {
+        "q_location": 38.87,
+        "q_judge": 70.61,
+        "q_commonsense": 72.14,
+        "q_count": 33.34,
+        "q_action": 68.47,
+        "q_color": 47.92,
+        "q_type": 40.2,
+        "q_subcategory": 54.57,
+        "q_causal": 9.8
+      }
+    },
+    "seen": {
+      "path": "snap/results_matrix_noncomp.json",
+      "sha256": "d791fe26f57a3f629ed0464d1ee42d65597608f39b76fa952823e6d1ea298607",
+      "score_count": 45,
+      "metrics": {
+        "AP": 47.78,
+        "Forget": 0.4949999999999992,
+        "BWT": 2.5025000000000017
+      },
+      "final_stage_scores": {
+        "q_location": 32.42,
+        "q_judge": 70.9,
+        "q_commonsense": 71.38,
+        "q_count": 33.96,
+        "q_action": 62.29,
+        "q_color": 46.96,
+        "q_type": 40.68,
+        "q_subcategory": 52.63,
+        "q_causal": 18.8
+      }
+    }
+  },
+  "final_stage_scores": {
+    "q_recognition": 34.69,
+    "q_location": 33.73,
+    "q_judge": 70.84,
+    "q_commonsense": 71.55,
+    "q_count": 33.83,
+    "q_action": 63.0,
+    "q_color": 47.14,
+    "q_type": 40.57,
+    "q_subcategory": 53.02,
+    "q_causal": 16.55
+  },
+  "matrix_score_count": 55,
+  "cuda_memory": {
+    "max_allocated_bytes": 9224660992,
+    "max_reserved_bytes": 11431575552
+  },
+  "input_source_stats": {
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/datasets/COCO/features/val2014_obj36.h5": {
+      "size": 12145928944,
+      "mtime_ns": 1793687646000000000,
+      "device": 2302757182,
+      "inode": 162131773025726063
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/datasets/ImgId_cate_map.json": {
+      "size": 4156413,
+      "mtime_ns": 1793687517000000000,
+      "device": 2302757182,
+      "inode": 162131773025726061
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/datasets/QuesId_task_map.json": {
+      "size": 10405040,
+      "mtime_ns": 1793687517000000000,
+      "device": 2302757182,
+      "inode": 162131773025726062
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/datasets/vqa/Partition_Q/karpathy_test_q_action.json": {
+      "size": 1284356,
+      "mtime_ns": 1793687530000000000,
+      "device": 2302757182,
+      "inode": 162131773025726075
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/datasets/vqa/Partition_Q/karpathy_test_q_causal.json": {
+      "size": 209485,
+      "mtime_ns": 1793687530000000000,
+      "device": 2302757182,
+      "inode": 162131773025726076
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/datasets/vqa/Partition_Q/karpathy_test_q_color.json": {
+      "size": 2234866,
+      "mtime_ns": 1793687530000000000,
+      "device": 2302757182,
+      "inode": 162131773025726077
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/datasets/vqa/Partition_Q/karpathy_test_q_commonsense.json": {
+      "size": 1057382,
+      "mtime_ns": 1793687530000000000,
+      "device": 2302757182,
+      "inode": 162131773025726078
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/datasets/vqa/Partition_Q/karpathy_test_q_count.json": {
+      "size": 2490182,
+      "mtime_ns": 1793687530000000000,
+      "device": 2302757182,
+      "inode": 162131773025726079
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/datasets/vqa/Partition_Q/karpathy_test_q_judge.json": {
+      "size": 6827214,
+      "mtime_ns": 1793687530000000000,
+      "device": 2302757182,
+      "inode": 162131773025726080
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/datasets/vqa/Partition_Q/karpathy_test_q_location.json": {
+      "size": 665708,
+      "mtime_ns": 1793687530000000000,
+      "device": 2302757182,
+      "inode": 162131773025726081
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/datasets/vqa/Partition_Q/karpathy_test_q_recognition.json": {
+      "size": 5805929,
+      "mtime_ns": 1793687530000000000,
+      "device": 2302757182,
+      "inode": 162131773025726082
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/datasets/vqa/Partition_Q/karpathy_test_q_subcategory.json": {
+      "size": 1454199,
+      "mtime_ns": 1793687530000000000,
+      "device": 2302757182,
+      "inode": 162131773025726083
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/datasets/vqa/Partition_Q/karpathy_test_q_type.json": {
+      "size": 1134101,
+      "mtime_ns": 1793687530000000000,
+      "device": 2302757182,
+      "inode": 162131773025726084
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/datasets/vqa/karpathy_test.json": {
+      "size": 23422107,
+      "mtime_ns": 1793687524000000000,
+      "device": 2302757182,
+      "inode": 162131773025726068
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/datasets/vqa/karpathy_train.json": {
+      "size": 540416942,
+      "mtime_ns": 1793687524000000000,
+      "device": 2302757182,
+      "inode": 162131773025726069
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/datasets/vqa/karpathy_val.json": {
+      "size": 23839432,
+      "mtime_ns": 1793687524000000000,
+      "device": 2302757182,
+      "inode": 162131773025726070
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/datasets/vqa/trainval_ans2label.json": {
+      "size": 64332,
+      "mtime_ns": 1793687530000000000,
+      "device": 2302757182,
+      "inode": 162131773025726071
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/datasets/vqa/trainval_label2ans.json": {
+      "size": 46668,
+      "mtime_ns": 1793687530000000000,
+      "device": 2302757182,
+      "inode": 162131773025726072
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/datasets/vqa/v2_mscoco_train2014_annotations.json": {
+      "size": 355516514,
+      "mtime_ns": 1793687528000000000,
+      "device": 2302757182,
+      "inode": 162131773025726073
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/datasets/vqa/v2_mscoco_val2014_annotations.json": {
+      "size": 171762489,
+      "mtime_ns": 1793687530000000000,
+      "device": 2302757182,
+      "inode": 162131773025726074
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/models/t5-base/config.json": {
+      "size": 1353,
+      "mtime_ns": 1793687646000000000,
+      "device": 2302757182,
+      "inode": 162131773025726085
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/models/t5-base/pytorch_model.bin": {
+      "size": 891729425,
+      "mtime_ns": 1793687653000000000,
+      "device": 2302757182,
+      "inode": 162131773025726086
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/models/t5-base/special_tokens_map.json": {
+      "size": 1786,
+      "mtime_ns": 1793687653000000000,
+      "device": 2302757182,
+      "inode": 162131773025726454
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/models/t5-base/spiece.model": {
+      "size": 791656,
+      "mtime_ns": 1793687654000000000,
+      "device": 2302757182,
+      "inode": 162131773025726455
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-eval-download-ot_4qs1e/bundle/models/t5-base/tokenizer_config.json": {
+      "size": 1856,
+      "mtime_ns": 1793687654000000000,
+      "device": 2302757182,
+      "inode": 162131773025726456
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-train-download-yazzxpc7/bundle/datasets/COCO/features/train2014_obj36.h5": {
+      "size": 24824057200,
+      "mtime_ns": 1793690747000000000,
+      "device": 2302757182,
+      "inode": 162131773025754857
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-train-download-yazzxpc7/bundle/datasets/vqa/Partition_Q/karpathy_train_q_action.json": {
+      "size": 31271008,
+      "mtime_ns": 1793690751000000000,
+      "device": 2302757182,
+      "inode": 162131773025754880
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-train-download-yazzxpc7/bundle/datasets/vqa/Partition_Q/karpathy_train_q_causal.json": {
+      "size": 6182531,
+      "mtime_ns": 1793690752000000000,
+      "device": 2302757182,
+      "inode": 162131773025754881
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-train-download-yazzxpc7/bundle/datasets/vqa/Partition_Q/karpathy_train_q_color.json": {
+      "size": 52396680,
+      "mtime_ns": 1793690751000000000,
+      "device": 2302757182,
+      "inode": 162131773025754882
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-train-download-yazzxpc7/bundle/datasets/vqa/Partition_Q/karpathy_train_q_commonsense.json": {
+      "size": 24414601,
+      "mtime_ns": 1793690750000000000,
+      "device": 2302757182,
+      "inode": 162131773025754883
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-train-download-yazzxpc7/bundle/datasets/vqa/Partition_Q/karpathy_train_q_count.json": {
+      "size": 58863924,
+      "mtime_ns": 1793690751000000000,
+      "device": 2302757182,
+      "inode": 162131773025754884
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-train-download-yazzxpc7/bundle/datasets/vqa/Partition_Q/karpathy_train_q_judge.json": {
+      "size": 153469666,
+      "mtime_ns": 1793690750000000000,
+      "device": 2302757182,
+      "inode": 162131773025754885
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-train-download-yazzxpc7/bundle/datasets/vqa/Partition_Q/karpathy_train_q_location.json": {
+      "size": 14143762,
+      "mtime_ns": 1793690748000000000,
+      "device": 2302757182,
+      "inode": 162131773025754886
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-train-download-yazzxpc7/bundle/datasets/vqa/Partition_Q/karpathy_train_q_recognition.json": {
+      "size": 136018870,
+      "mtime_ns": 1793690748000000000,
+      "device": 2302757182,
+      "inode": 162131773025754887
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-train-download-yazzxpc7/bundle/datasets/vqa/Partition_Q/karpathy_train_q_subcategory.json": {
+      "size": 32674349,
+      "mtime_ns": 1793690752000000000,
+      "device": 2302757182,
+      "inode": 162131773025754888
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-train-download-yazzxpc7/bundle/datasets/vqa/Partition_Q/karpathy_train_q_type.json": {
+      "size": 24880038,
+      "mtime_ns": 1793690752000000000,
+      "device": 2302757182,
+      "inode": 162131773025754889
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-train-download-yazzxpc7/bundle/datasets/vqa/Partition_Q/karpathy_val_q_action.json": {
+      "size": 1398387,
+      "mtime_ns": 1793690752000000000,
+      "device": 2302757182,
+      "inode": 162131773025754890
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-train-download-yazzxpc7/bundle/datasets/vqa/Partition_Q/karpathy_val_q_causal.json": {
+      "size": 242689,
+      "mtime_ns": 1793690752000000000,
+      "device": 2302757182,
+      "inode": 162131773025754891
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-train-download-yazzxpc7/bundle/datasets/vqa/Partition_Q/karpathy_val_q_color.json": {
+      "size": 2364738,
+      "mtime_ns": 1793690752000000000,
+      "device": 2302757182,
+      "inode": 162131773025754892
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-train-download-yazzxpc7/bundle/datasets/vqa/Partition_Q/karpathy_val_q_commonsense.json": {
+      "size": 1093373,
+      "mtime_ns": 1793690752000000000,
+      "device": 2302757182,
+      "inode": 162131773025754893
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-train-download-yazzxpc7/bundle/datasets/vqa/Partition_Q/karpathy_val_q_count.json": {
+      "size": 2510128,
+      "mtime_ns": 1793690752000000000,
+      "device": 2302757182,
+      "inode": 162131773025754894
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-train-download-yazzxpc7/bundle/datasets/vqa/Partition_Q/karpathy_val_q_judge.json": {
+      "size": 6809728,
+      "mtime_ns": 1793690752000000000,
+      "device": 2302757182,
+      "inode": 162131773025754895
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-train-download-yazzxpc7/bundle/datasets/vqa/Partition_Q/karpathy_val_q_location.json": {
+      "size": 673040,
+      "mtime_ns": 1793690752000000000,
+      "device": 2302757182,
+      "inode": 162131773025754896
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-train-download-yazzxpc7/bundle/datasets/vqa/Partition_Q/karpathy_val_q_recognition.json": {
+      "size": 5767361,
+      "mtime_ns": 1793690752000000000,
+      "device": 2302757182,
+      "inode": 162131773025754897
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-train-download-yazzxpc7/bundle/datasets/vqa/Partition_Q/karpathy_val_q_subcategory.json": {
+      "size": 1525612,
+      "mtime_ns": 1793690752000000000,
+      "device": 2302757182,
+      "inode": 162131773025754898
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/incoming/scot-dc1-train-download-yazzxpc7/bundle/datasets/vqa/Partition_Q/karpathy_val_q_type.json": {
+      "size": 1177643,
+      "mtime_ns": 1793690752000000000,
+      "device": 2302757182,
+      "inode": 162131773025754899
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/patches/0004-composition-execution.patch": {
+      "size": 23387,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490122
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/patches/0005-composition-paper-cosine.patch": {
+      "size": 657,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490123
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/Question_type.py": {
+      "size": 6342,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490208
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/Question_type_nextqa.py": {
+      "size": 6610,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490210
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/README.md": {
+      "size": 5705,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490212
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/init.py": {
+      "size": 1,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490214
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/nextqa/dist_utils.py": {
+      "size": 9219,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490216
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/nextqa/init.py": {
+      "size": 1,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490217
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/nextqa/modeling_t5_our.py": {
+      "size": 37497,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490218
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/nextqa/nextqa_data.py": {
+      "size": 40888,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490219
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/nextqa/nextqa_tv.py": {
+      "size": 35646,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490220
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/nextqa/nltk_data/corpora/init.py": {
+      "size": 1,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490223
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/nextqa/nltk_data/corpora/wordnet.zip": {
+      "size": 10775600,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490224
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/nextqa/nltk_data/init.py": {
+      "size": 1,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490225
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/nextqa/nltk_data/tokenizers/init.py": {
+      "size": 1,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490227
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/nextqa/nltk_data/tokenizers/punkt.zip": {
+      "size": 13905355,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490228
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/nextqa/nltk_data/tokenizers/punkt_tab.zip": {
+      "size": 4319076,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490229
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/nextqa/param.py": {
+      "size": 9336,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490230
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/nextqa/stopwords.txt": {
+      "size": 824,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490231
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/nextqa/task_vector.py": {
+      "size": 11235,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490232
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/nextqa/tokenization.py": {
+      "size": 7349,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490233
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/nextqa/train_job.sh": {
+      "size": 539,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490234
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/nextqa/train_tv.sh": {
+      "size": 2106,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490235
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/nextqa/trainer_base.py": {
+      "size": 10548,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490236
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/nextqa/utils.py": {
+      "size": 3663,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490237
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/nextqa/vqa_model_nextqa.py": {
+      "size": 4385,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490238
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/scripts/VQACL.sh": {
+      "size": 764,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490240
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/scripts/VQACL_COMP.sh": {
+      "size": 803,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490241
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/scripts/VQACL_COMP_train.sh": {
+      "size": 902,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490242
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/scripts/VQACL_train.sh": {
+      "size": 1064,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490243
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/scripts/init.py": {
+      "size": 1,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490244
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/src/dist_utils.py": {
+      "size": 9219,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490246
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/src/init.py": {
+      "size": 1,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490247
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/src/modeling_t5_our.py": {
+      "size": 37498,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490248
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/src/param.py": {
+      "size": 9340,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490249
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/src/task_vector.py": {
+      "size": 9078,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490250
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/src/tokenization.py": {
+      "size": 7349,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490251
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/src/trainer_base.py": {
+      "size": 10135,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490252
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/src/utils.py": {
+      "size": 3851,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490253
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/src/vqa_data.py": {
+      "size": 30107,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490254
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/src/vqa_data_memory.py": {
+      "size": 46004,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490255
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/src/vqa_model.py": {
+      "size": 4260,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490256
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/src/vqacl_comp_tv.py": {
+      "size": 40927,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490284
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/VL-T5/src/vqacl_tv.py": {
+      "size": 38507,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490258
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/download_backbones.py": {
+      "size": 547,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490259
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/index.html": {
+      "size": 13655,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490260
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/static/css/bulma-carousel.min.css": {
+      "size": 3645,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490263
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/static/css/bulma-slider.min.css": {
+      "size": 13782,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490264
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/static/css/bulma.css.map.txt": {
+      "size": 96528,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490265
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/static/css/bulma.min.css": {
+      "size": 204030,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490266
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/static/css/fontawesome.all.min.css": {
+      "size": 59344,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490267
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/static/css/index.css": {
+      "size": 2118,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490268
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/static/images/analysis.png": {
+      "size": 300021,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490270
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/static/images/model.png": {
+      "size": 438251,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490271
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/static/images/results.png": {
+      "size": 186162,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490272
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/static/images/stability_plasticity_vqav5.jpg": {
+      "size": 1113781,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490273
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/static/images/stability_plasticity_vqav5.pdf": {
+      "size": 43979,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490274
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/static/images/teaser.png": {
+      "size": 150246,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490275
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/static/js/bulma-carousel.js": {
+      "size": 82823,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490277
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/static/js/bulma-carousel.min.js": {
+      "size": 40723,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490278
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/static/js/bulma-slider.js": {
+      "size": 16404,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490279
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/static/js/bulma-slider.min.js": {
+      "size": 6926,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490280
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/static/js/fontawesome.all.min.js": {
+      "size": 1194960,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490281
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/paper/static/js/index.js": {
+      "size": 2344,
+      "mtime_ns": 1793843826000000000,
+      "device": 2302757182,
+      "inode": 162131773948490282
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/Question_type.py": {
+      "size": 6342,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490127
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/Question_type_nextqa.py": {
+      "size": 6610,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490129
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/README.md": {
+      "size": 5705,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490131
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/init.py": {
+      "size": 1,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490133
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/nextqa/dist_utils.py": {
+      "size": 9219,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490135
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/nextqa/init.py": {
+      "size": 1,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490136
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/nextqa/modeling_t5_our.py": {
+      "size": 37497,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490137
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/nextqa/nextqa_data.py": {
+      "size": 40888,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490138
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/nextqa/nextqa_tv.py": {
+      "size": 35646,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490139
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/nextqa/nltk_data/corpora/init.py": {
+      "size": 1,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490142
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/nextqa/nltk_data/corpora/wordnet.zip": {
+      "size": 10775600,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490143
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/nextqa/nltk_data/init.py": {
+      "size": 1,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490144
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/nextqa/nltk_data/tokenizers/init.py": {
+      "size": 1,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490146
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/nextqa/nltk_data/tokenizers/punkt.zip": {
+      "size": 13905355,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490147
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/nextqa/nltk_data/tokenizers/punkt_tab.zip": {
+      "size": 4319076,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490148
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/nextqa/param.py": {
+      "size": 9336,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490149
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/nextqa/stopwords.txt": {
+      "size": 824,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490150
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/nextqa/task_vector.py": {
+      "size": 11235,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490151
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/nextqa/tokenization.py": {
+      "size": 7349,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490152
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/nextqa/train_job.sh": {
+      "size": 539,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490153
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/nextqa/train_tv.sh": {
+      "size": 2106,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490154
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/nextqa/trainer_base.py": {
+      "size": 10548,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490155
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/nextqa/utils.py": {
+      "size": 3663,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490156
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/nextqa/vqa_model_nextqa.py": {
+      "size": 4385,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490157
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/scripts/VQACL.sh": {
+      "size": 764,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490159
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/scripts/VQACL_COMP.sh": {
+      "size": 803,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490160
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/scripts/VQACL_COMP_train.sh": {
+      "size": 902,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490161
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/scripts/VQACL_train.sh": {
+      "size": 1064,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490162
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/scripts/init.py": {
+      "size": 1,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490163
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/src/dist_utils.py": {
+      "size": 9219,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490165
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/src/init.py": {
+      "size": 1,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490166
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/src/modeling_t5_our.py": {
+      "size": 37498,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490167
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/src/param.py": {
+      "size": 9340,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490168
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/src/task_vector.py": {
+      "size": 11235,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490169
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/src/tokenization.py": {
+      "size": 7349,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490170
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/src/trainer_base.py": {
+      "size": 10135,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490171
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/src/utils.py": {
+      "size": 3851,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490172
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/src/vqa_data.py": {
+      "size": 30107,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490173
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/src/vqa_data_memory.py": {
+      "size": 46004,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490174
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/src/vqa_model.py": {
+      "size": 4260,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490175
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/src/vqacl_comp_tv.py": {
+      "size": 40955,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490202
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/VL-T5/src/vqacl_tv.py": {
+      "size": 38543,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490177
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/download_backbones.py": {
+      "size": 547,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490178
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/index.html": {
+      "size": 13655,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490179
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/static/css/bulma-carousel.min.css": {
+      "size": 3645,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490182
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/static/css/bulma-slider.min.css": {
+      "size": 13782,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490183
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/static/css/bulma.css.map.txt": {
+      "size": 96528,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490184
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/static/css/bulma.min.css": {
+      "size": 204030,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490185
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/static/css/fontawesome.all.min.css": {
+      "size": 59344,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490186
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/static/css/index.css": {
+      "size": 2118,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490187
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/static/images/analysis.png": {
+      "size": 300021,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490189
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/static/images/model.png": {
+      "size": 438251,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490190
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/static/images/results.png": {
+      "size": 186162,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490191
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/static/images/stability_plasticity_vqav5.jpg": {
+      "size": 1113781,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490192
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/static/images/stability_plasticity_vqav5.pdf": {
+      "size": 43979,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490193
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/static/images/teaser.png": {
+      "size": 150246,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490194
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/static/js/bulma-carousel.js": {
+      "size": 82823,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490196
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/static/js/bulma-carousel.min.js": {
+      "size": 40723,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490197
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/static/js/bulma-slider.js": {
+      "size": 16404,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490198
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/static/js/bulma-slider.min.js": {
+      "size": 6926,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490199
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/static/js/fontawesome.all.min.js": {
+      "size": 1194960,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490200
+    },
+    "/scratch2/faransansj/scot-continuation-20261103/remaining-vqav2-2684550/sources/public/static/js/index.js": {
+      "size": 2344,
+      "mtime_ns": 1793843825000000000,
+      "device": 2302757182,
+      "inode": 162131773948490201
+    }
+  },
+  "source_invariance": {
+    "ok": true,
+    "verification": "source inventory, SHA256, stat snapshot, patches, and asset links"
+  },
+  "input_invariance": {
+    "ok": true,
+    "verification": "original control, model SHA256, input SHA256 and stat snapshot; HDF5 size+mtime_ns"
+  },
+  "exit_code": 0,
+  "artifacts_sha256": {
+    "native.log": "3dc45ad6c94e12fcc8884f48d20344d854b3cb1ff341273c1e296c2f72e6d9ce",
+    "progress.jsonl": "bca4d3cbf4cae53bc45c73cc6f160dd72235d813bba84d009ab31d6547067429",
+    "parsed-args.json": "42a68255dde559cd7a9f3ced6eecb7c61ae32eacffd1e614011f63c4d553781d",
+    "initialization-proof.json": "de389647dbfb588efc92c50858d1a82fd04b81d73a345fa4c4c0194ef4831dce",
+    "optimizer-update-proof.json": "9c3ef25f24bca66dac35b893eadd596d770169b235486825fdeb1b477cd0f6de",
+    "amp-step-audit.jsonl": "4dfc88b71caeb4f488ebb94d07c0580aacc71d60a41f7072162d33b6df22a9f6",
+    "amp-audit-summary.json": "6961d145c0cb57ff4075edeb3791beb399453b1ab35e99d0f97bbac9489a82aa",
+    "snap/initial_weights.pth": "5062b381ab267f437c4a1a897dcbeb4b750571e06eea4faa88c0893cffa8c8b5",
+    "snap/q_recognition_LAST.pth": "4531aef7318c5b8f747e759186c68e35e07831ae8e86029003cbd8a92340dc57",
+    "snap/q_recognition_ft.pth": "59ed4783e3cf463ed5e20fbe2963ca0c542474e2b29395a5ab3e0f9ac70c6c1b",
+    "snap/q_location_LAST.pth": "b68bb04d28aee534a28311c28c0c12a1b7c3f1cfe4384301979341f5e4760797",
+    "snap/q_location_ft.pth": "06f48c7678f1b296a101a69d3279ad46bfe8b948e6a0328473a1d0222cfb2eb0",
+    "snap/q_judge_LAST.pth": "3f231bea4b4cbebd818c74714eca89b92ee8747a26e16cf16294dbfdf382fa4e",
+    "snap/q_judge_ft.pth": "1332ff14d5d750ebb47cb7782e8f6f0ab9cdedf7bcb1ea0bcd0a4853781cbbfc",
+    "snap/q_commonsense_LAST.pth": "298270fce38c298d6edbdbe58f8f09680be62c74dbd2fc9f88dccbd7beab642e",
+    "snap/q_commonsense_ft.pth": "ee2c79bdd8db7cfc5868caebc1dc86541777aa70b0048452b004b8c5b7b86e63",
+    "snap/q_count_LAST.pth": "6dc7fe02ff1dc93c220a3348d055829b4a2cd8e247606513cc1361319f94218e",
+    "snap/q_count_ft.pth": "40bcb543035448b65625b77a4cc182d4afd7edb9de1ce36953b33178c77ca8b8",
+    "snap/q_action_LAST.pth": "e91f9fde05b4d68b4bfbfe7333bed35c0362bbb4286da43e1523bfd9ca72112c",
+    "snap/q_action_ft.pth": "71ae3038c1c297711c443a57a172249d4e7d64b6c1d71aa34134431caab694b0",
+    "snap/q_color_LAST.pth": "e7e4e33e858dd9a398457f01045236c71b3b0f31426d7e9334749fea4b9c014e",
+    "snap/q_color_ft.pth": "43e006d369437b5f0f9545fa3f46fdee43a9e054768c51e49be7157ca4336a06",
+    "snap/q_type_LAST.pth": "0368d4af639b2e3e006ed541d0042bcbd64ae6b19930516b073a77df064cdad5",
+    "snap/q_type_ft.pth": "be70a1e136ee4eda1ee56dd0af6ca2aaedfbaed1dd3be96f39c9ce7c1bfac885",
+    "snap/q_subcategory_LAST.pth": "d8ce38663694a40871f52a4ab6b3a434f60d452c8eb858b30d4f88025aec2d26",
+    "snap/q_subcategory_ft.pth": "61a65a1e5ddd599e337ee3953371a7a982542b3dca4b63823fb8b3fc265932a0",
+    "snap/q_causal_LAST.pth": "77e6e36b0d7838d041a408671f4306ed50b81275d5216733cd7eb839de3a8eed",
+    "snap/final_model_tv.pth": "7d6ca9131adb47ef9480f98ad91db05cf990c7921fe21966937d449e44748adc",
+    "snap/results_matrix.json": "d8b4b8c4cee52026cf3e2dbaa14a3180d41e4248b729bf537446476311da48e2",
+    "snap/results_matrix_comp.json": "ee414c58cda1ab0069a782e8b0cb41380fc74ec8e21a0e4a7d2ac7c31beabe7d",
+    "snap/results_matrix_noncomp.json": "d791fe26f57a3f629ed0464d1ee42d65597608f39b76fa952823e6d1ea298607"
+  }
+}

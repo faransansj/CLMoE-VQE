@@ -1,0 +1,404 @@
+{
+  "bank": "qv",
+  "fold": "G2",
+  "split": "val",
+  "target": "eligible validation Seen AP7; maximize, largest parameter on tie",
+  "hard_grid": [
+    {
+      "tau": 0.3,
+      "TN": 0.0,
+      "TC": 0.0,
+      "DL": 0.0,
+      "DB": 0.0,
+      "DC": 0.0,
+      "DO": 0.0,
+      "CH": 0.0,
+      "AP7": 0.0,
+      "AP6": 0.0,
+      "DB_EM": 0.0,
+      "entropy_diagnostics": {
+        "all": {
+          "n": 3211,
+          "fallback_n": 3211,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9873813674180143,
+          "router_accuracy": 0.8579881656804734,
+          "high_entropy_base_minus_mix_pp": -26.166500167865124
+        },
+        "TN": {
+          "n": 860,
+          "fallback_n": 860,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9858776772558316,
+          "router_accuracy": 0.9627906976744186,
+          "high_entropy_base_minus_mix_pp": -9.503393552085575
+        },
+        "TC": {
+          "n": 630,
+          "fallback_n": 630,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9937926848480425,
+          "router_accuracy": 0.5888888888888889,
+          "high_entropy_base_minus_mix_pp": -22.551900592628606
+        },
+        "DL": {
+          "n": 278,
+          "fallback_n": 278,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9760491709880577,
+          "router_accuracy": 0.9964028776978417,
+          "high_entropy_base_minus_mix_pp": -27.001940141786672
+        },
+        "DB": {
+          "n": 267,
+          "fallback_n": 267,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9820713509517142,
+          "router_accuracy": 0.9962546816479401,
+          "high_entropy_base_minus_mix_pp": -68.63164850842355
+        },
+        "DC": {
+          "n": 181,
+          "fallback_n": 181,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9764430099477419,
+          "router_accuracy": 1.0,
+          "high_entropy_base_minus_mix_pp": -92.05801104972376
+        },
+        "DO": {
+          "n": 343,
+          "fallback_n": 343,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9897602504179929,
+          "router_accuracy": 0.6180758017492711,
+          "high_entropy_base_minus_mix_pp": -35.07480892658232
+        },
+        "CH": {
+          "n": 652,
+          "fallback_n": 652,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9919612054482455,
+          "router_accuracy": 0.950920245398773,
+          "high_entropy_base_minus_mix_pp": -10.913600058100984
+        }
+      }
+    },
+    {
+      "tau": 0.5,
+      "TN": 0.0,
+      "TC": 0.0,
+      "DL": 0.0,
+      "DB": 0.0,
+      "DC": 0.0,
+      "DO": 0.0,
+      "CH": 0.0,
+      "AP7": 0.0,
+      "AP6": 0.0,
+      "DB_EM": 0.0,
+      "entropy_diagnostics": {
+        "all": {
+          "n": 3211,
+          "fallback_n": 3211,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9873813674180143,
+          "router_accuracy": 0.8579881656804734,
+          "high_entropy_base_minus_mix_pp": -26.166500167865124
+        },
+        "TN": {
+          "n": 860,
+          "fallback_n": 860,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9858776772558316,
+          "router_accuracy": 0.9627906976744186,
+          "high_entropy_base_minus_mix_pp": -9.503393552085575
+        },
+        "TC": {
+          "n": 630,
+          "fallback_n": 630,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9937926848480425,
+          "router_accuracy": 0.5888888888888889,
+          "high_entropy_base_minus_mix_pp": -22.551900592628606
+        },
+        "DL": {
+          "n": 278,
+          "fallback_n": 278,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9760491709880577,
+          "router_accuracy": 0.9964028776978417,
+          "high_entropy_base_minus_mix_pp": -27.001940141786672
+        },
+        "DB": {
+          "n": 267,
+          "fallback_n": 267,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9820713509517142,
+          "router_accuracy": 0.9962546816479401,
+          "high_entropy_base_minus_mix_pp": -68.63164850842355
+        },
+        "DC": {
+          "n": 181,
+          "fallback_n": 181,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9764430099477419,
+          "router_accuracy": 1.0,
+          "high_entropy_base_minus_mix_pp": -92.05801104972376
+        },
+        "DO": {
+          "n": 343,
+          "fallback_n": 343,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9897602504179929,
+          "router_accuracy": 0.6180758017492711,
+          "high_entropy_base_minus_mix_pp": -35.07480892658232
+        },
+        "CH": {
+          "n": 652,
+          "fallback_n": 652,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9919612054482455,
+          "router_accuracy": 0.950920245398773,
+          "high_entropy_base_minus_mix_pp": -10.913600058100984
+        }
+      }
+    },
+    {
+      "tau": 0.7,
+      "TN": 0.0,
+      "TC": 0.0,
+      "DL": 0.0,
+      "DB": 0.0,
+      "DC": 0.0,
+      "DO": 0.0,
+      "CH": 0.0,
+      "AP7": 0.0,
+      "AP6": 0.0,
+      "DB_EM": 0.0,
+      "entropy_diagnostics": {
+        "all": {
+          "n": 3211,
+          "fallback_n": 3211,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9873813674180143,
+          "router_accuracy": 0.8579881656804734,
+          "high_entropy_base_minus_mix_pp": -26.166500167865124
+        },
+        "TN": {
+          "n": 860,
+          "fallback_n": 860,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9858776772558316,
+          "router_accuracy": 0.9627906976744186,
+          "high_entropy_base_minus_mix_pp": -9.503393552085575
+        },
+        "TC": {
+          "n": 630,
+          "fallback_n": 630,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9937926848480425,
+          "router_accuracy": 0.5888888888888889,
+          "high_entropy_base_minus_mix_pp": -22.551900592628606
+        },
+        "DL": {
+          "n": 278,
+          "fallback_n": 278,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9760491709880577,
+          "router_accuracy": 0.9964028776978417,
+          "high_entropy_base_minus_mix_pp": -27.001940141786672
+        },
+        "DB": {
+          "n": 267,
+          "fallback_n": 267,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9820713509517142,
+          "router_accuracy": 0.9962546816479401,
+          "high_entropy_base_minus_mix_pp": -68.63164850842355
+        },
+        "DC": {
+          "n": 181,
+          "fallback_n": 181,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9764430099477419,
+          "router_accuracy": 1.0,
+          "high_entropy_base_minus_mix_pp": -92.05801104972376
+        },
+        "DO": {
+          "n": 343,
+          "fallback_n": 343,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9897602504179929,
+          "router_accuracy": 0.6180758017492711,
+          "high_entropy_base_minus_mix_pp": -35.07480892658232
+        },
+        "CH": {
+          "n": 652,
+          "fallback_n": 652,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9919612054482455,
+          "router_accuracy": 0.950920245398773,
+          "high_entropy_base_minus_mix_pp": -10.913600058100984
+        }
+      }
+    },
+    {
+      "tau": 0.85,
+      "TN": 0.0,
+      "TC": 0.0,
+      "DL": 0.0,
+      "DB": 0.0,
+      "DC": 0.0,
+      "DO": 0.0,
+      "CH": 0.0,
+      "AP7": 0.0,
+      "AP6": 0.0,
+      "DB_EM": 0.0,
+      "entropy_diagnostics": {
+        "all": {
+          "n": 3211,
+          "fallback_n": 3211,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9873813674180143,
+          "router_accuracy": 0.8579881656804734,
+          "high_entropy_base_minus_mix_pp": -26.166500167865124
+        },
+        "TN": {
+          "n": 860,
+          "fallback_n": 860,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9858776772558316,
+          "router_accuracy": 0.9627906976744186,
+          "high_entropy_base_minus_mix_pp": -9.503393552085575
+        },
+        "TC": {
+          "n": 630,
+          "fallback_n": 630,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9937926848480425,
+          "router_accuracy": 0.5888888888888889,
+          "high_entropy_base_minus_mix_pp": -22.551900592628606
+        },
+        "DL": {
+          "n": 278,
+          "fallback_n": 278,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9760491709880577,
+          "router_accuracy": 0.9964028776978417,
+          "high_entropy_base_minus_mix_pp": -27.001940141786672
+        },
+        "DB": {
+          "n": 267,
+          "fallback_n": 267,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9820713509517142,
+          "router_accuracy": 0.9962546816479401,
+          "high_entropy_base_minus_mix_pp": -68.63164850842355
+        },
+        "DC": {
+          "n": 181,
+          "fallback_n": 181,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9764430099477419,
+          "router_accuracy": 1.0,
+          "high_entropy_base_minus_mix_pp": -92.05801104972376
+        },
+        "DO": {
+          "n": 343,
+          "fallback_n": 343,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9897602504179929,
+          "router_accuracy": 0.6180758017492711,
+          "high_entropy_base_minus_mix_pp": -35.07480892658232
+        },
+        "CH": {
+          "n": 652,
+          "fallback_n": 652,
+          "fallback_rate": 1.0,
+          "mean_entropy": 0.9919612054482455,
+          "router_accuracy": 0.950920245398773,
+          "high_entropy_base_minus_mix_pp": -10.913600058100984
+        }
+      }
+    }
+  ],
+  "soft_grid": [
+    {
+      "gamma": 0.5,
+      "TN": 0.0,
+      "TC": 0.0,
+      "DL": 0.0,
+      "DB": 0.0,
+      "DC": 0.0,
+      "DO": 0.0,
+      "CH": 0.0,
+      "AP7": 0.0,
+      "AP6": 0.0,
+      "DB_EM": 0.0
+    },
+    {
+      "gamma": 1.0,
+      "TN": 0.0,
+      "TC": 0.0,
+      "DL": 0.0,
+      "DB": 0.0,
+      "DC": 0.0,
+      "DO": 0.0,
+      "CH": 0.0,
+      "AP7": 0.0,
+      "AP6": 0.0,
+      "DB_EM": 0.0
+    },
+    {
+      "gamma": 2.0,
+      "TN": 0.0,
+      "TC": 0.0,
+      "DL": 0.0,
+      "DB": 0.0,
+      "DC": 0.0,
+      "DO": 0.0,
+      "CH": 0.0,
+      "AP7": 0.0,
+      "AP6": 0.0,
+      "DB_EM": 0.0
+    },
+    {
+      "gamma": 4.0,
+      "TN": 0.0,
+      "TC": 0.0,
+      "DL": 0.0,
+      "DB": 0.0,
+      "DC": 0.0,
+      "DO": 0.0,
+      "CH": 0.0,
+      "AP7": 0.0,
+      "AP6": 0.0,
+      "DB_EM": 0.0
+    }
+  ],
+  "tau": 0.85,
+  "gamma": 4.0,
+  "history": {
+    "bank": "qv",
+    "fold": "G2",
+    "checkpoint_sha256": "a332f75e720cf3d17ba534561bba7297bdefc564844d0fc50a31fa99a6007b1c",
+    "certificate_sha256": "209d767e54d772504abddf7275b9ed1930541bd50d5ecd557f1eea9427299ea7",
+    "selection_sha256": "24782237e930d37046153aa5c8ec373f68fda526ec80a4e19ca42ee8c4b59761",
+    "historical_rule": {
+      "rule": "sum-0.1-0.5",
+      "g": "sum",
+      "lam": 0.1,
+      "tau": 0.5,
+      "objective": 37.72088804169207,
+      "runner_rate": 0.39929947460595444,
+      "switch_rate": 0.09204125316209379
+    },
+    "manifest_sha256": "18cf7b7af7f3fb5cfc9575de8a2293290dea522901a806f36f7e27c8e4625c33",
+    "source_sha256": {
+      "worker.py": "88726c0b4ba5b403710ed81249a056c90de29ea2a610b47940b36f1a71935ea0",
+      "model.py": "ea80215b576acf6a7f65f31020f3d4584bb3093e46544a9cc4d98e39db392cd0",
+      "scoring.py": "ce26b6c9d0345c5904c0b92a81dae4ccebeae86a732b54772184f580cf1eff4a"
+    }
+  },
+  "val_samples_sha256": "0ce9a2f80e2ad81ecae20be8564c4fb2a26f13dabefee2cf13eec5bf9dd97884",
+  "validation_parity_n": 3211
+}

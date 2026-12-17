@@ -1,0 +1,30 @@
+% Requires booktabs,longtable (and amssymb for the ablation).
+\begingroup\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{longtable}{lrrrrl}
+\caption{Native composition on nine VQAv2 or seven NExT-QA task types. Only local matrices are used. Each metric requires five paired, equally weighted holdouts for one seed. Gap is Seen minus Novel AP in points. Novel F is previous-best minus final on older novel tasks. Coverage counts certified pairs; missing scores are not zero. NR: not reported; NM: not locally measured; SUB/RUN: submitted/running; FAIL: failed; CERT?/EXP?: awaiting raw certification/local export; UNK: submitted, state unknown. }\label{tab:supp_table2_native_composition} \\
+\toprule
+Method & Seen AP$\uparrow$ & Novel AP$\uparrow$ & Gap & Novel F$\downarrow$ & Certified folds \\
+\midrule\endfirsthead
+\toprule
+Method & Seen AP$\uparrow$ & Novel AP$\uparrow$ & Gap & Novel F$\downarrow$ & Certified folds \\
+\midrule\endhead
+\multicolumn{6}{l}{\emph{VQAv2}} \\
+Vanilla & 45.983 & 44.842 & 1.140 & 6.349 & 5/5 \\
+ER & 48.580 & 47.027 & 1.553 & 3.460 & 5/5 \\
+SCoT (public) & 47.830 & 46.406 & 1.424 & 1.726 & 5/5 \\
+SCoT (paper) & 47.717 & 46.865 & 0.852 & 1.142 & 5/5 \\
+Warm top-1 & 47.143 & 45.631 & 1.512 & 0.105 & 5/5 \\
+Warm cal. top-2 & 47.290 & 45.822 & 1.468 & 0.121 & 5/5 \\
+Single LoRA & --- & --- & --- & --- & 1/5 NM \\
+\midrule
+\multicolumn{6}{l}{\emph{NExT-QA}} \\
+Vanilla & 38.396 & 37.078 & 1.318 & 6.631 & 5/5 \\
+ER & 40.935 & 40.569 & 0.365 & 3.330 & 5/5 \\
+SCoT (public) & --- & --- & --- & --- & 0/5 NM \\
+SCoT (paper) & --- & --- & --- & --- & 0/5 NM \\
+Warm top-1 & 37.380 & 36.609 & 0.770 & 0.474 & 5/5 \\
+Warm cal. top-2 & 37.644 & 37.111 & 0.534 & 0.055 & 5/5 \\
+Single LoRA & --- & --- & --- & --- & 1/5 NM \\
+\bottomrule
+\end{longtable}
+\endgroup

@@ -1,0 +1,31 @@
+% Requires booktabs,longtable (and amssymb for the ablation).
+\begingroup\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{longtable}{lrrrrrrrrrrrr}
+\caption{Continual VQA. AP is the unweighted final task mean (VQA score or WUPS); Forget (F) is the mean previous-best minus final score on old tasks. Published scores come from VQACL Table 1 (p. 6) for Joint through VQACL, QUAD Table 1 (p. 6), and SCoT Table 1 (p. 10). Bold marks the best published sequential score. Joint is offline. Ours averages Novel AP over five paired holdouts (six VQAv2 or seven NExT-QA task types); no partial mean is shown. Published denominators are retained as reported. Memory counts are total replay examples (Q: question; I: image) or per-task router features, not equal storage budgets. The panels differ in initialization and may differ in scoring; rank differences do not establish matched-scorer superiority. Ours uses a rule fitted on final validation; earlier scores are retrospective. NR: not reported; NM: not locally measured; SUB/RUN: submitted/running; FAIL: failed; CERT?/EXP?: awaiting raw certification/local export; UNK: submitted, state unknown. }\label{tab:table1_main_performance} \\
+\toprule
+ & \multicolumn{6}{c}{VQAv2} & \multicolumn{6}{c}{NExT-QA} \\
+ & \multicolumn{2}{c}{Memory} & \multicolumn{2}{c}{Standard} & \multicolumn{2}{c}{Novel} & \multicolumn{2}{c}{Memory} & \multicolumn{2}{c}{Standard} & \multicolumn{2}{c}{Novel} \\
+Method & \#Mem & Type & AP$\uparrow$ & F$\downarrow$ & AP$\uparrow$ & F$\downarrow$ & \#Mem & Type & AP$\uparrow$ & F$\downarrow$ & AP$\uparrow$ & F$\downarrow$ \\
+\midrule\endfirsthead
+\toprule
+ & \multicolumn{6}{c}{VQAv2} & \multicolumn{6}{c}{NExT-QA} \\
+ & \multicolumn{2}{c}{Memory} & \multicolumn{2}{c}{Standard} & \multicolumn{2}{c}{Novel} & \multicolumn{2}{c}{Memory} & \multicolumn{2}{c}{Standard} & \multicolumn{2}{c}{Novel} \\
+Method & \#Mem & Type & AP$\uparrow$ & F$\downarrow$ & AP$\uparrow$ & F$\downarrow$ & \#Mem & Type & AP$\uparrow$ & F$\downarrow$ & AP$\uparrow$ & F$\downarrow$ \\
+\midrule\endhead
+\multicolumn{13}{l}{\emph{(a) Published VL-T5 results}} \\
+Joint & --- & --- & 51.64 & --- & 51.10 & --- & --- & --- & 35.92 & --- & 36.24 & --- \\
+Vanilla & None & None & 14.49 & 30.80 & 11.79 & 27.16 & None & None & 11.97 & 26.14 & 12.59 & 28.04 \\
+EWC & None & None & 15.77 & 30.62 & 12.83 & 28.16 & None & None & 13.01 & 24.06 & 11.91 & 27.44 \\
+MAS & None & None & 20.56 & 11.16 & 23.90 & 6.24 & None & None & 18.04 & 10.07 & 21.12 & 10.09 \\
+ER & 5,000 & Q+I & 36.99 & 5.99 & 33.78 & 5.76 & 500 & Q+I & 30.55 & 4.91 & 32.20 & 5.57 \\
+DER & 5,000 & Q+I & 35.35 & 8.62 & 31.52 & 8.59 & 500 & Q+I & 26.17 & 5.12 & 21.56 & 12.68 \\
+VS & 5,000 & Q+I & 34.03 & 8.79 & 32.96 & 5.78 & 500 & Q+I & 28.13 & 4.45 & 29.47 & 6.14 \\
+VQACL & 5,000 & Q+I & 38.77 & 3.96 & 35.40 & 4.90 & 500 & Q+I & 32.27 & 3.00 & \textbf{34.22} & 3.80 \\
+QUAD & 5,000 & Q & 39.25 & 4.91 & 40.00 & 3.81 & 500 & Q & 31.70 & 2.91 & 33.21 & 4.16 \\
+SCoT & 5,000 & Q+I & \textbf{42.78} & \textbf{0.07} & \textbf{42.11} & \textbf{2.14} & 500 & Q+I & \textbf{32.28} & \textbf{-1.90} & 33.94 & \textbf{2.04} \\
+\midrule
+\multicolumn{13}{l}{\emph{(b) Ours: validation-calibrated, pretrained VL-T5}} \\
+Ours (warm cal. top-2) & 500/task & router feat. & 46.145 & 0.028 & 43.813 & 0.128 & 62/task & router feat. & 34.742 & 0.058 & 37.111 & 0.055 \\
+\bottomrule
+\end{longtable}
+\endgroup

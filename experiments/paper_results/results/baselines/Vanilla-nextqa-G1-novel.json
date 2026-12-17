@@ -1,0 +1,71 @@
+{
+  "dataset": "nextqa",
+  "method": "Vanilla",
+  "tasks": [
+    "CW",
+    "TN",
+    "TC",
+    "DL",
+    "DB",
+    "DC",
+    "DO",
+    "CH"
+  ],
+  "matrix": {
+    "CW": {},
+    "TN": {
+      "TN": 11.842133456013945
+    },
+    "TC": {
+      "TN": 9.981437308298164,
+      "TC": 24.84883007711672
+    },
+    "DL": {
+      "TN": 12.393072103319403,
+      "TC": 20.120913134864963,
+      "DL": 23.898848776906554
+    },
+    "DB": {
+      "TN": 10.838978837050519,
+      "TC": 16.083483905550075,
+      "DL": 19.558054244890997,
+      "DB": 70.71045714476439
+    },
+    "DC": {
+      "TN": 10.763516417906898,
+      "TC": 19.040120465093004,
+      "DL": 19.163759033669507,
+      "DB": 72.84297210787147,
+      "DC": 88.43399750933997
+    },
+    "DO": {
+      "TN": 11.044517581663293,
+      "TC": 23.974793917784453,
+      "DL": 29.128043104129592,
+      "DB": 58.80814734800801,
+      "DC": 91.85865504358655,
+      "DO": 43.17585910014944
+    },
+    "CH": {
+      "TN": 11.13920465443987,
+      "TC": 23.475368792078267,
+      "DL": 25.757877516895554,
+      "DB": 41.70844788468219,
+      "DC": 91.85865504358655,
+      "DO": 42.65318925212396,
+      "CH": 16.514065130877153
+    }
+  },
+  "subset": "novel",
+  "fold": "G1",
+  "seed": 6666,
+  "provenance": {
+    "source": "experiments/paper_results/logs/baseline_archive/paper-baselines-20261123.Jp3xMl/runs/Vanilla-nextqa-G1/complete.json",
+    "sha256": "4ed0999de7106e8d9fc33daa46b09815acb2665a4df39b1e66fb93b50674e028",
+    "job": "2857421",
+    "backbone_sha256": "8e8b2a789e026b4fd39cd8c324ef76d7b20139cf8901ded31feb75bebe136a83",
+    "initial_state_sha256": "a2f8970226e0276ced218367a1b94f29da8597f91cbf13d09248020dc4cbf2e1",
+    "raw_certificate": "experiments/paper_results/logs/baseline_archive/paper-baselines-20261123.Jp3xMl/certificate-Vanilla-nextqa-G1.json",
+    "note": "Controlled Protocol A port; native full-weight optimization and dropout vs frozen Ours; ER separately updates on replay."
+  }
+}

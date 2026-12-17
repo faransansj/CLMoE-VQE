@@ -1,0 +1,625 @@
+{"command": ["/data/midori/ours-xattn-o-comp-6666-v1/payload/python/bin/python3.10", "-B", "-m", "torch.distributed.run", "--standalone", "--nproc_per_node=1", "--", "/data/midori/zero-20261203T090111Z/worker.py", "--assets", "/data/midori/ours-xattn-o-comp-6666-v1/payload", "--bank", "qv", "--fold", "G3", "--reference", "/data/midori/results/rebuttal_experiments/task1a_warm_comp/warm6666-20261202T111617Z/G3", "--checkpoint", "/data/midori/results/rebuttal_experiments/task1a_warm_comp/warm6666-20261202T111617Z/G3/snap/ours_stage_07_CH.pth", "--out", "/data/midori/zero-20261203T090111Z/results/qv/G3"], "tmp": "/data/midori/ze-_n5db0jo", "admission": {"kind": "sclab3-xattn-o-preflight-v1", "ok": true, "host": "user-G5500-V7", "user": "user", "time_ns": 1796288481636623830, "data_parent": "/data/midori", "parent_dev": 2065, "parent_ino": 32636929, "free_bytes": 76728295424, "idle_l40s": [{"minor": 4, "uuid": "GPU-5c6241e6-eb1d-8527-adff-9e1d72b33ab8", "used_mib": 17}], "driver": "580.178.04", "no_training_or_hold": true, "operator_assigned_uuid": "GPU-5c6241e6-eb1d-8527-adff-9e1d72b33ab8", "gdm_display_pids_without_exe_check": [2421]}, "available_ram": 393467715584}
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+Building Model at GPU 0
+========== Original Joint Encoder ========== 
+Q_task_mem_proto and Q_task_cur_proto
+Some weights of VLT5VQA were not initialized from the model checkpoint at /data/midori/zero-20261203T090111Z/results/qv/G3/inputs/native/models/t5-base and are newly initialized: ['encoder.visual_embedding.img_order_embedding.weight', 'encoder.visual_embedding.absolute_vis_pos_embedding.0.weight', 'encoder.visual_embedding.feat_embedding.0.bias', 'encoder.visual_embedding.feat_embedding.1.weight', 'encoder.visual_embedding.absolute_vis_pos_embedding.1.weight', 'encoder.visual_embedding.absolute_vis_pos_embedding.0.bias', 'encoder.visual_embedding.obj_order_embedding.weight', 'encoder.visual_embedding.feat_embedding.0.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Model Launching at GPU 0
+It took 0.4s
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+TN    # all sentences: 117
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+TN    # all sentences: 118
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+TN    # all sentences: 35
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+TN    # all sentences: 362
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+TN    # all sentences: 263
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/modeling_utils.py:884: FutureWarning: The `device` argument is deprecated and will be removed in v5 of Transformers.
+  warnings.warn(
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/generation/utils.py:1353: UserWarning: Using `max_length`'s default (20) to control the generation length. This behaviour is deprecated and will be removed from the config in v5 of Transformers -- we recommend using `max_new_tokens` to control the maximum length of the generation.
+  warnings.warn(
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/generation/utils.py:2392: UserWarning: Specified kernel cache directory could not be created! This disables kernel caching. Specified directory is /data/midori/zero-20261203T090111Z/results/qv/G3/runtime-cache/xdg_cache_home/torch/kernels. This warning will appear only once per process. (Triggered internally at ../aten/src/ATen/native/cuda/jit_utils.cpp:1442.)
+  next_tokens.tile(eos_token_id_tensor.shape[0], 1).ne(eos_token_id_tensor.unsqueeze(1)).prod(dim=0)
+val TN/G0 verified=117 cumulative_qps=3.52
+val TN/G1 verified=118 cumulative_qps=4.02
+val TN/G2 verified=35 cumulative_qps=3.98
+val TN/G4 verified=263 cumulative_qps=4.37
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+TC    # all sentences: 75
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+TC    # all sentences: 103
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+TC    # all sentences: 33
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+TC    # all sentences: 247
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+TC    # all sentences: 205
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/modeling_utils.py:884: FutureWarning: The `device` argument is deprecated and will be removed in v5 of Transformers.
+  warnings.warn(
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/generation/utils.py:1353: UserWarning: Using `max_length`'s default (20) to control the generation length. This behaviour is deprecated and will be removed from the config in v5 of Transformers -- we recommend using `max_new_tokens` to control the maximum length of the generation.
+  warnings.warn(
+val TC/G0 verified=75 cumulative_qps=4.44
+val TC/G1 verified=103 cumulative_qps=4.61
+val TC/G2 verified=33 cumulative_qps=4.62
+val TC/G4 verified=205 cumulative_qps=4.85
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DL    # all sentences: 26
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DL    # all sentences: 41
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DL    # all sentences: 17
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DL    # all sentences: 118
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DL    # all sentences: 93
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/modeling_utils.py:884: FutureWarning: The `device` argument is deprecated and will be removed in v5 of Transformers.
+  warnings.warn(
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/generation/utils.py:1353: UserWarning: Using `max_length`'s default (20) to control the generation length. This behaviour is deprecated and will be removed from the config in v5 of Transformers -- we recommend using `max_new_tokens` to control the maximum length of the generation.
+  warnings.warn(
+val DL/G0 verified=26 cumulative_qps=4.79
+val DL/G1 verified=41 cumulative_qps=4.79
+val DL/G2 verified=17 cumulative_qps=4.76
+val DL/G4 verified=93 cumulative_qps=4.88
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DB    # all sentences: 34
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DB    # all sentences: 57
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DB    # all sentences: 10
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DB    # all sentences: 78
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DB    # all sentences: 98
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/modeling_utils.py:884: FutureWarning: The `device` argument is deprecated and will be removed in v5 of Transformers.
+  warnings.warn(
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/generation/utils.py:1353: UserWarning: Using `max_length`'s default (20) to control the generation length. This behaviour is deprecated and will be removed from the config in v5 of Transformers -- we recommend using `max_new_tokens` to control the maximum length of the generation.
+  warnings.warn(
+val DB/G0 verified=34 cumulative_qps=4.88
+val DB/G1 verified=57 cumulative_qps=4.94
+val DB/G2 verified=10 cumulative_qps=4.90
+val DB/G4 verified=98 cumulative_qps=5.06
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DC    # all sentences: 19
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DC    # all sentences: 41
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DC    # all sentences: 11
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DC    # all sentences: 58
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DC    # all sentences: 63
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/modeling_utils.py:884: FutureWarning: The `device` argument is deprecated and will be removed in v5 of Transformers.
+  warnings.warn(
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/generation/utils.py:1353: UserWarning: Using `max_length`'s default (20) to control the generation length. This behaviour is deprecated and will be removed from the config in v5 of Transformers -- we recommend using `max_new_tokens` to control the maximum length of the generation.
+  warnings.warn(
+val DC/G0 verified=19 cumulative_qps=5.00
+val DC/G1 verified=41 cumulative_qps=5.01
+val DC/G2 verified=11 cumulative_qps=4.97
+val DC/G4 verified=63 cumulative_qps=5.01
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DO    # all sentences: 43
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DO    # all sentences: 51
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DO    # all sentences: 13
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DO    # all sentences: 136
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DO    # all sentences: 113
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/modeling_utils.py:884: FutureWarning: The `device` argument is deprecated and will be removed in v5 of Transformers.
+  warnings.warn(
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/generation/utils.py:1353: UserWarning: Using `max_length`'s default (20) to control the generation length. This behaviour is deprecated and will be removed from the config in v5 of Transformers -- we recommend using `max_new_tokens` to control the maximum length of the generation.
+  warnings.warn(
+val DO/G0 verified=43 cumulative_qps=4.97
+val DO/G1 verified=51 cumulative_qps=4.98
+val DO/G2 verified=13 cumulative_qps=4.94
+val DO/G4 verified=113 cumulative_qps=5.03
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+CH    # all sentences: 70
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+CH    # all sentences: 97
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+CH    # all sentences: 31
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+CH    # all sentences: 282
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+CH    # all sentences: 203
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/modeling_utils.py:884: FutureWarning: The `device` argument is deprecated and will be removed in v5 of Transformers.
+  warnings.warn(
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/generation/utils.py:1353: UserWarning: Using `max_length`'s default (20) to control the generation length. This behaviour is deprecated and will be removed from the config in v5 of Transformers -- we recommend using `max_new_tokens` to control the maximum length of the generation.
+  warnings.warn(
+val CH/G0 verified=70 cumulative_qps=5.01
+val CH/G1 verified=97 cumulative_qps=5.02
+val CH/G2 verified=31 cumulative_qps=5.00
+val CH/G4 verified=203 cumulative_qps=5.01
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+TN    # all sentences: 126
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+TN    # all sentences: 213
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+TN    # all sentences: 71
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+TN    # all sentences: 573
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+TN    # all sentences: 416
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/modeling_utils.py:884: FutureWarning: The `device` argument is deprecated and will be removed in v5 of Transformers.
+  warnings.warn(
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/generation/utils.py:1353: UserWarning: Using `max_length`'s default (20) to control the generation length. This behaviour is deprecated and will be removed from the config in v5 of Transformers -- we recommend using `max_new_tokens` to control the maximum length of the generation.
+  warnings.warn(
+test TN/G0 verified=126 cumulative_qps=7.02
+test TN/G1 verified=213 cumulative_qps=7.83
+test TN/G2 verified=71 cumulative_qps=7.70
+test TN/G3 verified=573 cumulative_qps=8.05
+test TN/G4 verified=416 cumulative_qps=8.25
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+TC    # all sentences: 114
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+TC    # all sentences: 186
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+TC    # all sentences: 60
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+TC    # all sentences: 427
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+TC    # all sentences: 378
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/modeling_utils.py:884: FutureWarning: The `device` argument is deprecated and will be removed in v5 of Transformers.
+  warnings.warn(
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/generation/utils.py:1353: UserWarning: Using `max_length`'s default (20) to control the generation length. This behaviour is deprecated and will be removed from the config in v5 of Transformers -- we recommend using `max_new_tokens` to control the maximum length of the generation.
+  warnings.warn(
+test TC/G0 verified=114 cumulative_qps=8.18
+test TC/G1 verified=186 cumulative_qps=8.38
+test TC/G2 verified=60 cumulative_qps=8.35
+test TC/G3 verified=427 cumulative_qps=8.69
+test TC/G4 verified=378 cumulative_qps=8.87
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DL    # all sentences: 55
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DL    # all sentences: 76
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DL    # all sentences: 35
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DL    # all sentences: 163
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DL    # all sentences: 153
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/modeling_utils.py:884: FutureWarning: The `device` argument is deprecated and will be removed in v5 of Transformers.
+  warnings.warn(
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/generation/utils.py:1353: UserWarning: Using `max_length`'s default (20) to control the generation length. This behaviour is deprecated and will be removed from the config in v5 of Transformers -- we recommend using `max_new_tokens` to control the maximum length of the generation.
+  warnings.warn(
+test DL/G0 verified=55 cumulative_qps=8.81
+test DL/G1 verified=76 cumulative_qps=8.85
+test DL/G2 verified=35 cumulative_qps=8.82
+test DL/G3 verified=163 cumulative_qps=8.95
+test DL/G4 verified=153 cumulative_qps=9.06
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DB    # all sentences: 53
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DB    # all sentences: 80
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DB    # all sentences: 34
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DB    # all sentences: 181
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DB    # all sentences: 147
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/modeling_utils.py:884: FutureWarning: The `device` argument is deprecated and will be removed in v5 of Transformers.
+  warnings.warn(
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/generation/utils.py:1353: UserWarning: Using `max_length`'s default (20) to control the generation length. This behaviour is deprecated and will be removed from the config in v5 of Transformers -- we recommend using `max_new_tokens` to control the maximum length of the generation.
+  warnings.warn(
+test DB/G0 verified=53 cumulative_qps=9.00
+test DB/G1 verified=80 cumulative_qps=9.04
+test DB/G2 verified=34 cumulative_qps=9.01
+test DB/G3 verified=181 cumulative_qps=9.20
+test DB/G4 verified=147 cumulative_qps=9.33
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DC    # all sentences: 39
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DC    # all sentences: 73
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DC    # all sentences: 34
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DC    # all sentences: 125
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DC    # all sentences: 94
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/modeling_utils.py:884: FutureWarning: The `device` argument is deprecated and will be removed in v5 of Transformers.
+  warnings.warn(
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/generation/utils.py:1353: UserWarning: Using `max_length`'s default (20) to control the generation length. This behaviour is deprecated and will be removed from the config in v5 of Transformers -- we recommend using `max_new_tokens` to control the maximum length of the generation.
+  warnings.warn(
+test DC/G0 verified=39 cumulative_qps=9.24
+test DC/G1 verified=73 cumulative_qps=9.25
+test DC/G2 verified=34 cumulative_qps=9.21
+test DC/G3 verified=125 cumulative_qps=9.26
+test DC/G4 verified=94 cumulative_qps=9.29
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DO    # all sentences: 61
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DO    # all sentences: 116
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DO    # all sentences: 41
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DO    # all sentences: 260
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+DO    # all sentences: 194
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/modeling_utils.py:884: FutureWarning: The `device` argument is deprecated and will be removed in v5 of Transformers.
+  warnings.warn(
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/generation/utils.py:1353: UserWarning: Using `max_length`'s default (20) to control the generation length. This behaviour is deprecated and will be removed from the config in v5 of Transformers -- we recommend using `max_new_tokens` to control the maximum length of the generation.
+  warnings.warn(
+test DO/G0 verified=61 cumulative_qps=9.21
+test DO/G1 verified=116 cumulative_qps=9.21
+test DO/G2 verified=41 cumulative_qps=9.17
+test DO/G3 verified=260 cumulative_qps=9.26
+test DO/G4 verified=194 cumulative_qps=9.32
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+CH    # all sentences: 110
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+CH    # all sentences: 174
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+CH    # all sentences: 83
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+CH    # all sentences: 426
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5Tokenizer'.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'T5Tokenizer'. 
+The class this function is called from is 'VLT5TokenizerFast'.
+CH    # all sentences: 381
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/modeling_utils.py:884: FutureWarning: The `device` argument is deprecated and will be removed in v5 of Transformers.
+  warnings.warn(
+/data/midori/ours-xattn-o-comp-6666-v1/payload/python/lib/python3.10/site-packages/transformers/generation/utils.py:1353: UserWarning: Using `max_length`'s default (20) to control the generation length. This behaviour is deprecated and will be removed from the config in v5 of Transformers -- we recommend using `max_new_tokens` to control the maximum length of the generation.
+  warnings.warn(
+test CH/G0 verified=110 cumulative_qps=9.25
+test CH/G1 verified=174 cumulative_qps=9.23
+test CH/G2 verified=83 cumulative_qps=9.20
+test CH/G3 verified=426 cumulative_qps=9.19
+test CH/G4 verified=381 cumulative_qps=9.20

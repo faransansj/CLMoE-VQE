@@ -1,0 +1,72 @@
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{.24\linewidth}rrrrrr}
+\caption{Router features and replay budgets: numerical results for Figure 2 and composition streams.}\label{tab:supp-table4-router-memory}\\
+\toprule Budget / status & All AP $\uparrow$ & Forget $\downarrow$ & Novel AP $\uparrow$ & Forget $\downarrow$ & Seen AP $\uparrow$ & Forget $\downarrow$ \\ \midrule
+\endfirsthead
+\toprule Budget / status & All AP $\uparrow$ & Forget $\downarrow$ & Novel AP $\uparrow$ & Forget $\downarrow$ & Seen AP $\uparrow$ & Forget $\downarrow$ \\ \midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\midrule\multicolumn{7}{l}{\textbf{VQAv2 / standard / Ours (cold, top-1): router features per task}} \\*
+100 & 39.423 & 0.764 & --- & --- & --- & --- \\
+200 & 39.907 & 0.523 & --- & --- & --- & --- \\
+300 & 40.029 & 0.463 & --- & --- & --- & --- \\
+400 & 40.064 & 0.378 & --- & --- & --- & --- \\
+500 & 40.112 & 0.336 & --- & --- & --- & --- \\
+\midrule\multicolumn{7}{l}{\textbf{VQAv2 / standard / Ours (warm, top-1): router features per task}} \\*
+100 & 45.486 & 0.343 & --- & --- & --- & --- \\
+200 & 45.760 & 0.153 & --- & --- & --- & --- \\
+300 & 45.828 & 0.129 & --- & --- & --- & --- \\
+400 & 45.799 & 0.176 & --- & --- & --- & --- \\
+500 & 45.800 & 0.148 & --- & --- & --- & --- \\
+\midrule\multicolumn{7}{l}{\textbf{VQAv2 / G1 / Ours (cold, top-1): router features per task}} \\*
+100 & 36.749 & 0.934 & 37.249 & 0.490 & 38.606 & 0.311 \\
+200 & 36.992 & 0.658 & 37.349 & 0.304 & 38.771 & 0.237 \\
+300 & 37.169 & 0.583 & 37.420 & 0.229 & 38.950 & 0.240 \\
+400 & 37.272 & 0.401 & 37.533 & 0.129 & 38.933 & 0.099 \\
+500 & 37.217 & 0.441 & 37.448 & 0.151 & 38.887 & 0.214 \\
+\midrule\multicolumn{7}{l}{\textbf{VQAv2 / G1 / Ours (warm, top-1): router features per task}} \\*
+100 & 44.415 & 0.258 & 44.770 & 0.206 & 46.969 & 0.140 \\
+200 & 44.503 & 0.243 & 44.863 & 0.078 & 47.024 & 0.278 \\
+300 & 44.505 & 0.213 & 44.710 & 0.153 & 47.097 & 0.192 \\
+400 & 44.619 & 0.092 & 44.887 & -0.009 & 47.119 & 0.160 \\
+500 & 44.595 & 0.127 & 44.809 & 0.110 & 47.169 & 0.099 \\
+\midrule\multicolumn{7}{l}{\textbf{NExT-QA / standard / Ours (cold, top-1): router features per task}} \\*
+12 & 19.368 & 0.548 & --- & --- & --- & --- \\
+25 & 19.785 & 0.609 & --- & --- & --- & --- \\
+37 & 19.884 & 0.596 & --- & --- & --- & --- \\
+50 & 19.905 & 0.599 & --- & --- & --- & --- \\
+62 & 19.962 & 0.542 & --- & --- & --- & --- \\
+\midrule\multicolumn{7}{l}{\textbf{NExT-QA / standard / Ours (warm, top-1): router features per task}} \\*
+12 & 33.256 & 0.148 & --- & --- & --- & --- \\
+25 & 34.079 & 0.386 & --- & --- & --- & --- \\
+37 & 34.232 & 0.358 & --- & --- & --- & --- \\
+50 & 34.441 & 0.279 & --- & --- & --- & --- \\
+62 & 34.476 & 0.282 & --- & --- & --- & --- \\
+\midrule\multicolumn{7}{l}{\textbf{NExT-QA / G0 / Ours (cold, top-1): router features per task}} \\*
+12 & 10.846 & 0.420 & 9.293 & 0.463 & 11.174 & 0.432 \\
+25 & 11.428 & 0.296 & 9.829 & 0.416 & 11.816 & 0.323 \\
+37 & 11.445 & 0.320 & 9.834 & 0.557 & 11.837 & 0.360 \\
+50 & 11.399 & 0.311 & 9.995 & 0.619 & 11.756 & 0.323 \\
+62 & 11.528 & 0.210 & 10.236 & 0.299 & 11.893 & 0.230 \\
+\midrule\multicolumn{7}{l}{\textbf{NExT-QA / G0 / Ours (warm, top-1): router features per task}} \\*
+12 & 34.015 & 0.257 & 39.193 & 0.449 & 37.184 & 0.273 \\
+25 & 34.975 & 0.264 & 39.763 & 0.643 & 38.334 & 0.272 \\
+37 & 35.300 & 0.274 & 40.211 & 0.940 & 38.701 & 0.262 \\
+50 & 35.370 & 0.379 & 40.161 & 0.925 & 38.786 & 0.402 \\
+62 & 35.598 & 0.240 & 40.620 & 0.508 & 39.027 & 0.255 \\
+\midrule\multicolumn{7}{l}{\textbf{VQAv2 / standard / SCoT (public): total replay examples}} \\*
+1000 & 45.998 & 0.854 & --- & --- & --- & --- \\
+2000 & 47.143 & 0.102 & --- & --- & --- & --- \\
+3000 & 47.332 & 0.117 & --- & --- & --- & --- \\
+4000 & 47.150 & 0.306 & --- & --- & --- & --- \\
+5000 & 47.614 & 0.193 & --- & --- & --- & --- \\
+\midrule\multicolumn{7}{l}{\textbf{VQAv2 / standard / SCoT (paper): total replay examples}} \\*
+1000 & 46.373 & 0.601 & --- & --- & --- & --- \\
+2000 & 46.926 & 0.324 & --- & --- & --- & --- \\
+3000 & 46.902 & 0.389 & --- & --- & --- & --- \\
+4000 & 47.072 & 0.040 & --- & --- & --- & --- \\
+5000 & 47.802 & 0.223 & --- & --- & --- & --- \\
+\end{longtable}
+\noindent Router budgets count features per task; SCoT budgets count replay examples across tasks. Forget is the previous-task mean of the best pre-final score minus the final score (called AF in the SCoT sweep). Composition scores use native populations in the displayed fold only.\par
+\endgroup

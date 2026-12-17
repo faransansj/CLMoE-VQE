@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="564" viewBox="0 0 456 564" role="img" xml:lang="en" aria-labelledby="fig2-method-title fig2-method-desc" font-family="'Liberation Serif', serif" font-size="16" fill="#292929" text-anchor="middle">
+  <title id="fig2-method-title">Training and selecting task-specific experts</title>
+  <desc id="fig2-method-desc">Warm training copies the preceding expert and updates only the new expert's LoRA weights and visual module. At inference, a ridge router ranks experts from detached input features without a task ID. The first expert generates an answer on the shared frozen T5 backbone. Only the calibrated rule can request a second candidate, and only if it can win. With two candidates, the rule uses the ridge score and weighted answer log probability. Only the NExT-QA follow-up adds cross-attention output adapters.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 8" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 4 L0 8 Z" fill="#595959"/></marker></defs>
+
+  <g text-anchor="start" font-size="20" font-weight="bold"><text x="4" y="23">Training</text><text x="4" y="139">Inference</text></g>
+  <path d="M90 16 H452 M94 132 H452" fill="none" stroke="#b6b6b3" stroke-width="3"/>
+  <path d="M128 72 H240" fill="none" stroke="#595959" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="136" y="36" width="96" height="28" rx="6" fill="white"/>
+  <text x="184" y="56">Warm start</text>
+  <rect x="4" y="40" width="124" height="64" rx="8" fill="#efefed"/>
+  <text x="66" y="65" font-weight="bold">Previous expert</text><text x="66" y="90">Frozen</text>
+  <rect x="240" y="40" width="212" height="64" rx="8" fill="white" stroke="#595959" stroke-width="3"/>
+  <text x="346" y="65" font-weight="bold">New expert</text><text x="346" y="90">Train LoRA and visual module</text>
+
+  <!-- Both candidate calls use the same frozen backbone; the shaded area is a boundary, not a stage. -->
+  <rect x="4" y="300" width="448" height="160" rx="8" fill="#efefed"/>
+  <text x="250" y="324" font-weight="bold">Shared frozen T5</text>
+  <g fill="none" stroke="#595959" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M132 196 V220"/>
+    <path d="M132 276 V340"/>
+    <path d="M240 248 H360 Q368 248 368 256 V360" stroke-dasharray="3 5"/>
+    <path d="M132 448 V484"/>
+    <path d="M368 424 V484" stroke-dasharray="3 5"/>
+  </g>
+  <text x="142" y="214" text-anchor="start">Detached features</text>
+  <text x="312" y="239">If eligible</text>
+  <rect x="8" y="156" width="248" height="40" rx="8" fill="#efefed"/>
+  <text x="132" y="182"><tspan font-weight="bold">Input:</tspan> visual features + question</text>
+  <rect x="24" y="220" width="216" height="56" rx="8" fill="white" stroke="#292929" stroke-width="3"/>
+  <text x="132" y="244" font-size="18" font-weight="bold">Ridge router</text><text x="132" y="266">No task ID</text>
+  <rect x="16" y="340" width="232" height="108" rx="8" fill="white" stroke="#595959" stroke-width="3"/>
+  <text x="132" y="364" font-weight="bold">First-ranked expert</text>
+  <text x="132" y="388">72 Q/V adapters + visual module</text>
+  <g fill="#1d465c"><text x="132" y="414">+O: 12 cross-attention outputs</text><text x="132" y="436">(NExT-QA follow-up only)</text></g>
+  <rect x="288" y="360" width="160" height="64" rx="8" fill="white" stroke="#595959" stroke-width="3" stroke-dasharray="3 5"/>
+  <text x="368" y="384" font-weight="bold">Runner-up expert</text><text x="368" y="410">Optional candidate</text>
+  <rect x="16" y="484" width="424" height="72" rx="8" fill="white" stroke="#595959" stroke-width="3"/>
+  <text x="228" y="506" font-size="18" font-weight="bold">Answer selection</text>
+  <text x="228" y="528">Top-1: return the first expert's answer.</text>
+  <text x="228" y="548">If two: maximize ridge score + weighted answer log-probability.</text>
+</svg>

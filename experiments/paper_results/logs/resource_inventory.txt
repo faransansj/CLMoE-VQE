@@ -1,0 +1,19 @@
+2026-11-23T18:59:56+09:00
+nixos
+a30660ecb6c61a941c81c68adfe00a5de697ff4b
+name, memory.total [MiB], memory.used [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 2080, 8192 MiB, 1113 MiB, 9 %
+pid, process_name, used_gpu_memory [MiB]
+3257, /nix/store/jpn1zjx1lqxx90kkvzclz9skhj984iwp-kwin-6.8.3/bin/kwin_wayland, 228 MiB
+yonsei-ai-login3
+2026-11-23T18:59:56+09:00
+Filesystem                                        Size  Used Avail Use% Mounted on
+10.1.1.215@tcp:10.1.1.216@tcp:/cluster1/scratch2  191T  168T   24T  88% /scratch2
+PARTITION GRES AVAIL NODES STATE
+base_suma_rtx3090* gpu:RTX3090:7 up 2 mix
+base_suma_rtx3090* gpu:RTX3090:8 up 7 mix
+dell_rtx3090 gpu:RTX3090:8 up 1 drng
+dell_rtx3090 gpu:RTX3090:8 up 2 mix
+2800422 RUNNING 58:54 gres/gpu:2 node26 B-FWD-OURS-stage-09-eval
+    248 PENDING
+      1 RUNNING

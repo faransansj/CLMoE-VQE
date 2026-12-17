@@ -1,0 +1,34 @@
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Measured efficiency on the Protocol A standard streams (one seed per dataset).}
+\label{tab:protocol-a-efficiency}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Method & AP & \shortstack{Total params\\(M)} & \shortstack{Trainable\\(M)} & \shortstack{$\Delta$Params/task\\(M)} & \shortstack{Replay/aux storage\\(MiB)} & \shortstack{Peak alloc.\\(GiB)} & \shortstack{Train\\GPU-h} & \shortstack{ms/\\question} \\
+\midrule
+\multicolumn{9}{l}{\emph{VQAv2}} \\
+Single LoRA & 36.624 & 227.01 & 2.47 & 0.00 & 53.714 & 3.59 & --- & 1.69 \\
+Cold top-1 & 40.112 & 249.20 & 2.47 & 2.47 & 53.714 & 3.67 & --- & 3.12 \\
+Ours warm top-1 & 45.800 & 249.20 & 2.47 & 2.47 & 53.714 & 3.67 & --- & 3.30 \\
+Ours warm calibrated & 46.145 & 249.20 & 2.47 & 2.47 & 53.714 & 3.67 & --- & 7.44 \\
+SCoT (public) & 47.614 & 224.54 & 224.54 & 0.00 & --- & 8.59 & 5.499 & --- \\
+SCoT (paper) & 47.802 & 224.54 & 224.54 & 0.00 & --- & 8.59 & 5.428 & --- \\
+Vanilla & 44.595 & 224.54 & 224.54 & 0.00 & 0.000 & 6.77 & 1.281 & --- \\
+ER & 47.843 & 224.54 & 224.54 & 0.00 & 6.405 & 6.77 & 2.516 & --- \\
+\midrule
+\multicolumn{9}{l}{\emph{NExT-QA}} \\
+Single LoRA & 24.716 & 227.01 & 2.47 & 0.00 & 5.331 & 2.81 & --- & 1.88 \\
+Cold top-1 & 19.962 & 244.27 & 2.47 & 2.47 & 5.331 & 2.87 & --- & 7.24 \\
+Ours warm top-1 & 34.476 & 244.27 & 2.47 & 2.47 & 5.331 & 2.87 & --- & 3.24 \\
+Ours warm calibrated & 34.742 & 244.27 & 2.47 & 2.47 & 5.331 & 2.87 & --- & 8.80 \\
+SCoT (public) & 37.866 & 224.54 & 224.54 & 0.00 & --- & 7.26 & --- & --- \\
+SCoT (paper) & 37.545 & 224.54 & 224.54 & 0.00 & --- & 7.26 & --- & --- \\
+Vanilla & 33.743 & 224.54 & 224.54 & 0.00 & 0.000 & 5.49 & --- & --- \\
+ER & 37.371 & 224.54 & 224.54 & 0.00 & 0.137 & 5.49 & --- & --- \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.98\linewidth}\footnotesize
+Growth is neural parameters added per task after the first. Replay/aux storage sums serialized answer replay data and router files; an unmeasured component leaves the total blank. Peak allocation is the CUDA allocator high-water mark. Train GPU-h uses observed completed scheduler elapsed $\times$ allocated GPUs; SCoT training allocations include reload. Warm top-1 and calibrated share one training bank. Time per question is synchronized batched decoding, not end-user latency. Dashes denote unavailable or inapplicable values. The CSV preserves separate components and measurement receipts.
+\end{minipage}
+\end{table}

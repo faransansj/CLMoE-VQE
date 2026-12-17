@@ -1,0 +1,175 @@
+{
+  "task": "DC",
+  "checkpoint": "stage-05.pth",
+  "checkpoint_bytes": 898282530,
+  "checkpoint_sha256": "2b448fc833219b93156311ff0081befa8d6f3b43cc235c6117f364aaf531a306",
+  "trace_sha256": "d2026d7ac5b4d672e060702b1652240a638967e4f24c35fd1d423fde220b0488",
+  "cells": {
+    "all": {
+      "CW": 9.252545594917905,
+      "TN": 9.181456598530026,
+      "TC": 20.809230143870593,
+      "DL": 33.82589526066888,
+      "DB": 73.70153358072027,
+      "DC": 91.17793568236759
+    }
+  },
+  "replay": {
+    "count": 500,
+    "bytes": 149000,
+    "sha256": "0f3e1c53c6690bfb4e5b9f2c895081e7309278cd16db8b8deb021f9dc217a38a"
+  },
+  "epochs": [
+    {
+      "group": "G4",
+      "epoch": 0,
+      "current": 369,
+      "replay": 100,
+      "steps": 10,
+      "updates": 10,
+      "loss": 0.9864746451377868,
+      "val": 92.06349206349206
+    },
+    {
+      "group": "G4",
+      "epoch": 1,
+      "current": 369,
+      "replay": 100,
+      "steps": 10,
+      "updates": 10,
+      "loss": 0.7011763900518417,
+      "val": 91.86507936507937
+    },
+    {
+      "group": "G4",
+      "epoch": 2,
+      "current": 369,
+      "replay": 100,
+      "steps": 10,
+      "updates": 10,
+      "loss": 0.6454192847013474,
+      "val": 91.86507936507937
+    },
+    {
+      "group": "G2",
+      "epoch": 0,
+      "current": 106,
+      "replay": 100,
+      "steps": 4,
+      "updates": 4,
+      "loss": 1.746319130063057,
+      "val": 88.63636363636364
+    },
+    {
+      "group": "G2",
+      "epoch": 1,
+      "current": 106,
+      "replay": 100,
+      "steps": 4,
+      "updates": 4,
+      "loss": 1.658693566918373,
+      "val": 89.77272727272727
+    },
+    {
+      "group": "G2",
+      "epoch": 2,
+      "current": 106,
+      "replay": 100,
+      "steps": 4,
+      "updates": 4,
+      "loss": 1.5964378863573074,
+      "val": 89.77272727272727
+    },
+    {
+      "group": "G1",
+      "epoch": 0,
+      "current": 243,
+      "replay": 100,
+      "steps": 8,
+      "updates": 8,
+      "loss": 1.3155735656619072,
+      "val": 92.07317073170732
+    },
+    {
+      "group": "G1",
+      "epoch": 1,
+      "current": 243,
+      "replay": 100,
+      "steps": 8,
+      "updates": 8,
+      "loss": 1.1055759117007256,
+      "val": 92.6829268292683
+    },
+    {
+      "group": "G1",
+      "epoch": 2,
+      "current": 243,
+      "replay": 100,
+      "steps": 8,
+      "updates": 8,
+      "loss": 1.0137934237718582,
+      "val": 92.6829268292683
+    },
+    {
+      "group": "G0",
+      "epoch": 0,
+      "current": 141,
+      "replay": 100,
+      "steps": 4,
+      "updates": 4,
+      "loss": 1.4809971451759338,
+      "val": 90.78947368421053
+    },
+    {
+      "group": "G0",
+      "epoch": 1,
+      "current": 141,
+      "replay": 100,
+      "steps": 4,
+      "updates": 4,
+      "loss": 1.3035506457090378,
+      "val": 91.44736842105263
+    },
+    {
+      "group": "G0",
+      "epoch": 2,
+      "current": 141,
+      "replay": 100,
+      "steps": 4,
+      "updates": 4,
+      "loss": 1.2499413192272186,
+      "val": 91.44736842105263
+    },
+    {
+      "group": "G3",
+      "epoch": 0,
+      "current": 519,
+      "replay": 100,
+      "steps": 14,
+      "updates": 14,
+      "loss": 0.7571429780551365,
+      "val": 92.02586206896551
+    },
+    {
+      "group": "G3",
+      "epoch": 1,
+      "current": 519,
+      "replay": 100,
+      "steps": 14,
+      "updates": 14,
+      "loss": 0.6050390462790217,
+      "val": 92.24137931034483
+    },
+    {
+      "group": "G3",
+      "epoch": 2,
+      "current": 519,
+      "replay": 100,
+      "steps": 14,
+      "updates": 14,
+      "loss": 0.5860314901385989,
+      "val": 92.02586206896551
+    }
+  ],
+  "wall_seconds": 158.98415748169646
+}

@@ -1,0 +1,49 @@
+{
+  "report": {
+    "kind": "sclab3-xattn-o-preflight-v1",
+    "ok": true,
+    "host": "user-G5500-V7",
+    "user": "user",
+    "time_ns": 1796211353569509369,
+    "data_parent": "/data/midori",
+    "parent_dev": 2065,
+    "parent_ino": 32636929,
+    "free_bytes": 79197696000,
+    "idle_l40s": [
+      {
+        "minor": 1,
+        "uuid": "GPU-7576b72d-45ba-6626-5ca6-98d6a1601aef",
+        "used_mib": 17
+      },
+      {
+        "minor": 2,
+        "uuid": "GPU-390c7168-55ac-a06e-e6c4-de73ff48f5bc",
+        "used_mib": 17
+      },
+      {
+        "minor": 3,
+        "uuid": "GPU-001d9561-a1f8-99cb-3d38-f0e4cb0f881b",
+        "used_mib": 17
+      },
+      {
+        "minor": 4,
+        "uuid": "GPU-5c6241e6-eb1d-8527-adff-9e1d72b33ab8",
+        "used_mib": 17
+      },
+      {
+        "minor": 5,
+        "uuid": "GPU-e8f48b34-585f-ac6a-7e14-5cb99caed4cc",
+        "used_mib": 17
+      }
+    ],
+    "driver": "580.178.04",
+    "no_training_or_hold": true
+  },
+  "device": {
+    "minor": 2,
+    "uuid": "GPU-390c7168-55ac-a06e-e6c4-de73ff48f5bc",
+    "used_mib": 17
+  },
+  "accepted_receipt_scope": "task1a_warm_comp-warm6666-20261202T111617Z",
+  "available_ram_bytes": 393325830144
+}

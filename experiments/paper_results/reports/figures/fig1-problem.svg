@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="456" height="332" viewBox="0 0 456 332" role="img" xml:lang="en" aria-labelledby="fig1-problem-title fig1-problem-desc" font-family="'Liberation Serif', serif" font-size="16" fill="#292929" text-anchor="middle">
+  <title id="fig1-problem-title">Training coverage on NExT-QA</title>
+  <desc id="fig1-problem-desc">Each row is a question type in training order. Standard training uses concept groups G0 through G4 for all eight types. In the example compositional split, CW sees all five groups; each of the seven later types holds out G2.</desc>
+  <defs>
+    <rect id="chip" x="0" y="0" width="44" height="24" rx="8" fill="#efefed"/>
+    <g id="tasks" font-weight="bold">
+      <use xlink:href="#chip" y="0"/><text x="22" y="18">CW</text>
+      <use xlink:href="#chip" y="28"/><text x="22" y="46">TN</text>
+      <use xlink:href="#chip" y="56"/><text x="22" y="74">TC</text>
+      <use xlink:href="#chip" y="84"/><text x="22" y="102">DL</text>
+      <use xlink:href="#chip" y="112"/><text x="22" y="130">DB</text>
+      <use xlink:href="#chip" y="140"/><text x="22" y="158">DC</text>
+      <use xlink:href="#chip" y="168"/><text x="22" y="186">DO</text>
+      <use xlink:href="#chip" y="196"/><text x="22" y="214">CH</text>
+    </g>
+    <circle id="learn" r="6" fill="#595959" stroke="#595959" stroke-width="3"/>
+    <circle id="hold" r="6" fill="white" stroke="#595959" stroke-width="3"/>
+    <g id="other-groups">
+      <use xlink:href="#learn" x="0"/><use xlink:href="#learn" x="32"/>
+      <use xlink:href="#learn" x="96"/><use xlink:href="#learn" x="128"/>
+    </g>
+    <g id="all-five"><use xlink:href="#other-groups"/><use xlink:href="#learn" x="64"/></g>
+    <g id="without-g2"><use xlink:href="#other-groups"/><use xlink:href="#hold" x="64"/></g>
+  </defs>
+  <g font-size="20" font-weight="bold"><text x="108" y="23">Standard</text><text x="344" y="23">Compositional: G2 fold</text></g>
+  <use xlink:href="#tasks" x="4" y="64"/>
+  <path d="M52 76 H64 V272 H52" fill="none" stroke="#595959" stroke-width="3"/>
+  <text x="146" y="145">All question types</text>
+  <g transform="translate(80 0)">
+    <text x="0" y="172">G0</text><text x="32" y="172">G1</text><text x="64" y="172">G2</text><text x="96" y="172">G3</text><text x="128" y="172">G4</text>
+    <use xlink:href="#all-five" y="192"/>
+  </g>
+  <use xlink:href="#tasks" x="240" y="64"/>
+  <g transform="translate(308 0)">
+    <rect x="48" y="36" width="32" height="24" rx="6" fill="#1d465c"/>
+    <text x="0" y="54">G0</text><text x="32" y="54">G1</text><text x="64" y="54" fill="white" font-weight="bold">G2</text><text x="96" y="54">G3</text><text x="128" y="54">G4</text>
+    <use xlink:href="#all-five" y="76"/>
+    <use xlink:href="#without-g2" y="104"/><use xlink:href="#without-g2" y="132"/>
+    <use xlink:href="#without-g2" y="160"/><use xlink:href="#without-g2" y="188"/>
+    <use xlink:href="#without-g2" y="216"/><use xlink:href="#without-g2" y="244"/>
+    <use xlink:href="#without-g2" y="272"/>
+  </g>
+  <g text-anchor="start"><use xlink:href="#learn" x="108" y="312"/><text x="124" y="318">Used in training</text><use xlink:href="#hold" x="264" y="312"/><text x="280" y="318">Held out</text></g>
+</svg>
