@@ -1,0 +1,10 @@
+archive	original_artifact_directory
+00-adaptive	artifacts/yonsei-dc1/adaptive-come.knwziSAk
+08-stable	artifacts/yonsei-dc1/ffn-router.CILJipAm
+09-policies	artifacts/yonsei-dc1/ffn-policies.KyDMzL0H
+12-refits	artifacts/yonsei-dc1/ffn-refits.jAbXLYYS
+16-answers	artifacts/yonsei-dc1/ffn-answers.CCEZQ3J5
+19-answer-studies	artifacts/yonsei-dc1/answer-studies.SVv8nxkA
+23-expansion	artifacts/yonsei-dc1/expand-study.liKXThHs
+28-calibration	artifacts/yonsei-dc1/score-calibration.FwK1sFGX
+video-grounding	artifacts/yonsei-dc1/video-grounding.OcwYG6Cc

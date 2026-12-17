@@ -1,5 +1,9 @@
 # Continual VQA with expandable experts
 
+## CoME-LoRA: NExT-QA Stage 0
+
+[실험 결과와 재현 절차](experiments/come_lora_nextqa/README.md): S0-0~30, S0-8R 및 영상 진단 V1–V5. 단일 seed standard validation 탐색이며 아래의 VQAv2 채점 속도 실험과 별개다.
+
 ## Local autoresearch scoring benchmark
 
 `bash autoresearch.sh` measures the median wall-clock milliseconds of seven

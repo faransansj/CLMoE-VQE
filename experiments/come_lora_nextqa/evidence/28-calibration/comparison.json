@@ -1,0 +1,349 @@
+{
+  "metrics": {
+    "S0-18": {
+      "individual": 39.769248557252524,
+      "AP8": 39.67195221534366,
+      "AP7_minus_DB": 35.11433360599401,
+      "max_Forget": 0.09419346972709265,
+      "acquisition": 39.35859645647142,
+      "BWT": 0.35812086728256354
+    },
+    "S0-28": {
+      "individual": 39.769248557252524,
+      "AP8": 39.631967033377514,
+      "AP7_minus_DB": 35.11671136892655,
+      "max_Forget": -0.15381932619612698,
+      "acquisition": 39.27166831768699,
+      "BWT": 0.41176996078916844
+    },
+    "S0-29": {
+      "individual": 39.769248557252524,
+      "AP8": 36.24665486218674,
+      "AP7_minus_DB": 31.990732588147086,
+      "max_Forget": 0.40873089719079025,
+      "acquisition": 36.49446185955318,
+      "BWT": -0.2832079969902172
+    },
+    "S0-30": {
+      "individual": 39.638902916680706,
+      "AP8": 39.39133016997751,
+      "AP7_minus_DB": 34.77827585338313,
+      "max_Forget": 0.14462213010225636,
+      "acquisition": 39.10913994090928,
+      "BWT": 0.3225031189351252
+    }
+  },
+  "S0-28": {
+    "control": "S0-23",
+    "final_top1": {
+      "CW": 1928,
+      "TN": 979,
+      "TC": 516,
+      "CH": 772,
+      "DO": 289,
+      "DC": 203,
+      "DL": 317,
+      "DB": 285
+    },
+    "delta_vs_control": {
+      "AP8": 18.81348467259697,
+      "AP7_minus_DB": 15.737445198187064,
+      "max_Forget": 3.1653007943219342,
+      "acquisition": 21.37436362042796,
+      "BWT": -2.926718797521131
+    }
+  },
+  "S0-29": {
+    "control": "S0-23",
+    "final_top1": {
+      "CW": 1636,
+      "DC": 587,
+      "DL": 458,
+      "TN": 1366,
+      "CH": 533,
+      "DB": 202,
+      "TC": 340,
+      "DO": 167
+    },
+    "delta_vs_control": {
+      "AP8": 15.428172501406195,
+      "AP7_minus_DB": 12.611466417407598,
+      "max_Forget": 3.7278510177088515,
+      "acquisition": 18.59715716229415,
+      "BWT": -3.6216967553005164
+    }
+  },
+  "S0-30": {
+    "control": "S0-25",
+    "final_top1": {
+      "CW": 1920,
+      "TN": 985,
+      "TC": 522,
+      "CH": 751,
+      "DO": 304,
+      "DC": 205,
+      "DL": 318,
+      "DB": 284
+    },
+    "delta_vs_control": {
+      "AP8": 0.46370801093333114,
+      "AP7_minus_DB": 0.25868030304766876,
+      "max_Forget": 0.4551912092926399,
+      "acquisition": 0.9223048246212855,
+      "BWT": -0.5241106442147944
+    },
+    "temporal_mass": {
+      "CW": {
+        "mean": 0.0,
+        "bypass": 1928,
+        "n": 1928
+      },
+      "TN": {
+        "mean": 0.0,
+        "bypass": 895,
+        "n": 895
+      },
+      "TC": {
+        "mean": 0.0,
+        "bypass": 663,
+        "n": 663
+      },
+      "DL": {
+        "mean": 0.0,
+        "bypass": 295,
+        "n": 295
+      },
+      "DB": {
+        "mean": 0.0,
+        "bypass": 277,
+        "n": 277
+      },
+      "DC": {
+        "mean": 0.0,
+        "bypass": 192,
+        "n": 192
+      },
+      "DO": {
+        "mean": 0.0,
+        "bypass": 356,
+        "n": 356
+      },
+      "CH": {
+        "mean": 0.0,
+        "bypass": 683,
+        "n": 683
+      }
+    }
+  },
+  "go": {
+    "S0-28": false,
+    "S0-29": false,
+    "S0-30": false
+  },
+  "delta_vs_S0_18": {
+    "S0-28": {
+      "AP8": -0.03998518196614498,
+      "AP7_minus_DB": 0.00237776293253944,
+      "max_Forget": -0.24801279592321962,
+      "acquisition": -0.08692813878442962,
+      "BWT": 0.053649093506604906,
+      "macro": 0.0,
+      "exact": 0,
+      "full_wups": 0
+    },
+    "S0-29": {
+      "AP8": -3.425297353156921,
+      "AP7_minus_DB": -3.1236010178469265,
+      "max_Forget": 0.3145374274636976,
+      "acquisition": -2.864134596918241,
+      "BWT": -0.6413288642727808,
+      "macro": 0.0,
+      "exact": 0,
+      "full_wups": 0
+    },
+    "S0-30": {
+      "AP8": -0.280622045366151,
+      "AP7_minus_DB": -0.3360577526108841,
+      "max_Forget": 0.050428660375163706,
+      "acquisition": -0.24945651556213733,
+      "BWT": -0.03561774834743836,
+      "macro": -0.13034564057181797,
+      "exact": -7,
+      "full_wups": -16
+    }
+  },
+  "training": {
+    "S0-28": {
+      "slurm_job": "3326725",
+      "optimizer_steps": 0,
+      "router_updates": 0,
+      "by_task": {
+        "CW": {
+          "selection": null,
+          "train_updates": 0,
+          "router_updates": 0
+        },
+        "TN": {
+          "selection": null,
+          "train_updates": 0,
+          "router_updates": 0
+        },
+        "TC": {
+          "selection": null,
+          "train_updates": 0,
+          "router_updates": 0
+        },
+        "DL": {
+          "selection": null,
+          "train_updates": 0,
+          "router_updates": 0
+        },
+        "DB": {
+          "selection": null,
+          "train_updates": 0,
+          "router_updates": 0
+        },
+        "DC": {
+          "selection": null,
+          "train_updates": 0,
+          "router_updates": 0
+        },
+        "DO": {
+          "selection": null,
+          "train_updates": 0,
+          "router_updates": 0
+        },
+        "CH": {
+          "selection": null,
+          "train_updates": 0,
+          "router_updates": 0
+        }
+      },
+      "bank_plus_utility": 34836992,
+      "router_memory_bytes": 5587008,
+      "final_checkpoint": {
+        "file": "stage-07.pt",
+        "sha256": "929e31b61bd9319fcebe71daaf1a5f03915707337166c5107262e1795a5d458e",
+        "bytes": 145599858
+      }
+    },
+    "S0-29": {
+      "slurm_job": "3326726",
+      "optimizer_steps": 0,
+      "router_updates": 0,
+      "by_task": {
+        "CW": {
+          "selection": null,
+          "train_updates": 0,
+          "router_updates": 0
+        },
+        "TN": {
+          "selection": null,
+          "train_updates": 0,
+          "router_updates": 0
+        },
+        "TC": {
+          "selection": null,
+          "train_updates": 0,
+          "router_updates": 0
+        },
+        "DL": {
+          "selection": null,
+          "train_updates": 0,
+          "router_updates": 0
+        },
+        "DB": {
+          "selection": null,
+          "train_updates": 0,
+          "router_updates": 0
+        },
+        "DC": {
+          "selection": null,
+          "train_updates": 0,
+          "router_updates": 0
+        },
+        "DO": {
+          "selection": null,
+          "train_updates": 0,
+          "router_updates": 0
+        },
+        "CH": {
+          "selection": null,
+          "train_updates": 0,
+          "router_updates": 0
+        }
+      },
+      "bank_plus_utility": 34836992,
+      "router_memory_bytes": 5587008,
+      "final_checkpoint": {
+        "file": "stage-07.pt",
+        "sha256": "7727f8b564466514936e8427cf9d669faa55075731d94ef3aa1cf8b564022893",
+        "bytes": 145599858
+      }
+    },
+    "S0-30": {
+      "slurm_job": "3326724",
+      "optimizer_steps": 1449,
+      "router_updates": 0,
+      "by_task": {
+        "CW": {
+          "selection": null,
+          "train_updates": 513,
+          "router_updates": 0
+        },
+        "TN": {
+          "selection": null,
+          "train_updates": 216,
+          "router_updates": 0
+        },
+        "TC": {
+          "selection": null,
+          "train_updates": 186,
+          "router_updates": 0
+        },
+        "DL": {
+          "selection": null,
+          "train_updates": 81,
+          "router_updates": 0
+        },
+        "DB": {
+          "selection": null,
+          "train_updates": 117,
+          "router_updates": 0
+        },
+        "DC": {
+          "selection": null,
+          "train_updates": 60,
+          "router_updates": 0
+        },
+        "DO": {
+          "selection": null,
+          "train_updates": 102,
+          "router_updates": 0
+        },
+        "CH": {
+          "selection": null,
+          "train_updates": 174,
+          "router_updates": 0
+        }
+      },
+      "bank_plus_utility": 36081425,
+      "router_memory_bytes": 5587008,
+      "final_checkpoint": {
+        "file": "stage-07.pt",
+        "sha256": "7b50076cfa5b13800c8a5934b720a0001b31b48e28ace213e9b3a1d6134a4404",
+        "bytes": 150591366
+      }
+    }
+  },
+  "changed_final_answers": {
+    "S0-28": 628,
+    "S0-29": 2895,
+    "S0-30": 2347
+  },
+  "changed_final_top1": {
+    "S0-28": 40,
+    "S0-29": 1483,
+    "S0-30": 0
+  }
+}
