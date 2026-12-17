@@ -22,7 +22,10 @@ def main():
         urllib.request.urlretrieve(URL, temporary)
         temporary.replace(target)
     with target.open("rb") as stream:
-        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        checksum = hashlib.sha256()
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            checksum.update(chunk)
+        digest = checksum.hexdigest()
     expected = "8f5187458d4d47bb87876faf3038d5947eff17475edf52cf47b62e84da0b235f"
     if digest != expected:
         raise ValueError("Official pretrained checkpoint differs from recorded experiment bytes")

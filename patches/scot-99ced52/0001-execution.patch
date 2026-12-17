@@ -1,0 +1,124 @@
+diff --git a/VL-T5/src/vqacl_tv.py b/VL-T5/src/vqacl_tv.py
+index c7ae536..3aa76f9 100644
+--- a/VL-T5/src/vqacl_tv.py
++++ b/VL-T5/src/vqacl_tv.py
+@@ -44,17 +44,7 @@ from trainer_base import TrainerBase
+ #  10 task
+ from Question_type import All_task, Comp_task, show_results_matrix, evaluate_metric, Category_splits, ImgId_cate_map, random_dic
+ 
+-from task_vector_euc import TaskVector, consolidate_layer
+-
+-# Restrict task arithmetic to the hyperbolic tangent-space adapters. Matching
+-# by substring keeps this valid for both plain and DDP (``module.``) state keys.
+-
+-# TASK_VECTOR_LAYER_NAMES = (
+-#     "hyperbolic_prototype.to_tangent.",
+-#     "hyperbolic_prototype.from_tangent.",
+-# )
+-
+-TASK_VECTOR_LAYER_NAMES = None
++from task_vector import TaskVector, consolidate_layer
+ 
+ def cycle(iterable):
+     # iterate with shuffling
+@@ -499,12 +489,6 @@ class Trainer(TrainerBase):
+             initial_model_wt = os.path.join(self.args.output, "initial_weights.pth")   
+             finetuned_ckpt_path = os.path.join(self.args.output, f"{task}_LAST.pth")
+ 
+-            # task_vector = TaskVector(
+-            #     pretrained_checkpoint=initial_model_wt,
+-            #     finetuned_checkpoint=finetuned_ckpt_path,
+-            #     include_key_substrings=TASK_VECTOR_LAYER_NAMES,
+-            # )
+-
+             task_vector = TaskVector(
+                 pretrained_checkpoint=initial_model_wt,
+                 finetuned_checkpoint=finetuned_ckpt_path
+@@ -512,7 +496,7 @@ class Trainer(TrainerBase):
+ 
+             if not task_vector.vector:
+                 raise RuntimeError(
+-                    "No to_tangent/from_tangent parameters matched the task-vector filter"
++                    "No floating-point parameters found in the task vector"
+                 )
+             self.task_vectors.append(task_vector)
+             self.curr_tv = task_vector
+@@ -522,16 +506,6 @@ class Trainer(TrainerBase):
+             # ========= Testing =========
+             self.test(task, task_idx)
+ 
+-        if self.verbose:
+-            try:
+-                model = self.model.module if hasattr(self.model, "module") else self.model
+-                Q_prototype = model.Q_prototype
+-                V_prototype = model.V_prototype
+-                torch.save(Q_prototype, args.output + "/Q_prototype.pt")
+-                torch.save(V_prototype, args.output + "/V_prototype.pt")
+-                print(" ======= Saved the learned prototypes ======= ")
+-            except Exception as e:
+-                print('save prototype error', e)
+ 
+ 
+     def train_step(self, batch, epoch_results, task_idx, each_memory):
+@@ -662,21 +636,16 @@ class Trainer(TrainerBase):
+     def test(self, task, task_idx=None, comp=False):
+         # Test Set
+         os.makedirs(self.args.output, exist_ok=True)
+-        # last_path = os.path.join(self.args.output, task + '_LAST')
+-        # self.load(last_path)
+-
+-        if not self.args.now_train:
+-            self.model.module.Q_prototype = torch.load(self.args.output+'/Q_prototype.pt')
+-            self.model.module.V_prototype = torch.load(self.args.output+'/V_prototype.pt')
+-
+-        #### =============================
+ 
+         initial_model_wt = os.path.join(self.args.output, "initial_weights.pth")
+         current_task_idx = task_idx   
+ 
+         # Apply combined task vector to get new model with adapted weights
+         if not self.args.now_train:                    
+-            final_model = torch.load(f"/home/vis-comp/24m2119/VQACL/VL-T5/snap/vqacl_tv_epoch3/final_model_tv.pth")
++            final_model = torch.load(
++                os.path.join(self.args.output, "final_model_tv.pth"),
++                map_location="cpu",
++            )
+             print("\n *************** Final Model is Loaded ***************\n")
+         else:                                                                             # Test mode in Training
+             if len(self.task_vectors) == 0:
+@@ -768,11 +737,12 @@ class Trainer(TrainerBase):
+         # -------------------------------------------------------------------- #
+ 
+         # Replace self.model with final_model
+-        load_result = self.model.load_state_dict(final_model, strict=False)
++        load_result = self.model.load_state_dict(
++            final_model, strict=not self.args.now_train
++        )
+         if args.now_train:
+             print(
+-                f"\nApplied task arithmetic to {len(final_model)} tangent-adapter "
+-                "tensors; all other model tensors retain their latest trained values."
++                f"\nApplied task arithmetic to {len(final_model)} floating-point tensors."
+             )
+             if load_result.unexpected_keys:
+                 print("\nUnexpected keys:", load_result.unexpected_keys)
+@@ -834,6 +804,10 @@ class Trainer(TrainerBase):
+                 if self.args.distributed:
+                     dist.barrier()
+ 
++        if self.verbose:
++            with open(os.path.join(self.args.output, "results_matrix.json"), "w") as handle:
++                json.dump(self.result_matrix, handle, indent=2, allow_nan=False)
++
+ 
+     def predict(self, loader, dump_path=None):
+         self.model.eval()
+@@ -914,8 +888,6 @@ def main_worker(gpu, args):
+         if trainer.verbose:
+             print('#------------------ result_matrix --------------------#')
+             show_results_matrix(trainer.result_matrix)
+-            path = args.output + 'results_matrix.json'
+-            # save_results_matrix(trainer.result_matrix, path)
+             metric_dict = evaluate_metric(trainer.result_matrix)
+             print('#------  Metric  ------#')
+             print('Incremental avg accuracy:', metric_dict['Incre_avg_acc'])

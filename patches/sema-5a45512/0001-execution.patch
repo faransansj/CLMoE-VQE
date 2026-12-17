@@ -1,0 +1,287 @@
+--- a/backbone/sema_block.py
++++ b/backbone/sema_block.py
+@@ -106,6 +106,10 @@
+         logging.info(f"Adapter {adapter_id} added at block {self.layer_id}")
+ 
+     def forward(self, x):
++        if self.config.get("ft_adapter", False):
++            # Keep the initial functional adapter; never execute RD or expansion.
++            return {"func_out": self.adapters[0].functional(x),
++                    "rd_loss": x.new_zeros(()), "added": False}
+         rd_loss = torch.tensor(0.).to(device)
+ 
+         added = False
+--- a/models/sema.py
++++ b/models/sema.py
+@@ -12,6 +12,8 @@
+ from models.base import BaseLearner
+ from utils.toolkit import tensor2numpy
+ from backbone.sema_block import SEMAModules
++from ours_sema.runtime import BatchTimer, start_stage
++from ours_sema.native_checkpoint import begin_native_evaluation, record_native_evaluation
+ 
+ num_workers = 8
+ 
+@@ -30,6 +32,7 @@
+         self._known_classes = self._total_classes
+ 
+     def incremental_train(self, data_manager):
++        start_stage(self)
+         self._cur_task += 1
+         if self._cur_task == 0:
+             self._network.fc = nn.Linear(768, data_manager.nb_classes)
+@@ -59,6 +62,11 @@
+     def _train(self, train_loader, test_loader):
+         
+         self._network.to(self._device)
++        if self.args.get("ft_adapter", False):
++            self.update_optimizer_and_scheduler(num_epoch=self.args["func_epoch"], lr=self.init_lr)
++            self._init_train(self.args["func_epoch"], train_loader, test_loader,
++                             self.optimizer, self.scheduler, phase="func")
++            return
+         
+         if self._cur_task == 0:
+             # show total parameters and trainable parameters
+@@ -121,12 +129,16 @@
+             return added
+ 
+     def _init_train(self, total_epoch, train_loader, test_loader, optimizer, scheduler, phase='func'):
++        self._training_parameter_counts.setdefault(phase, []).append(
++            sum(p.numel() for group in optimizer.param_groups for p in group["params"]))
++        timer = self._train_timers.setdefault(phase, BatchTimer(self._device))
+         prog_bar = tqdm(range(total_epoch))
+         for _, epoch in enumerate(prog_bar):
+             self._network.train()
+             losses = 0.0
+             correct, total = 0, 0
+             for i, (_, inputs, targets) in enumerate(train_loader):
++                started = timer.start()
+                 inputs, targets = inputs.to(self._device), targets.to(self._device)
+                 outcome = self._network(inputs)
+ 
+@@ -144,6 +156,7 @@
+                 optimizer.zero_grad()
+                 loss.backward()
+                 optimizer.step()
++                timer.stop(started, len(inputs))
+                 losses += loss.item()
+ 
+                 _, preds = torch.max(logits, dim=1)
+@@ -169,22 +182,32 @@
+ 
+     def _eval_cnn(self, loader):
+         self._network.eval()
++        begin_native_evaluation(self)
++        self._inference_timer = timer = BatchTimer(self._device)
+         y_pred, y_true = [], []
+-        for _, (_, inputs, targets) in enumerate(loader):
++        ordered_indices = []
++        for _, (indices, inputs, targets) in enumerate(loader):
++            started = timer.start()
+             inputs = inputs.to(self._device)
+             with torch.no_grad():
+                 outcome = self._network(inputs)
+                 logits = outcome["logits"]
+                 outputs = logits[:, :self._total_classes]
+             predicts = torch.topk(
+-                outputs, k=self.topk, dim=1, largest=True, sorted=True
++                outputs, k=min(self.topk, self._total_classes), dim=1, largest=True, sorted=True
+             )[
+                 1
+             ]  # [bs, topk]
++            if predicts.shape[1] < self.topk:
++                predicts = F.pad(predicts, (0, self.topk - predicts.shape[1]), value=-1)
++            timer.stop(started, len(inputs))
+             y_pred.append(predicts.cpu().numpy())
+             y_true.append(targets.cpu().numpy())
++            ordered_indices.append(indices.numpy())
+ 
+-        return np.concatenate(y_pred), np.concatenate(y_true)  # [N, topk]
++        predictions, targets = np.concatenate(y_pred), np.concatenate(y_true)
++        record_native_evaluation(self, np.concatenate(ordered_indices), predictions, targets)
++        return predictions, targets  # [N, topk]
+     
+     def _compute_accuracy(self, model, loader):
+         model.eval()
+--- a/trainer.py
++++ b/trainer.py
+@@ -7,6 +7,8 @@
+ from utils.toolkit import count_parameters
+ import os
+ import numpy as np
++from pathlib import Path
++from ours_sema.runtime import write_stage_metrics
+ 
+ 
+ def train(args):
+@@ -43,8 +45,15 @@
+             logging.FileHandler(filename=logfilename + ".log"),
+             logging.StreamHandler(sys.stdout),
+         ],
++        force=True,
+     )
+ 
++    run_dir = Path(args.get("run_dir", logfilename + ".run"))
++    run_dir.mkdir(parents=True, exist_ok=True)
++    if (run_dir / "stage_metrics.jsonl").exists():
++        raise FileExistsError("Refusing to mix stages with an existing run: " + str(run_dir))
++    args["run_dir"] = str(run_dir)
++
+     _set_random(args["seed"])
+     _set_device(args)
+     print_args(args)
+@@ -65,7 +74,11 @@
+     cnn_curve, nme_curve = {"top1": [], "top5": []}, {"top1": [], "top5": []}
+     cnn_matrix, nme_matrix = [], []
+ 
+-    for task in range(data_manager.nb_tasks):
++    max_tasks = args.get("max_tasks")
++    if max_tasks is not None and (type(max_tasks) is not int or not 1 <= max_tasks <= data_manager.nb_tasks):
++        raise ValueError("max_tasks must be a positive task count, or omitted for full runs")
++    stage_history = []
++    for task in range(data_manager.nb_tasks if max_tasks is None else max_tasks):
+         logging.info("All params: {}".format(count_parameters(model._network)))
+         logging.info(
+             "Trainable params: {}".format(count_parameters(model._network, True))
+@@ -73,6 +86,7 @@
+         model.incremental_train(data_manager)
+         cnn_accy, nme_accy = model.eval_task()
+         model.after_task()
++        write_stage_metrics(run_dir, task, cnn_accy, nme_accy, stage_history, model)
+ 
+         if nme_accy is not None:
+             logging.info("CNN: {}".format(cnn_accy["grouped"]))
+--- a/utils/data.py
++++ b/utils/data.py
+@@ -1,7 +1,10 @@
++import os
+ import numpy as np
+ from torchvision import datasets, transforms
+ from utils.toolkit import split_images_labels
+ 
++DATA_ROOT = os.environ["SEMA_DATA_ROOT"]
++
+ 
+ class iData(object):
+     train_trsf = []
+@@ -28,8 +31,8 @@
+     class_order = np.arange(10).tolist()
+ 
+     def download_data(self):
+-        train_dataset = datasets.cifar.CIFAR10("/data/Datasets", train=True, download=True)
+-        test_dataset = datasets.cifar.CIFAR10("/data/Datasets", train=False, download=True)
++        train_dataset = datasets.cifar.CIFAR10(DATA_ROOT, train=True, download=False)
++        test_dataset = datasets.cifar.CIFAR10(DATA_ROOT, train=False, download=False)
+         self.train_data, self.train_targets = train_dataset.data, np.array(
+             train_dataset.targets
+         )
+@@ -56,8 +59,8 @@
+     class_order = np.arange(100).tolist()
+ 
+     def download_data(self):
+-        train_dataset = datasets.cifar.CIFAR100("/data/Datasets", train=True, download=True)
+-        test_dataset = datasets.cifar.CIFAR100("/data/Datasets", train=False, download=True)
++        train_dataset = datasets.cifar.CIFAR100(DATA_ROOT, train=True, download=False)
++        test_dataset = datasets.cifar.CIFAR100(DATA_ROOT, train=False, download=False)
+         self.train_data, self.train_targets = train_dataset.data, np.array(
+             train_dataset.targets
+         )
+@@ -137,8 +140,8 @@
+         self.class_order = np.arange(100).tolist()
+ 
+     def download_data(self):
+-        train_dataset = datasets.cifar.CIFAR100("/data/Datasets", train=True, download=True)
+-        test_dataset = datasets.cifar.CIFAR100("/data/Datasets", train=False, download=True)
++        train_dataset = datasets.cifar.CIFAR100(DATA_ROOT, train=True, download=False)
++        test_dataset = datasets.cifar.CIFAR100(DATA_ROOT, train=False, download=False)
+         self.train_data, self.train_targets = train_dataset.data, np.array(
+             train_dataset.targets
+         )
+@@ -225,8 +228,8 @@
+ 
+     def download_data(self):
+         # assert 0, "You should specify the folder of your dataset"
+-        train_dir = "/data/Datasets/imagenet-r/train/"
+-        test_dir = "/data/Datasets/imagenet-r/test/"
++        train_dir = os.path.join(DATA_ROOT, "imagenet-r", "train")
++        test_dir = os.path.join(DATA_ROOT, "imagenet-r", "test")
+ 
+         train_dset = datasets.ImageFolder(train_dir)
+         test_dset = datasets.ImageFolder(test_dir)
+@@ -246,8 +249,8 @@
+ 
+     def download_data(self):
+         # assert 0, "You should specify the folder of your dataset"
+-        train_dir = "/data/Datasets/imagenet-a/train/"
+-        test_dir = "/data/Datasets/imagenet-a/test/"
++        train_dir = os.path.join(DATA_ROOT, "imagenet-a", "train")
++        test_dir = os.path.join(DATA_ROOT, "imagenet-a", "test")
+ 
+         train_dset = datasets.ImageFolder(train_dir)
+         test_dset = datasets.ImageFolder(test_dir)
+@@ -268,8 +271,8 @@
+ 
+     def download_data(self):
+         # assert 0, "You should specify the folder of your dataset"
+-        train_dir = "/data/Datasets/cub/train/"
+-        test_dir = "/data/Datasets/cub/test/"
++        train_dir = os.path.join(DATA_ROOT, "cub", "train")
++        test_dir = os.path.join(DATA_ROOT, "cub", "test")
+ 
+         train_dset = datasets.ImageFolder(train_dir)
+         test_dset = datasets.ImageFolder(test_dir)
+@@ -289,8 +292,8 @@
+ 
+     def download_data(self):
+         # assert 0, "You should specify the folder of your dataset"
+-        train_dir = "/data/Datasets/objectnet/train/"
+-        test_dir = "/data/Datasets/objectnet/test/"
++        train_dir = os.path.join(DATA_ROOT, "objectnet", "train")
++        test_dir = os.path.join(DATA_ROOT, "objectnet", "test")
+ 
+         train_dset = datasets.ImageFolder(train_dir)
+         test_dset = datasets.ImageFolder(test_dir)
+@@ -310,8 +313,8 @@
+ 
+     def download_data(self):
+         # assert 0, "You should specify the folder of your dataset"
+-        train_dir = "/data/Datasets/omnibenchmark/train/"
+-        test_dir = "/data/Datasets/omnibenchmark/test/"
++        train_dir = os.path.join(DATA_ROOT, "omnibenchmark", "train")
++        test_dir = os.path.join(DATA_ROOT, "omnibenchmark", "test")
+ 
+         train_dset = datasets.ImageFolder(train_dir)
+         test_dset = datasets.ImageFolder(test_dir)
+@@ -332,8 +335,8 @@
+ 
+     def download_data(self):
+         # assert 0, "You should specify the folder of your dataset"
+-        train_dir = "/data/Datasets/vtab/train/"
+-        test_dir = "/data/Datasets/vtab/test/"
++        train_dir = os.path.join(DATA_ROOT, "vtab", "train")
++        test_dir = os.path.join(DATA_ROOT, "vtab", "test")
+ 
+         train_dset = datasets.ImageFolder(train_dir)
+         test_dset = datasets.ImageFolder(test_dir)
+--- a/utils/factory.py
++++ b/utils/factory.py
+@@ -30,6 +30,8 @@
+         from models.memo import Learner
+     elif name == "sema":
+         from models.sema import Learner
++    elif name == "ours":
++        from ours_sema.learner import Learner
+     else:
+         assert 0
+     return Learner(args)
+\ No newline at end of file
+--- a/utils/inc_net.py
++++ b/utils/inc_net.py
+@@ -85,6 +85,7 @@
+                 adapt_end_layer=args["adapt_end_layer"],
+                 rd_dim=args["rd_dim"],
+                 buffer_size=args["buffer_size"],
++                ft_adapter=args.get("ft_adapter", False),
+             )
+             if name == "pretrained_vit_b16_224_adapter":
+                 model = vit_sema.vit_base_patch16_224_sema(num_classes=0,

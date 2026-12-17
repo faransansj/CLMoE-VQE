@@ -1,0 +1,270 @@
+{
+  "observed_at": "2026-11-23T16:45:22.748255+00:00",
+  "campaign": "paper-baselines-20261123.Jp3xMl",
+  "jobs": [
+    {
+      "method": "Vanilla",
+      "dataset": "vqav2",
+      "fold": null,
+      "job": "2857412",
+      "state": "COMPLETED",
+      "evidence": "logs/efficiency_allocation_observer_20261123T111958Z.jsonl",
+      "raw_certified": true,
+      "stages_with_receipts": 10,
+      "queue": null
+    },
+    {
+      "method": "Vanilla",
+      "dataset": "nextqa",
+      "fold": null,
+      "job": "2857413",
+      "state": "COMPLETED",
+      "evidence": "logs/baseline_archive/paper-baselines-20261123.Jp3xMl/runs/Vanilla-nextqa-std/complete.json",
+      "raw_certified": true,
+      "stages_with_receipts": 8,
+      "queue": null
+    },
+    {
+      "method": "ER",
+      "dataset": "vqav2",
+      "fold": null,
+      "job": "2857414",
+      "state": "COMPLETED",
+      "evidence": "logs/efficiency_allocation_observer_20261123T111958Z.jsonl",
+      "raw_certified": true,
+      "stages_with_receipts": 10,
+      "queue": null
+    },
+    {
+      "method": "ER",
+      "dataset": "nextqa",
+      "fold": null,
+      "job": "2857415",
+      "state": "COMPLETED",
+      "evidence": "logs/baseline_archive/paper-baselines-20261123.Jp3xMl/runs/ER-nextqa-std/complete.json",
+      "raw_certified": true,
+      "stages_with_receipts": 8,
+      "queue": null
+    },
+    {
+      "method": "Vanilla",
+      "dataset": "vqav2",
+      "fold": "G1",
+      "job": "2857416",
+      "state": "COMPLETED",
+      "evidence": "logs/efficiency_allocation_observer_20261123T111958Z.jsonl",
+      "raw_certified": true,
+      "stages_with_receipts": 10,
+      "queue": null
+    },
+    {
+      "method": "Vanilla",
+      "dataset": "nextqa",
+      "fold": "G0",
+      "job": "2857417",
+      "state": "COMPLETED",
+      "evidence": "logs/efficiency_allocation_observer_20261123T111241Z.jsonl",
+      "raw_certified": true,
+      "stages_with_receipts": 8,
+      "queue": null
+    },
+    {
+      "method": "ER",
+      "dataset": "vqav2",
+      "fold": "G1",
+      "job": "2857418",
+      "state": "COMPLETED",
+      "evidence": "logs/efficiency_allocation_observer_20261123T111958Z.jsonl",
+      "raw_certified": true,
+      "stages_with_receipts": 10,
+      "queue": null
+    },
+    {
+      "method": "ER",
+      "dataset": "nextqa",
+      "fold": "G0",
+      "job": "2857419",
+      "state": "COMPLETED",
+      "evidence": "logs/efficiency_allocation_observer_20261123T111958Z.jsonl",
+      "raw_certified": true,
+      "stages_with_receipts": 8,
+      "queue": null
+    },
+    {
+      "method": "Vanilla",
+      "dataset": "vqav2",
+      "fold": "G2",
+      "job": "2857420",
+      "state": "COMPLETED",
+      "evidence": "logs/efficiency_allocation_observer_20261123T111958Z.jsonl",
+      "raw_certified": true,
+      "stages_with_receipts": 10,
+      "queue": null
+    },
+    {
+      "method": "Vanilla",
+      "dataset": "nextqa",
+      "fold": "G1",
+      "job": "2857421",
+      "state": "COMPLETED",
+      "evidence": "logs/efficiency_allocation_observer_20261123T111241Z.jsonl",
+      "raw_certified": true,
+      "stages_with_receipts": 8,
+      "queue": null
+    },
+    {
+      "method": "ER",
+      "dataset": "vqav2",
+      "fold": "G2",
+      "job": "2857422",
+      "state": "COMPLETED",
+      "evidence": "logs/efficiency_allocation_observer_20261123T111958Z.jsonl",
+      "raw_certified": true,
+      "stages_with_receipts": 10,
+      "queue": null
+    },
+    {
+      "method": "ER",
+      "dataset": "nextqa",
+      "fold": "G1",
+      "job": "2857423",
+      "state": "COMPLETED",
+      "evidence": "logs/efficiency_allocation_observer_20261123T111241Z.jsonl",
+      "raw_certified": true,
+      "stages_with_receipts": 8,
+      "queue": null
+    },
+    {
+      "method": "Vanilla",
+      "dataset": "vqav2",
+      "fold": "G3",
+      "job": "2857424",
+      "state": "COMPLETED",
+      "evidence": "logs/efficiency_allocation_observer_20261123T111958Z.jsonl",
+      "raw_certified": true,
+      "stages_with_receipts": 10,
+      "queue": null
+    },
+    {
+      "method": "Vanilla",
+      "dataset": "nextqa",
+      "fold": "G2",
+      "job": "2857425",
+      "state": "COMPLETED",
+      "evidence": "logs/efficiency_allocation_observer_20261123T111958Z.jsonl",
+      "raw_certified": true,
+      "stages_with_receipts": 8,
+      "queue": null
+    },
+    {
+      "method": "ER",
+      "dataset": "vqav2",
+      "fold": "G3",
+      "job": "2857426",
+      "state": "COMPLETED",
+      "evidence": "logs/efficiency_allocation_observer_20261123T111958Z.jsonl",
+      "raw_certified": true,
+      "stages_with_receipts": 10,
+      "queue": null
+    },
+    {
+      "method": "ER",
+      "dataset": "nextqa",
+      "fold": "G2",
+      "job": "2857427",
+      "state": "COMPLETED",
+      "evidence": "logs/efficiency_allocation_observer_20261123T111958Z.jsonl",
+      "raw_certified": true,
+      "stages_with_receipts": 8,
+      "queue": null
+    },
+    {
+      "method": "Vanilla",
+      "dataset": "vqav2",
+      "fold": "G4",
+      "job": "2857428",
+      "state": "COMPLETED",
+      "evidence": "logs/efficiency_allocation_observer_20261123T111958Z.jsonl",
+      "raw_certified": true,
+      "stages_with_receipts": 10,
+      "queue": null
+    },
+    {
+      "method": "Vanilla",
+      "dataset": "nextqa",
+      "fold": "G3",
+      "job": "2857429",
+      "state": "COMPLETED",
+      "evidence": "logs/efficiency_allocation_observer_20261123T111958Z.jsonl",
+      "raw_certified": true,
+      "stages_with_receipts": 8,
+      "queue": null
+    },
+    {
+      "method": "ER",
+      "dataset": "vqav2",
+      "fold": "G4",
+      "job": "2857430",
+      "state": "COMPLETED",
+      "evidence": "logs/efficiency_allocation_observer_20261123T111958Z.jsonl",
+      "raw_certified": true,
+      "stages_with_receipts": 10,
+      "queue": null
+    },
+    {
+      "method": "ER",
+      "dataset": "nextqa",
+      "fold": "G3",
+      "job": "2857431",
+      "state": "COMPLETED",
+      "evidence": "logs/efficiency_allocation_observer_20261123T111958Z.jsonl",
+      "raw_certified": true,
+      "stages_with_receipts": 8,
+      "queue": null
+    },
+    {
+      "method": "Vanilla",
+      "dataset": "vqav2",
+      "fold": "G5",
+      "job": "2857432",
+      "state": "COMPLETED",
+      "evidence": "logs/efficiency_allocation_observer_20261123T111958Z.jsonl",
+      "raw_certified": true,
+      "stages_with_receipts": 10,
+      "queue": null
+    },
+    {
+      "method": "Vanilla",
+      "dataset": "nextqa",
+      "fold": "G4",
+      "job": "2857433",
+      "state": "COMPLETED",
+      "evidence": "logs/efficiency_allocation_observer_20261123T111958Z.jsonl",
+      "raw_certified": true,
+      "stages_with_receipts": 8,
+      "queue": null
+    },
+    {
+      "method": "ER",
+      "dataset": "vqav2",
+      "fold": "G5",
+      "job": "2857434",
+      "state": "COMPLETED",
+      "evidence": "logs/efficiency_allocation_observer_20261123T111958Z.jsonl",
+      "raw_certified": true,
+      "stages_with_receipts": 10,
+      "queue": null
+    },
+    {
+      "method": "ER",
+      "dataset": "nextqa",
+      "fold": "G4",
+      "job": "2857435",
+      "state": "COMPLETED",
+      "evidence": "logs/efficiency_allocation_observer_20261123T111958Z.jsonl",
+      "raw_certified": true,
+      "stages_with_receipts": 8,
+      "queue": null
+    }
+  ]
+}

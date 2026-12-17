@@ -1,0 +1,80 @@
+diff --git a/scripts/yonsei_dc1/ours/ours_protocol.py b/scripts/yonsei_dc1/ours/ours_protocol.py
+index 9be08aa..1349a30 100644
+--- a/scripts/yonsei_dc1/ours/ours_protocol.py
++++ b/scripts/yonsei_dc1/ours/ours_protocol.py
+@@ -10,7 +10,12 @@ from scot_protocol import (PROTOCOLS, authenticate_readiness as authenticate_sco
+                            matrix_metrics, native_flags, profile, selected_ids)
+ 
+ 
+-def ours_config(ready, protocol, fold, scope, lr=1e-4, mode="expand", eval_split="both"):
++def ours_config(ready, protocol, fold, scope, lr=1e-4, mode="expand", eval_split="both",
++                task_order="native"):
++    require(task_order in ("native", "reverse"), "Unknown task order")
++    if task_order == "reverse":
++        require(fold is None and scope == "full" and mode == "expand" and protocol.endswith("-standard"),
++                "Reverse order is approved for full standard expand runs only")
+     require(mode in ("expand", "no_expansion"), "Unknown ours mode")
+     require(eval_split in ("test", "val", "both"), "Unknown evaluation split")
+     require(lr in (1e-4, 3e-4, 1e-3), "Unapproved learning rate")
+@@ -21,6 +26,9 @@ def ours_config(ready, protocol, fold, scope, lr=1e-4, mode="expand", eval_split
+                   module=("vqacl_comp_ours" if config["has_composition"] else "vqacl_ours")
+                   if config["dataset"] == "vqav2" else "nextqa_ours",
+                   router_memory=500 if config["dataset"] == "vqav2" else 62)
++    if task_order == "reverse":
++        config["tasks"] = list(reversed(config["tasks"]))
++        config["task_order"] = "reverse"
+     return config
+ 
+ 
+@@ -30,6 +38,8 @@ def ours_flags(config, snap):
+     flags += ["--ours_mode", config["mode"], "--ours_router_memory", str(config["router_memory"]),
+               "--ours_eval_split", config["eval_split"], "--ours_rank", "8", "--ours_alpha", "16"]
+     require("--memory" not in flags, "Replay is forbidden for ours")
++    if config.get("task_order") == "reverse":
++        flags += ["--ours_task_order", "reverse"]
+     return flags
+ 
+ 
+diff --git a/scripts/yonsei_dc1/ours/reload_ours_vlt5.py b/scripts/yonsei_dc1/ours/reload_ours_vlt5.py
+index b9eaecf..c694c8a 100755
+--- a/scripts/yonsei_dc1/ours/reload_ours_vlt5.py
++++ b/scripts/yonsei_dc1/ours/reload_ours_vlt5.py
+@@ -31,7 +31,9 @@ def build_evaluator(ready, provenance, output):
+     if not dist.is_initialized():
+         dist.init_process_group(backend="nccl")
+     entry = importlib.import_module(provenance["profile"]["module"])
+-    return entry.build_trainer(args, ours_args, train=False)
++    trainer = entry.build_trainer(args, ours_args, train=False)
++    require(list(trainer.task_list) == provenance["profile"]["tasks"], "Reconstructed task order differs")
++    return trainer
+ 
+ 
+ def check_coverage(result, ready, config, tasks, subset="all"):
+diff --git a/scripts/yonsei_dc1/ours/run_ours_vlt5.py b/scripts/yonsei_dc1/ours/run_ours_vlt5.py
+index ef8e5ee..4a09639 100755
+--- a/scripts/yonsei_dc1/ours/run_ours_vlt5.py
++++ b/scripts/yonsei_dc1/ours/run_ours_vlt5.py
+@@ -83,13 +83,14 @@ def main():
+     parser.add_argument("--lr", type=float, default=1e-4)
+     parser.add_argument("--mode", choices=("expand", "no_expansion"), default="expand")
+     parser.add_argument("--eval-split", choices=("test", "val", "both"), default="both")
++    parser.add_argument("--task-order", choices=("native", "reverse"), default="native")
+     parser.add_argument("--output", type=Path, required=True)
+     options = parser.parse_args()
+     from run_scot_initialization_control import require_worker
+     require_worker()
+     ready = authenticate_readiness(options.readiness)
+     config = ours_config(ready, options.protocol, options.fold, options.scope,
+-                         options.lr, options.mode, options.eval_split)
++                         options.lr, options.mode, options.eval_split, task_order=options.task_order)
+     output = options.output.resolve()
+     output.mkdir(parents=True, exist_ok=False)
+     snap = output / "snap"
+@@ -127,6 +128,7 @@ def main():
+ 
+         def build_observed(*args, **kwargs):
+             trainer = build(*args, **kwargs)
++            require(list(trainer.task_list) == config["tasks"], "Trainer task order differs from profile")
+             trainer_holder["trainer"] = trainer
+             model = trainer.model.module if hasattr(trainer.model, "module") else trainer.model
+             step = model.train_step

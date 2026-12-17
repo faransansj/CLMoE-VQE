@@ -40,11 +40,13 @@ class FeatureRouter:
             return features[:, 768:].float()
         return features.float()
 
-    def observe(self, features, expert, num_experts):
+    def observe(self, features, expert, num_experts, *, seed=None):
+        """Store a task sample; an explicit seed isolates sampling from task order."""
         if not 0 <= expert < num_experts or len(features) == 0:
             raise ValueError("Invalid training expert or empty feature set")
         self._features(features)
-        generator = torch.Generator().manual_seed(self.seed + 1009 * len(self.memory))
+        sampling_seed = self.seed + 1009 * len(self.memory) if seed is None else seed
+        generator = torch.Generator().manual_seed(sampling_seed)
         indices = torch.randperm(len(features), generator=generator)[:self.memory_per_task]
         self.memory.append((features.detach().cpu()[indices].clone(), expert))
         self.fit(num_experts, features.device)

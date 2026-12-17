@@ -1,0 +1,720 @@
+diff --git a/VL-T5/nextqa/nextqa_data.py b/VL-T5/nextqa/nextqa_data.py
+index 4805c8b..8d8274a 100644
+--- a/VL-T5/nextqa/nextqa_data.py
++++ b/VL-T5/nextqa/nextqa_data.py
+@@ -26,7 +26,9 @@ from Question_type_nextqa import All_Q
+ 
+ # from pywsd.utils import lemmatize_sentence
+ import nltk
+-nltk.data.path.append("/home/vis-comp/24m2119/VQACL/VL-T5/nextqa/nltk_data")
++NEXTQA_ROOT = Path(__file__).resolve().parents[2] / "datasets" / "nextqa"
++NLTK_ROOT = Path(__file__).resolve().parent / "nltk_data"
++nltk.data.path.append(str(NLTK_ROOT))
+ 
+ from nltk.tokenize import word_tokenize
+ from nltk.corpus import wordnet
+@@ -121,7 +123,7 @@ def load_file(file_name):
+     return annos
+ 
+ #use stopwords tailored for NExT-QA
+-stopwords = load_file('/home/vis-comp/24m2119/VQACL/VL-T5/nextqa/stopwords.txt')
++stopwords = load_file(Path(__file__).resolve().parent / "stopwords.txt")
+ 
+ 
+ class VQAFineTuneDataset(Dataset):
+@@ -146,17 +148,20 @@ class VQAFineTuneDataset(Dataset):
+             if self.args.use_vision:
+                 self.tokenizer = VLT5TokenizerFast.from_pretrained(
+                     args.backbone,
++                    local_files_only=True,
+                     max_length=self.args.max_text_length,
+                     do_lower_case=self.args.do_lower_case)
+             else:
+                 self.tokenizer = T5TokenizerFast.from_pretrained(
+                     args.backbone,
++                    local_files_only=True,
+                     max_length=self.args.max_text_length,
+                     do_lower_case=self.args.do_lower_case)
+ 
+         elif 'bart' in self.args.backbone:
+             self.tokenizer = BartTokenizer.from_pretrained(
+                 args.backbone,
++                local_files_only=True,
+                 # max_length=self.args.max_text_length,
+                 do_lower_case=self.args.do_lower_case)
+ 
+@@ -167,8 +172,7 @@ class VQAFineTuneDataset(Dataset):
+                 num_added_toks = self.tokenizer.add_special_tokens(special_tokens_dict)
+ 
+ 
+-        # sample_list_file = os.path.join('/data/zhangxi/nextqa/Partition_Q_v2', '{}_{}.csv'.format(mode, task))
+-        sample_list_file = os.path.join('/home/vis-comp/24m2119/VQACL/datasets/nextqa/Partition_Q', '{}_{}.csv'.format(mode, task))
++        sample_list_file = NEXTQA_ROOT / "Partition_Q" / '{}_{}.csv'.format(mode, task)
+         all_data = load_file(sample_list_file)
+ 
+         cate_data = []
+@@ -196,8 +200,7 @@ class VQAFineTuneDataset(Dataset):
+ 
+         self.frame_feats = {}
+         self.mot_feats = {}
+-        # vid_feat_file = os.path.join('/data/zhangxi/nextqa', 'vid_feat/app_mot_{}.h5'.format(mode))
+-        vid_feat_file = os.path.join('/home/vis-comp/24m2119/VQACL/datasets/nextqa', 'vid_feat/app_mot_{}.h5'.format(mode))
++        vid_feat_file = NEXTQA_ROOT / 'vid_feat/app_mot_{}.h5'.format(mode)
+         with h5py.File(vid_feat_file, 'r') as fp:
+             vids = fp['ids']
+             feats = fp['feat']
+@@ -413,17 +416,20 @@ class VQAFineTuneDataset_memory(Dataset):
+             if self.args.use_vision:
+                 self.tokenizer = VLT5TokenizerFast.from_pretrained(
+                     args.backbone,
++                    local_files_only=True,
+                     max_length=self.args.max_text_length,
+                     do_lower_case=self.args.do_lower_case)
+             else:
+                 self.tokenizer = T5TokenizerFast.from_pretrained(
+                     args.backbone,
++                    local_files_only=True,
+                     max_length=self.args.max_text_length,
+                     do_lower_case=self.args.do_lower_case)
+ 
+         elif 'bart' in self.args.backbone:
+             self.tokenizer = BartTokenizer.from_pretrained(
+                 args.backbone,
++                local_files_only=True,
+                 # max_length=self.args.max_text_length,
+                 do_lower_case=self.args.do_lower_case)
+ 
+@@ -456,8 +462,7 @@ class VQAFineTuneDataset_memory(Dataset):
+ 
+         self.frame_feats = {}
+         self.mot_feats = {}
+-        # vid_feat_file = os.path.join('/data/zhangxi/nextqa', 'vid_feat/app_mot_{}.h5'.format(mode))
+-        vid_feat_file = os.path.join('/home/vis-comp/24m2119/VQACL/datasets/nextqa', 'vid_feat/app_mot_{}.h5'.format(mode))
++        vid_feat_file = NEXTQA_ROOT / 'vid_feat/app_mot_{}.h5'.format(mode)
+         with h5py.File(vid_feat_file, 'r') as fp:
+             vids = fp['ids']
+             feats = fp['feat']
+@@ -886,11 +891,9 @@ class VQADataset:
+         self.name = splits
+         self.splits = splits.split(',')
+ 
+-        # sample_list_file = os.path.join('/data/zhangxi/nextqa', 'train.csv')
+-        sample_list_file = os.path.join('/home/vis-comp/24m2119/VQACL/datasets/nextqa', 'train.csv')
++        sample_list_file = NEXTQA_ROOT / 'train.csv'
+         train2014_data = load_file(sample_list_file)
+-        # sample_list_file = os.path.join('/data/zhangxi/nextqa', 'val.csv')
+-        sample_list_file = os.path.join('/home/vis-comp/24m2119/VQACL/datasets/nextqa', 'val.csv')
++        sample_list_file = NEXTQA_ROOT / 'val.csv'
+         val2014_data = load_file(sample_list_file)
+         train2014_id2datum = {}
+         for i in range(len(train2014_data)):
+@@ -909,8 +912,7 @@ class VQADataset:
+ 
+         self.data = []
+         for split in self.splits:
+-            # sample_list = load_file(os.path.join('/data/zhangxi/nextqa', split+'.csv'))
+-            sample_list = load_file(os.path.join('/home/vis-comp/24m2119/VQACL/datasets/nextqa', split+'.csv'))
++            sample_list = load_file(NEXTQA_ROOT / (split + '.csv'))
+             for i in range(len(sample_list)):
+                 self.data.append(sample_list.loc[i])
+ 
+@@ -1044,7 +1046,7 @@ class VQAEvaluator:
+         self.evalQA       = {}
+         self.evalQuesType = {}
+         self.evalAnsType  = {}
+-        self.add_ref = load_file('/home/vis-comp/24m2119/VQACL/datasets/nextqa/add_reference_answer_test.json')
++        self.add_ref = load_file(NEXTQA_ROOT / 'add_reference_answer_test.json')
+ 
+         # accQA = []
+         accQuesType = {}
+diff --git a/VL-T5/nextqa/nextqa_tv.py b/VL-T5/nextqa/nextqa_tv.py
+index 89a55ff..65c0406 100644
+--- a/VL-T5/nextqa/nextqa_tv.py
++++ b/VL-T5/nextqa/nextqa_tv.py
+@@ -22,10 +22,11 @@ from task_vector import TaskVector, consolidate_layer
+ from param import parse_args
+ from Question_type_nextqa import All_Q
+ from Question_type_nextqa import All_V as Category_splits
+-from Question_type_nextqa import show_results_matrix, evaluate_metric, random_dic, save_results_matrix # plot_result
++import json
++from Question_type_nextqa import show_results_matrix, evaluate_metric, random_dic
+ 
+ 
+-from nextqa_data import get_loader, get_loader_test, load_file, VQADataset, get_loader_memory
++from nextqa_data import NEXTQA_ROOT, get_loader, get_loader_test, load_file, VQADataset, get_loader_memory
+ from utils import load_state_dict, LossMeter, set_global_logging_level
+ import dist_utils
+ # import wandb
+@@ -72,6 +73,8 @@ def rename_keys(state_dict, old_prefix, new_prefix):
+ 
+ class Trainer(TrainerBase):
+     def __init__(self, args, All_Q, train_loader=None, val_loader=None, test_loader=None, train=True):
++        if not os.path.isabs(args.backbone):
++            args.backbone = str(Path(__file__).resolve().parents[2] / args.backbone)
+         super().__init__(
+             args,
+             train_loader=train_loader,
+@@ -79,6 +82,9 @@ class Trainer(TrainerBase):
+             test_loader=test_loader,
+             train=train)
+ 
++        if train and self.args.fp16 and _use_native_amp:
++            self.scaler = torch.cuda.amp.GradScaler()
++
+         if not self.verbose:
+             set_global_logging_level(logging.ERROR, ["transformers"])
+ 
+@@ -115,11 +121,11 @@ class Trainer(TrainerBase):
+ 
+         # Load Checkpoint
+         self.start_epoch = None
+-        if args.load is not None:
++        if train and args.load is not None:
+             ckpt_path = args.load + '.pth'
+             self.load_checkpoint(ckpt_path)
+ 
+-        if self.args.from_scratch:
++        if train and self.args.from_scratch:
+             if args.ifseed:
+                 self.init_weights(seed=args.seed, ifseed=True)
+             else:
+@@ -136,8 +142,8 @@ class Trainer(TrainerBase):
+             if args.distributed:
+                 self.model = DDP(self.model, device_ids=[args.gpu], find_unused_parameters=True)
+         
+-         # Save initial weights for resetting later                              -- changes --
+-        self.initial_state_dict = self.model.state_dict()
++        if train:
++            self.initial_state_dict = self.model.state_dict()
+ 
+         if self.verbose:
+             print(f'It took {time() - start:.1f}s')
+@@ -166,9 +172,10 @@ class Trainer(TrainerBase):
+         self.test_loader_dict_all = {}
+         self.Examplar_set = {'G0':[], 'G1':[], 'G2':[], 'G3':[], 'G4':[]}
+ 
+-        self.dataset_dset_train = VQADataset('train', self.verbose)
++        if train:
++            self.dataset_dset_train = VQADataset('train', self.verbose)
++            self.dataset_dset_val = VQADataset('val', self.verbose)
+         self.dataset_dset_test = VQADataset('test', self.verbose)
+-        self.dataset_dset_val = VQADataset('val', self.verbose)
+ 
+         self.task_vectors = []
+         self.curr_tv = None
+@@ -178,25 +185,10 @@ class Trainer(TrainerBase):
+ 
+         self.composition_test_cate = args.comp_cate
+ 
+-        # for task_idx, task in enumerate(self.task_list):
+-        #     print('======================== Loading Data for task "', task, '" ========================')
+-
+-        #     test_loader = get_loader_test(
+-        #         args,
+-        #         [],
+-        #         self.dataset_dset_test,
+-        #         split=args.test, mode='test', batch_size=args.valid_batch_size,
+-        #         distributed=args.distributed, gpu=args.gpu,
+-        #         workers=4,
+-        #         topk=args.valid_topk,
+-        #         task=task,
+-        #     )
+-        #     self.test_loader_dict_all[task] = test_loader                 # defining outside for testing all data everytime
+-
+-        # =========================================================================================================== #
+ 
+ 
+     def train(self):
++        args = self.args
+ 
+         for task_idx, task in enumerate(self.task_list):
+             print('======================== Now is task "', task, '" ========================')
+@@ -225,7 +217,7 @@ class Trainer(TrainerBase):
+                     # ==================== Memory=================
+                     each_memory = int(self.M / task_idx)
+                     # idx-1 memory
+-                    sample_list_file = os.path.join('/home/vis-comp/24m2119/HypVQACL/datasets/nextqa/Partition_Q/train_'+ f'{self.task_list[task_idx - 1]}.csv')
++                    sample_list_file = NEXTQA_ROOT / "Partition_Q" / f"train_{self.task_list[task_idx - 1]}.csv"
+                     data_info_dicts = load_file(sample_list_file)
+                     idx_list = [i for i in range(len(data_info_dicts))]
+                     random.shuffle(idx_list)  # shuffle
+@@ -346,8 +338,15 @@ class Trainer(TrainerBase):
+             global_step = 0
+             # ======= cate group
+             Category_splits_random = random_dic(Category_splits)
++            active_groups = [
++                group for group in Category_splits_random
++                if task_idx == 0 or group != self.composition_test_cate
++            ]
++            print(f"[STAGE] task={task} active_groups={active_groups} holdout={self.composition_test_cate}")
+ 
+             for idx, cateGroup in enumerate(Category_splits_random):
++                if cateGroup not in active_groups:
++                    continue
+                 print('-------- Training the cate group ', cateGroup,' of task ', task,'------')
+ 
+                 self.train_loader_cate = train_loader[cateGroup]
+@@ -362,16 +361,11 @@ class Trainer(TrainerBase):
+                         total_train_num = len(self.train_loader_cate.dataset)
+                     self.optim, self.lr_scheduler = self.create_optimizer_and_scheduler(total_train_num)
+ 
+-                    if self.args.fp16 and _use_native_amp:
+-                        self.scaler = torch.cuda.amp.GradScaler()
+-                    elif _use_apex:
++                    if self.args.fp16 and _use_apex:
+                         self.model, self.optim = amp.initialize(
+                             self.model, self.optim, opt_level='O1', verbosity=self.verbose)
+ 
+ 
+-                if cateGroup == self.composition_test_cate and task != self.task_list[0]:
+-                    print("-------- Pass the training for", cateGroup, 'for after composition testing.--------')
+-                    continue
+ 
+                 for epoch in range(self.args.epochs):
+                     if self.start_epoch is not None:
+@@ -484,10 +478,12 @@ class Trainer(TrainerBase):
+ 
+             # Test Set
+             # ========= Testing =========
++            self.consolidate(task, task_idx)
+             self.test(task, -1, task_idx)
+             if self.composition_test_cate in Category_splits:
+                 self.test(task, -1, task_idx, comp=True)
+                 self.test_nocomp(task, -1, task_idx)
++            self.save_matrices()
+ 
+         if self.args.distributed:
+             dist.barrier()
+@@ -497,14 +493,14 @@ class Trainer(TrainerBase):
+         if self.args.fp16 and _use_native_amp:
+             with autocast():
+                 if self.args.distributed:
+-                    results = self.model.module.train_step(batch)
++                    results = self.model.module.train_step(batch, task_idx, self.args.proto_alpha, self.args.proto_beta)
+                 else:
+-                    results = self.model.train_step(batch)
++                    results = self.model.train_step(batch, task_idx, self.args.proto_alpha, self.args.proto_beta)
+         else:
+             if self.args.distributed:
+                 results = self.model.module.train_step(batch, task_idx, self.args.proto_alpha, self.args.proto_beta)
+             else:
+-                results = self.model.train_step(batch)
++                results = self.model.train_step(batch, task_idx, self.args.proto_alpha, self.args.proto_beta)
+ 
+         loss = results['loss']
+ 
+@@ -537,12 +533,18 @@ class Trainer(TrainerBase):
+                     self.model.parameters(), self.args.clip_grad_norm)
+ 
+         if self.args.fp16 and _use_native_amp:
++            scale_before = self.scaler.get_scale()
+             self.scaler.step(self.optim)
+             self.scaler.update()
++            scale_after = self.scaler.get_scale()
++            if not 0.0 < scale_after < float("inf"):
++                raise FloatingPointError("GradScaler loss scale became non-positive or nonfinite")
++            optimizer_updated = scale_before > 0 and scale_after >= scale_before
+         else:
+             self.optim.step()
++            optimizer_updated = True
+ 
+-        if self.lr_scheduler:
++        if self.lr_scheduler and optimizer_updated:
+             self.lr_scheduler.step()
+         # for param in self.model.parameters():
+         #     param.grad = None
+@@ -619,103 +621,96 @@ class Trainer(TrainerBase):
+ 
+             return acc_dict
+ 
+-    def test(self, task, latest_task_idx, task_idx, comp=False):
+-        # Test Set
+-        os.makedirs(self.args.output, exist_ok=True)
+-        
+-        # last_path = os.path.join(self.args.output, task + '_LAST')  # BEST or LAST?
+-        # self.load(last_path)
+-
+-        #### =============================
+-
++    def consolidate(self, task, task_idx):
++        """Merge and save exactly once, before any stage scoring."""
++        if self.curr_tv is None:
++            raise ValueError("No current task vector found")
++        print(f"[CONSOLIDATE] task={task} index={task_idx} begin")
++        if task_idx == 0:
++            m_i = self.curr_tv
++        else:
++            m_prev = self.m_prev
++            t_i = self.curr_tv
++            new_vec = {}
++            for layer_id in t_i.group_by_layer():
++                t_l = t_i.get_layer_vector(layer_id)
++                m_l = m_prev.get_layer_vector(layer_id)
++                norm_m = m_l.norm()
++                norm_t = t_l.norm()
++                if norm_m > 0 and norm_t > 0:
++                    s_l = (t_l.dot(m_l) / (norm_t * norm_m + 1e-8)).item()
++                else:
++                    s_l = 1.0
++                layer_vec = consolidate_layer(
++                    previous=m_l,
++                    current=t_l,
++                    layer_id=layer_id,
++                    similarity=s_l,
++                    alpha_min=0.08,
++                    alpha_max=0.45,
++                )
++                new_vec.update(layer_vec)
++            m_i = TaskVector(vector=new_vec)
++        self.m_prev = m_i
+         initial_model_wt = os.path.join(self.args.output, "initial_weights.pth")
+-        current_task_idx = task_idx   
+-
+-        # Apply combined task vector to get new model with adapted weights
+-        if not self.args.now_train:                    
+-            final_model = torch.load(f"/home/vis-comp/24m2119/VQACL/VL-T5/snap/vqacl_tv_epoch3/final_model_tv.pth")
+-            print("\n *************** Final Model is Loaded ***************\n")
+-        else:                                                                             # Test mode in Training
+-            if len(self.task_vectors) == 0:
+-                raise ValueError("No task vectors found")
+-
+-            if current_task_idx == 0:
+-                # First task: no conflict, no projection
+-                print("\n ================= Layerwise Consolodidation =================== \n")
+-                m_i = self.curr_tv
+-                self.m_prev = m_i
+-            else:
+-                m_prev = self.m_prev        # consolidated task vector
+-                t_i = self.curr_tv          # current task vector
+-
+-                # -------- Layer-wise conflict handling --------
+-                new_vec = {}
+-
+-                # group parameters by layer
+-                m_layers = m_prev.group_by_layer()
+-                t_layers = t_i.group_by_layer()
+-
+-                # ========
+-                for layer_id in t_layers:
+-                    t_l = t_i.get_layer_vector(layer_id)
+-                    m_l = m_prev.get_layer_vector(layer_id)
+-
+-                    # ---- Step 2: layer-wise conflict score ----
+-                    norm_m = m_l.norm()
+-                    norm_t = t_l.norm()
++        final_model = m_i.apply_to(initial_model_wt, scaling_coef=1.0)
++        self.model.load_state_dict(final_model, strict=False)
++        filename = "final_model_tv.pth" if task_idx == len(self.task_list) - 1 else f"{task}_ft.pth"
++        save_path = os.path.join(self.args.output, filename)
++        if self.verbose:
++            torch.save(self.model.state_dict(), save_path)
++        print(f"[CONSOLIDATE] task={task} end checkpoint={save_path}")
+ 
+-                    if norm_m > 0 and norm_t > 0:
+-                        s_l = (t_l.dot(m_l) / (norm_t * norm_m + 1e-8)).item()
+-                    else:
+-                        s_l = 1.0
+-
+-                    alpha_min, alpha_max = 0.08, 0.45
+-                    layer_vec = consolidate_layer(
+-                        previous=m_l,
+-                        current=t_l,
+-                        layer_id=layer_id,
+-                        similarity=s_l,
+-                        alpha_min=alpha_min,
+-                        alpha_max=alpha_max,
+-                    )
+-                    new_vec.update(layer_vec)
+-                # ========
+-
+-                # build consolidated task vector
+-                m_i = TaskVector(vector=new_vec)
+-                self.m_prev = m_i
+-
+-            # -------- Reconstruct model --------
+-            final_model = m_i.apply_to(initial_model_wt, scaling_coef=1.0)
+-        # -------------------------------------------------------------------- #
+-
+-        # Replace self.model with final_model
+-        load_result = self.model.load_state_dict(final_model, strict=False)
+-        if args.now_train:
+-            print(
+-                f"\nApplied task arithmetic to {len(final_model)} tangent-adapter "
+-                "tensors; all other model tensors retain their latest trained values."
++    def save_matrices(self):
++        if not self.verbose:
++            return
++        os.makedirs(self.args.output, exist_ok=True)
++        matrices = [("results_matrix.json", self.result_matrix)]
++        if self.composition_test_cate in Category_splits:
++            matrices.extend([
++                ("results_matrix_comp.json", self.result_matrix_comp),
++                ("results_matrix_noncomp.json", self.result_matrix_noncomp),
++            ])
++        for filename, matrix in matrices:
++            with open(os.path.join(self.args.output, filename), "w") as handle:
++                json.dump(matrix, handle, indent=2, allow_nan=False)
++
++    def Test(self):
++        """Evaluate this run's final checkpoint without training or consolidation."""
++        checkpoint = os.path.join(self.args.output, "final_model_tv.pth")
++        state = torch.load(checkpoint, map_location="cpu")
++        if not isinstance(self.model, DDP):
++            state = {key[7:] if key.startswith("module.") else key: value for key, value in state.items()}
++        elif not any(key.startswith("module.") for key in state):
++            state = {"module." + key: value for key, value in state.items()}
++        self.model.load_state_dict(state, strict=True)
++        print(f"[EVAL] loaded={checkpoint} strict=True")
++        args = self.args
++        batch_size = args.valid_batch_size if args.valid_batch_size is not None else args.batch_size
++        for task in self.task_list:
++            self.task_iftrain[task] = 1
++            self.test_loader_dict_all[task] = get_loader_test(
++                args, [], self.dataset_dset_test,
++                split=args.test, mode="test", batch_size=batch_size,
++                distributed=args.distributed, gpu=args.gpu, workers=args.num_workers,
++                topk=args.valid_topk, task=task,
+             )
+-            if load_result.unexpected_keys:
+-                print("\nUnexpected keys:", load_result.unexpected_keys)
+-        else:
+-            print("\nMissing keys:", load_result.missing_keys)
+-            print("\nUnexpected keys:", load_result.unexpected_keys)
+-
+-        if args.now_train:
+-            # Save the final model if this is the last task           
+-            if task_idx == 7:    
+-                save_path = os.path.join(self.args.output, "final_model_tv.pth")
+-                torch.save(self.model.state_dict(), save_path)
+-                print(f"\n*************************** Final model saved at: {save_path} ***************************\n")
+-            else:
+-                #Save all finetuned skilled model for next task
+-                save_path = os.path.join(self.args.output, f"{task}_ft.pth")
+-                torch.save(self.model.state_dict(), save_path)
+-                print(f"\n*************************** Finetuned skilled model saved for next task {self.task_list[task_idx + 1]} ***************************\n")
+-            # -------------------------------------------------------------------- #
+-        
+-        #### =============================
++            if self.composition_test_cate in Category_splits:
++                self.test_loader_dict[task] = get_loader(
++                    args, [], self.dataset_dset_test,
++                    split=args.test, mode="test", batch_size=batch_size,
++                    distributed=args.distributed, gpu=args.gpu, workers=args.num_workers,
++                    topk=args.valid_topk, task=task,
++                )
++        task_idx = len(self.task_list) - 1
++        task = self.task_list[task_idx]
++        self.test(task, -1, task_idx)
++        if self.composition_test_cate in Category_splits:
++            self.test(task, -1, task_idx, comp=True)
++            self.test_nocomp(task, -1, task_idx)
++        return self.result_matrix, self.result_matrix_comp, self.result_matrix_noncomp
++
++    def test(self, task, latest_task_idx, task_idx, comp=False):
+ 
+         # =========== test for all previous tasks
+         # flag = 1
+@@ -745,18 +740,15 @@ class Trainer(TrainerBase):
+ 
+                     print(test_task, wandb_log_dict)
+ 
+-                if comp:
+-                    self.result_matrix_comp[task][test_task] = acc_dict_all['overall']
+-                else:
+-                    self.result_matrix[task][test_task] = acc_dict_all['overall']
++                    if comp:
++                        self.result_matrix_comp[task][test_task] = acc_dict_all['overall']
++                    else:
++                        self.result_matrix[task][test_task] = acc_dict_all['overall']
+ 
+             if self.args.distributed:
+                 dist.barrier()
+ 
+     def test_nocomp(self, task, latest_task_idx, task_idx):
+-        # Test Set
+-        if not os.path.exists(self.args.output):
+-            os.mkdir(self.args.output)
+ 
+         # =========== test for all previous tasks
+         for test_task in self.coco_Ours:
+@@ -783,9 +775,9 @@ class Trainer(TrainerBase):
+                             correct_num += acc_dict_all['overall'] * len(self.test_loader.dataset)
+                             sum_num += len(self.test_loader.dataset)
+ 
+-                    print(test_task, 'non composition', 'Test/Overall:', round(float(correct_num/sum_num),2))
+-
+-                    self.result_matrix_noncomp[task][test_task] = round(float(correct_num/sum_num),2)
++                    if self.verbose:
++                        print(test_task, 'non composition', 'Test/Overall:', round(float(correct_num/sum_num),2))
++                        self.result_matrix_noncomp[task][test_task] = round(float(correct_num/sum_num),2)
+ 
+ 
+ 
+@@ -802,14 +794,17 @@ def main_worker(gpu, args):
+     # All_Q = ['DL','DB', 'DC']
+     # All_Q = ['CH','DL']
+ 
+-    trainer = Trainer(args, All_Q, train=True)
+-
++    training = args.now_train and not args.test_only
++    trainer = Trainer(args, All_Q, train=training)
++    if not training:
++        trainer.Test()
++        return
+     trainer.train()
++    if not trainer.verbose:
++        return
+ 
+     print('#------------------ result_matrix --------------------#')
+     show_results_matrix(trainer.result_matrix)
+-    path = args.output + 'results_matrix.json'
+-    # save_results_matrix(trainer.result_matrix, path)
+     metric_dict = evaluate_metric(trainer.result_matrix)
+     print('#------  Metric  ------#')
+     print('Incremental avg accuracy:', metric_dict['Incre_avg_acc'])
+@@ -821,9 +816,10 @@ def main_worker(gpu, args):
+     print('_6Q Incremental avg forget:', metric_dict['Incre_avg_forget_6Q'])
+     print('*** _6Q Avg forget ***', metric_dict['Avg_forget_6Q'])
+ 
++    if args.comp_cate not in Category_splits:
++        return
+     print('#------------------ result_matrix_comp --------------------#')
+     show_results_matrix(trainer.result_matrix_comp, start=1)
+-    # save_results_matrix(trainer.result_matrix_comp, path)
+     metric_dict_comp = evaluate_metric(trainer.result_matrix_comp, start=1)
+     print('#------ Metric ------#')
+     print('Incremental avg accuracy:', metric_dict_comp['Incre_avg_acc'])
+@@ -837,7 +833,6 @@ def main_worker(gpu, args):
+ 
+     print('#------------------ result_matrix_noncomp --------------------#')
+     show_results_matrix(trainer.result_matrix_noncomp, start=1)
+-    # save_results_matrix(trainer.result_matrix_noncomp, path)
+     metric_dict_noncomp = evaluate_metric(trainer.result_matrix_noncomp, start=1)
+     print('#------ Metric ------#')
+     print('Incremental avg accuracy:', metric_dict_noncomp['Incre_avg_acc'])
+@@ -885,5 +880,4 @@ if __name__ == "__main__":
+ 
+         args.run_name = run_name
+ 
+-    if args.distributed:
+-        main_worker(local_rank, args)
+\ No newline at end of file
++    main_worker(local_rank, args)
+diff --git a/VL-T5/nextqa/param.py b/VL-T5/nextqa/param.py
+index d81b383..08296aa 100644
+--- a/VL-T5/nextqa/param.py
++++ b/VL-T5/nextqa/param.py
+@@ -82,7 +82,7 @@ def parse_args(parse=True, **optional_kwargs):
+     # parser.add_argument('--local_rank', type=int, default=-1)
+ 
+     # Model Config
+-    parser.add_argument('--backbone', type=str, default='t5-base')
++    parser.add_argument('--backbone', type=str, default='models/t5-base')
+     parser.add_argument('--tokenizer', type=str, default=None)
+ 
+     parser.add_argument('--feat_dim', type=float, default=2048)
+@@ -190,9 +190,6 @@ def parse_args(parse=True, **optional_kwargs):
+     parser.add_argument("--proto_alpha", type=float, default=0.5)
+     parser.add_argument("--proto_beta", type=float, default=0.3)
+ 
+-    # Add these new arguments
+-    parser.add_argument('--gradient_accumulation_steps', type=int, default=4,
+-                        help='Number of updates steps to accumulate before performing a backward/update pass')
+     parser.add_argument('--max_split_size_mb', type=int, default=32,
+                         help='Maximum split size for CUDA memory to avoid fragmentation')
+ 
+diff --git a/VL-T5/nextqa/train_tv.sh b/VL-T5/nextqa/train_tv.sh
+index 0aa9440..e04fce4 100644
+--- a/VL-T5/nextqa/train_tv.sh
++++ b/VL-T5/nextqa/train_tv.sh
+@@ -3,8 +3,9 @@ name=nextqa_tv_G5       # nextqa_CL_tv_biplab_2ndN_Improve2    seed      master-
+ 
+ output_base=output/nextqa/$name
+ 
+-export PYTHONPATH=$PYTHONPATH:$(pwd)/VL-T5/nextqa
+-export NLTK_DATA=/home/vis-comp/24m2119/HypVQACL/VL-T5/nextqa/nltk_data
++repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
++export PYTHONPATH="$repo_root/VL-T5/nextqa:$repo_root${PYTHONPATH:+:$PYTHONPATH}"
++export NLTK_DATA="${NLTK_DATA:-$repo_root/VL-T5/nextqa/nltk_data}"
+ 
+ export TRANSFORMERS_OFFLINE=1
+ export HF_DATASETS_OFFLINE=1
+@@ -17,14 +18,14 @@ for seed in "${SEEDS[@]}"; do
+     torchrun \
+         --nproc_per_node=$1 \
+         --master_port $((12355 + seed % 1000)) \
+-        -m nextqa_CL_tv \
++        -m nextqa_tv \
+             --distributed --multiGPU \
+             --optim adamw \
+             --warmup_ratio 0.1 \
+             --clip_grad_norm 5 \
+             --epochs 3 \
+             --num_workers 4 \
+-            --backbone 'models/t5-base' \
++            --backbone "$repo_root/models/t5-base" \
+             --output $output ${@:2} \
+             --num_beams 5 \
+             --batch_size 80 \
+@@ -40,32 +41,3 @@ for seed in "${SEEDS[@]}"; do
+             --proto_alpha 0.3
+ done
+ 
+-
+-# #!/bin/bash
+-# name=tv                     
+-
+-# output=VL-T5/snap/nextqa/$name
+-
+-# export PYTHONPATH=$PYTHONPATH:$(pwd)/VL-T5/nextqa
+-# export NLTK_DATA=/home/vis-comp/24m2119/nltk_data
+-
+-# torchrun \
+-#     --nproc_per_node=$1 \
+-#     --master_port 12340 \
+-#     -m nextqa_CL_tv \
+-#         --distributed --multiGPU \
+-#         --optim adamw \
+-#         --warmup_ratio 0.1 \
+-#         --clip_grad_norm 5 \
+-#         --epochs 3 \
+-#         --num_workers 4 \
+-#         --backbone 't5-base' \
+-#         --output $output ${@:2} \
+-#         --num_beams 5 \
+-#         --batch_size 80 \
+-#         --valid_batch_size 100 \
+-#         --from_scratch \
+-#         --memory \
+-#         --m_size 500 \
+-#         --comp_cate G1 \
+-#         --ifseed --seed 6666 --proto_beta 0.5 --proto_alpha 0.3 \
+diff --git a/VL-T5/nextqa/trainer_base.py b/VL-T5/nextqa/trainer_base.py
+index 87d174b..14ee416 100644
+--- a/VL-T5/nextqa/trainer_base.py
++++ b/VL-T5/nextqa/trainer_base.py
+@@ -64,7 +64,7 @@ class TrainerBase(object):
+         else:
+             return None
+ 
+-        config = config_class.from_pretrained(self.args.backbone)
++        config = config_class.from_pretrained(self.args.backbone, local_files_only=True)
+ 
+         args = self.args
+ 
+@@ -97,6 +97,7 @@ class TrainerBase(object):
+         model = model_class.from_pretrained(
+             model_name,
+             config=config,
++            local_files_only=True,
+             **kwargs
+         )
+         return model
+@@ -122,6 +123,7 @@ class TrainerBase(object):
+             tokenizer_name,
+             max_length=self.args.max_text_length,
+             do_lower_case=self.args.do_lower_case,
++            local_files_only=True,
+             **kwargs
+             )
+         # tokenizer.model_max_length = 512

@@ -1,0 +1,28 @@
+diff --git a/VL-T5/src/models/ce_buffer.py b/VL-T5/src/models/ce_buffer.py
+index 6dd7a1f..559f048 100644
+--- a/VL-T5/src/models/ce_buffer.py
++++ b/VL-T5/src/models/ce_buffer.py
+@@ -56,3 +56,3 @@ from trainer_base import TrainerBase
+ #  10 task
+-from Question_type import All_task, Comp_task, show_results_matrix, evaluate_metric, Category_splits, ImgId_cate_map, random_dic, show_all_results_matrix
++from Question_type import All_task, Comp_task, show_results_matrix, evaluate_metric, Category_splits, ImgId_cate_map, random_dic, show_all_results_matrix, save_results_matrix
+ 
+@@ -417,2 +417,4 @@ class Trainer(TrainerBase):
+             self.test(task)
++            if self.verbose:
++                save_results_matrix(self.result_matrix, os.path.join(self.args.output, "results_matrix.json"))
+             if "ce_buffer" in self.args.model_name:
+diff --git a/VL-T5/src/models/ours.py b/VL-T5/src/models/ours.py
+index 3048c9f..2160609 100644
+--- a/VL-T5/src/models/ours.py
++++ b/VL-T5/src/models/ours.py
+@@ -39,3 +39,3 @@ from trainer_base import TrainerBase
+ #  10 task
+-from Question_type import All_task, get_task_order, Comp_task, show_results_matrix, evaluate_metric, Category_splits, ImgId_cate_map, random_dic, show_all_results_matrix
++from Question_type import All_task, get_task_order, Comp_task, show_results_matrix, evaluate_metric, Category_splits, ImgId_cate_map, random_dic, show_all_results_matrix, save_results_matrix
+ 
+@@ -467,2 +467,4 @@ class Trainer(TrainerBase):
+             self.test(task)
++            if self.verbose:
++                save_results_matrix(self.result_matrix, os.path.join(self.args.output, "results_matrix.json"))
+             if self.args.model_name == "kl_lwf" or "distill" in self.args.model_name or "trad_ft" in self.args.model_name or "podnet" in self.args.model_name:

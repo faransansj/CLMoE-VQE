@@ -1,0 +1,1736 @@
+Subject: [PATCH] Repair SMoLoRA campaign execution paths and scheduler compatibility
+Source-Commit: ba50e074f7468e18f0e6d512360acebe8e213424
+
+Execution-only campaign patch. Native training budgets, LoRA/expert flags,
+instruction strings, mean pooling and five-variant averaging are unchanged.
+Native shell evaluation files are argument references only; the campaign
+SLURM/torchrun runner owns rank/device binding and invokes the generators.
+No launcher or Python module overrides the scheduler CUDA_VISIBLE_DEVICES.
+The parent provisions a pinned all-MiniLM-L6-v2 snapshot under
+/scratch2/faransansj/ours-campaign-20261112/hf_cache/all-MiniLM-L6-v2.
+
+Known native scorer behavior deliberately preserved: Flickr30k selects a
+best reference and uses reversed final CIDEr arguments; OCRVQA writes the
+empty pred_list length in its Samples field. Neither is repaired here.
+Evaluation references 7/8/9 require the third argument RESULT_DIR.
+
+diff --git a/llava/eval/SMoLoRA/Eval/eval_ImagetNet.py b/llava/eval/SMoLoRA/Eval/eval_ImagetNet.py
+--- a/llava/eval/SMoLoRA/Eval/eval_ImagetNet.py
++++ b/llava/eval/SMoLoRA/Eval/eval_ImagetNet.py
+@@ -9,9 +9,9 @@
+ 
+ def get_args():
+     parser = argparse.ArgumentParser()
+-    parser.add_argument('--test-file', type=str, default='./')
+-    parser.add_argument('--result-file', type=str, default='./')
+-    parser.add_argument('--output-dir', type=str, default='./')
++    parser.add_argument('--test-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/ImageNet/test.json')
++    parser.add_argument('--result-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/ImageNet_single/VQAv2_smolora_single/merge.jsonl')
++    parser.add_argument('--output-dir', type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/ImageNet_single/VQAv2_smolora_single')
+     return parser.parse_args()
+ 
+ 
+diff --git a/llava/eval/SMoLoRA/Eval/eval_caption_ciderD.py b/llava/eval/SMoLoRA/Eval/eval_caption_ciderD.py
+--- a/llava/eval/SMoLoRA/Eval/eval_caption_ciderD.py
++++ b/llava/eval/SMoLoRA/Eval/eval_caption_ciderD.py
+@@ -6,8 +6,8 @@
+ 
+ def get_args():
+     parser = argparse.ArgumentParser()
+-    parser.add_argument('--annotation-file', type=str, default='./cl_dataset/annotations.json')  # 验证集的真实标签文件
+-    parser.add_argument('--result-file', type=str, default='./results/predictions.jsonl')  # 模型预测结果文件
++    parser.add_argument('--annotation-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/Flickr30k/val.json')  # 验证集的真实标签文件
++    parser.add_argument('--result-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/Flickr30k_single/VQAv2_smolora_single/merge.jsonl')  # 模型预测结果文件
+     parser.add_argument('--output-dir', type=str)  # 输出结果的目录
+     return parser.parse_args()
+ 
+diff --git a/llava/eval/SMoLoRA/Eval/eval_caption_instruction.py b/llava/eval/SMoLoRA/Eval/eval_caption_instruction.py
+--- a/llava/eval/SMoLoRA/Eval/eval_caption_instruction.py
++++ b/llava/eval/SMoLoRA/Eval/eval_caption_instruction.py
+@@ -4,10 +4,10 @@
+ 
+ def get_args():
+     parser = argparse.ArgumentParser()
+-    parser.add_argument('--base-dir', type=str, default='./cl_dataset/ScienceQA')
+-    parser.add_argument('--result-file', type=str, default='./results/CoIN/Qwen/ScienceQA/Finetune/merge.jsonl')
+-    parser.add_argument('--output-file', type=str, default='./results/CoIN/Qwen/ScienceQA/Finetune/output.jsonl')
+-    parser.add_argument('--annotation-file', type=str, default='./annotations.json')  # 添加参数来读取正确答案
++    parser.add_argument('--base-dir', type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/llava/ScienceQA')
++    parser.add_argument('--result-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/Flickr30k_single/VQAv2_smolora_single/merge.jsonl')
++    parser.add_argument('--output-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/Flickr30k_single/VQAv2_smolora_single/eval_if_output.jsonl')
++    parser.add_argument('--annotation-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/Flickr30k/val.json')  # 添加参数来读取正确答案
+     return parser.parse_args()
+ 
+ def count_words(sentence):
+diff --git a/llava/eval/SMoLoRA/Eval/eval_classification.py b/llava/eval/SMoLoRA/Eval/eval_classification.py
+--- a/llava/eval/SMoLoRA/Eval/eval_classification.py
++++ b/llava/eval/SMoLoRA/Eval/eval_classification.py
+@@ -6,9 +6,9 @@
+ 
+ def get_args():
+     parser = argparse.ArgumentParser()
+-    parser.add_argument('--test-file', type=str, default='./playground/Instructions_slim/ImageNet/test.json')
+-    parser.add_argument('--result-file', type=str, default='./results/CoIN_normaltrain_testslim/ImageNet/OCRVQA/merge.jsonl')
+-    parser.add_argument('--output-dir', type=str, default='./results/CoIN_normaltrain_testslim/ImageNet/OCRVQA')
++    parser.add_argument('--test-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/ImageNet/test.json')
++    parser.add_argument('--result-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/ImageNet_single/VQAv2_smolora_single/merge.jsonl')
++    parser.add_argument('--output-dir', type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/ImageNet_single/VQAv2_smolora_single')
+     return parser.parse_args()
+ 
+ 
+diff --git a/llava/eval/SMoLoRA/Eval/eval_flickr30k_cider.py b/llava/eval/SMoLoRA/Eval/eval_flickr30k_cider.py
+--- a/llava/eval/SMoLoRA/Eval/eval_flickr30k_cider.py
++++ b/llava/eval/SMoLoRA/Eval/eval_flickr30k_cider.py
+@@ -6,8 +6,8 @@
+ 
+ def get_args():
+     parser = argparse.ArgumentParser()
+-    parser.add_argument('--annotation-file', type=str, default='./cl_dataset/annotations.json')  # 验证集的真实标签文件
+-    parser.add_argument('--result-file', type=str, default='./results/predictions.jsonl')  # 模型预测结果文件
++    parser.add_argument('--annotation-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/Flickr30k/val.json')  # 验证集的真实标签文件
++    parser.add_argument('--result-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/Flickr30k_single/VQAv2_smolora_single/merge.jsonl')  # 模型预测结果文件
+     parser.add_argument('--output-dir', type=str)  # 输出结果的目录
+     return parser.parse_args()
+ 
+diff --git a/llava/eval/SMoLoRA/Eval/eval_gqa.py b/llava/eval/SMoLoRA/Eval/eval_gqa.py
+--- a/llava/eval/SMoLoRA/Eval/eval_gqa.py
++++ b/llava/eval/SMoLoRA/Eval/eval_gqa.py
+@@ -75,7 +75,7 @@
+ parser.add_argument('--path',           type = str,    help = "path")
+ parser.add_argument('--tier',           default = "val",                     type = str,    help = "Tier, e.g. train, val")
+ parser.add_argument('--scenes',         default="{tier}_sceneGraphs.json",   type = str,    help = "Scene graphs file name format.")
+-parser.add_argument('--questions',      default="{tier}_questions.json", type = str,    help = "Questions file name format.")
++parser.add_argument('--questions',      default="/scratch2/faransansj/ours-campaign-20261112/data/llava/GQA/{tier}_questions.json", type = str,    help = "Questions file name format.")
+ parser.add_argument('--choices',        default="{tier}_choices.json",       type = str,    help = "Choices file name format.")
+ parser.add_argument('--predictions',    default="{tier}_predictions.json",   type = str,    help = "Answers file name format.")
+ parser.add_argument('--attentions',     default="{tier}_attentions.json",    type = str,    help = "Attentions file name format.")
+@@ -123,8 +123,7 @@
+ 
+ # Load questions
+ print("Loading questions...")
+-# You should change the path to your GQA folder
+-questions = loadFile(os.path.join('/data/zqwang/moe_cl_data/dataset/GQA',args.questions.format(tier = args.tier)))
++questions = loadFile(args.questions.format(tier = args.tier))
+ 
+ # # Load choices
+ # print("Loading choices...")
+diff --git a/llava/eval/SMoLoRA/Eval/eval_ocrvqa.py b/llava/eval/SMoLoRA/Eval/eval_ocrvqa.py
+--- a/llava/eval/SMoLoRA/Eval/eval_ocrvqa.py
++++ b/llava/eval/SMoLoRA/Eval/eval_ocrvqa.py
+@@ -8,9 +8,9 @@
+ 
+ def get_args():
+     parser = argparse.ArgumentParser()
+-    parser.add_argument('--annotation-file', type=str, default='./LLaVA/playground/Instructions_slim/OCRVQA/test_1.json')
+-    parser.add_argument('--result-file', type=str, default='./LLaVA/results/CoIN_slim_new_0.8/OCRVQA/Finetune/merge.jsonl')
+-    parser.add_argument('--output-dir', type=str, default='./LLaVA/results/CoIN_slim_new_0.8/OCRVQA/Finetune')
++    parser.add_argument('--annotation-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/OCRVQA/test.json')
++    parser.add_argument('--result-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/OCRVQA_single/VQAv2_smolora_single/merge.jsonl')
++    parser.add_argument('--output-dir', type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/OCRVQA_single/VQAv2_smolora_single')
+     return parser.parse_args()
+ 
+ 
+diff --git a/llava/eval/SMoLoRA/Eval/eval_science_qa.py b/llava/eval/SMoLoRA/Eval/eval_science_qa.py
+--- a/llava/eval/SMoLoRA/Eval/eval_science_qa.py
++++ b/llava/eval/SMoLoRA/Eval/eval_science_qa.py
+@@ -7,10 +7,10 @@
+ 
+ def get_args():
+     parser = argparse.ArgumentParser()
+-    parser.add_argument('--base-dir', type=str, default = './cl_dataset/ScienceQA')
+-    parser.add_argument('--result-file', type=str, default='./results/CoIN_normaltrain_testslim/ScienceQA/OCRVQA/merge.jsonl')
+-    parser.add_argument('--output-file', type=str, default= './results/CoIN_normaltrain_testslim/ScienceQA/OCRVQA/output.jsonl')
+-    parser.add_argument('--output-result', type=str, default= './results/CoIN_normaltrain_testslim/ScienceQA/OCRVQA/output_result.jsonl')
++    parser.add_argument('--base-dir', type=str, default = '/scratch2/faransansj/ours-campaign-20261112/data/llava/ScienceQA')
++    parser.add_argument('--result-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/ScienceQA_single/VQAv2_smolora_single/merge.jsonl')
++    parser.add_argument('--output-file', type=str, default= '/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/ScienceQA_single/VQAv2_smolora_single/output.jsonl')
++    parser.add_argument('--output-result', type=str, default= '/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/ScienceQA_single/VQAv2_smolora_single/output_result.jsonl')
+     parser.add_argument('--split', type=str, default='test')
+     parser.add_argument('--options', type=list, default=["A", "B", "C", "D", "E"])
+     return parser.parse_args()
+diff --git a/llava/eval/SMoLoRA/Eval/eval_scienceqa_instruction.py b/llava/eval/SMoLoRA/Eval/eval_scienceqa_instruction.py
+--- a/llava/eval/SMoLoRA/Eval/eval_scienceqa_instruction.py
++++ b/llava/eval/SMoLoRA/Eval/eval_scienceqa_instruction.py
+@@ -5,9 +5,9 @@
+ 
+ def get_args():
+     parser = argparse.ArgumentParser()
+-    parser.add_argument('--base-dir', type=str, default='/data/zqwang/moe_cl_data/dataset/ScienceQA')
+-    parser.add_argument('--result-file', type=str, default='./results/CoIN/Qwen/ScienceQA/Finetune/merge.jsonl')
+-    parser.add_argument('--output-file', type=str, default='./results/CoIN/Qwen/ScienceQA/Finetune/output.jsonl')
++    parser.add_argument('--base-dir', type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/llava/ScienceQA')
++    parser.add_argument('--result-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/ScienceQA_single/VQAv2_smolora_single/merge.jsonl')
++    parser.add_argument('--output-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/ScienceQA_single/VQAv2_smolora_single/eval_if_output.jsonl')
+     parser.add_argument('--split', type=str, default='test')
+     parser.add_argument('--options', type=list, default=[chr(i) for i in range(65, 91)])  # A-Z
+     return parser.parse_args()
+@@ -47,6 +47,7 @@
+ 
+     for prob_id, prob in split_problems.items():
+         if prob_id not in predictions:
++            pred = {'prompt': prob['question']}
+             pred_text = 'FAILED'
+         else:
+             pred = predictions[prob_id]
+diff --git a/llava/eval/SMoLoRA/Eval/eval_textcaps_cider.py b/llava/eval/SMoLoRA/Eval/eval_textcaps_cider.py
+--- a/llava/eval/SMoLoRA/Eval/eval_textcaps_cider.py
++++ b/llava/eval/SMoLoRA/Eval/eval_textcaps_cider.py
+@@ -6,8 +6,8 @@
+ 
+ def get_args():
+     parser = argparse.ArgumentParser()
+-    parser.add_argument('--annotation-file', type=str, default='./cl_dataset/annotations.json')  # 验证集的真实标签文件
+-    parser.add_argument('--result-file', type=str, default='./results/predictions.jsonl')  # 模型预测结果文件
++    parser.add_argument('--annotation-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/TextCaps/val.json')  # 验证集的真实标签文件
++    parser.add_argument('--result-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/TextCaps_single/VQAv2_smolora_single/merge.jsonl')  # 模型预测结果文件
+     parser.add_argument('--output-dir', type=str)  # 输出结果的目录
+     return parser.parse_args()
+ 
+diff --git a/llava/eval/SMoLoRA/Eval/eval_textvqa.py b/llava/eval/SMoLoRA/Eval/eval_textvqa.py
+--- a/llava/eval/SMoLoRA/Eval/eval_textvqa.py
++++ b/llava/eval/SMoLoRA/Eval/eval_textvqa.py
+@@ -8,8 +8,8 @@
+ 
+ def get_args():
+     parser = argparse.ArgumentParser()
+-    parser.add_argument('--annotation-file', type=str, default='./LLaVA/cl_dataset/TextVQA/TextVQA_0.5.1_val.json')
+-    parser.add_argument('--result-file', type=str, default='./LLaVA/results/Instructions/TextVQA/Zero_shot/merge.jsonl')
++    parser.add_argument('--annotation-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/llava/TextVQA/TextVQA_0.5.1_val.json')
++    parser.add_argument('--result-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/TextVQA_single/VQAv2_smolora_single/merge.jsonl')
+     parser.add_argument('--output-dir', type=str)
+     return parser.parse_args()
+ 
+diff --git a/llava/eval/SMoLoRA/Eval/eval_vizwiz.py b/llava/eval/SMoLoRA/Eval/eval_vizwiz.py
+--- a/llava/eval/SMoLoRA/Eval/eval_vizwiz.py
++++ b/llava/eval/SMoLoRA/Eval/eval_vizwiz.py
+@@ -8,8 +8,8 @@
+ 
+ def get_args():
+     parser = argparse.ArgumentParser()
+-    parser.add_argument('--annotation-file', type=str, default='./playground/Instructions_slim/VizWiz/val_new.json')
+-    parser.add_argument('--result-file', type=str, default='./results/CoIN_slim_new/VizWiz/Zero_shot/merge.jsonl')
++    parser.add_argument('--annotation-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/VizWiz/val.json')
++    parser.add_argument('--result-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/VizWiz_single/VQAv2_smolora_single/merge.jsonl')
+     parser.add_argument('--output-dir', type=str)
+     return parser.parse_args()
+ 
+diff --git a/llava/eval/SMoLoRA/Eval/eval_vqa_instruction.py b/llava/eval/SMoLoRA/Eval/eval_vqa_instruction.py
+--- a/llava/eval/SMoLoRA/Eval/eval_vqa_instruction.py
++++ b/llava/eval/SMoLoRA/Eval/eval_vqa_instruction.py
+@@ -4,10 +4,10 @@
+ 
+ def get_args():
+     parser = argparse.ArgumentParser()
+-    parser.add_argument('--base-dir', type=str, default='./cl_dataset/ScienceQA')
+-    parser.add_argument('--result-file', type=str, default='./results/CoIN/Qwen/ScienceQA/Finetune/merge.jsonl')
+-    parser.add_argument('--output-file', type=str, default='./results/CoIN/Qwen/ScienceQA/Finetune/output.jsonl')
+-    parser.add_argument('--annotation-file', type=str, default='./annotations.json')  # 添加参数来读取正确答案
++    parser.add_argument('--base-dir', type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/llava/ScienceQA')
++    parser.add_argument('--result-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/TextVQA_single/VQAv2_smolora_single/merge.jsonl')
++    parser.add_argument('--output-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/TextVQA_single/VQAv2_smolora_single/eval_if_output.jsonl')
++    parser.add_argument('--annotation-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/TextVQA/val.json')  # 添加参数来读取正确答案
+     return parser.parse_args()
+ 
+ def count_words(sentence):
+diff --git a/llava/eval/SMoLoRA/Eval/eval_vqav2.py b/llava/eval/SMoLoRA/Eval/eval_vqav2.py
+--- a/llava/eval/SMoLoRA/Eval/eval_vqav2.py
++++ b/llava/eval/SMoLoRA/Eval/eval_vqav2.py
+@@ -8,8 +8,8 @@
+ 
+ def get_args():
+     parser = argparse.ArgumentParser()
+-    parser.add_argument('--annotation-file', type=str, default='./playground/Instructions_slim/VQAv2/val.json')
+-    parser.add_argument('--result-file', type=str, default='./results/CoIN_slim/VQAv2/Zero_shot/merge.jsonl')
++    parser.add_argument('--annotation-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/VQAv2/val.json')
++    parser.add_argument('--result-file', type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/VQAv2_single/VQAv2_smolora_single/merge.jsonl')
+     parser.add_argument('--output-dir', type=str)
+     return parser.parse_args()
+ 
+diff --git a/llava/eval/SMoLoRA/MET/model_caption.py b/llava/eval/SMoLoRA/MET/model_caption.py
+--- a/llava/eval/SMoLoRA/MET/model_caption.py
++++ b/llava/eval/SMoLoRA/MET/model_caption.py
+@@ -147,12 +147,12 @@
+ 
+ if __name__ == "__main__":
+     parser = argparse.ArgumentParser()
+-    parser.add_argument("--model-path", type=str, default="facebook/opt-350m")
+-    parser.add_argument("--model-base", type=str, default=None)
++    parser.add_argument("--model-path", type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora')
++    parser.add_argument("--model-base", type=str, default='/scratch2/faransansj/CLMoE-VQE/models/vicuna')
+     parser.add_argument("--ins-type", type=int, default=0)
+-    parser.add_argument("--image-folder", type=str, default="")
+-    parser.add_argument("--question-file", type=str, default="tables/question.jsonl")
+-    parser.add_argument("--answers-file", type=str, default="answer.jsonl")
++    parser.add_argument("--image-folder", type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/llava')
++    parser.add_argument("--question-file", type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/Flickr30k/val.json')
++    parser.add_argument("--answers-file", type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/Flickr30k_single/VQAv2_smolora_single/merge.jsonl')
+     parser.add_argument("--conv-mode", type=str, default="llava_v1")
+     parser.add_argument("--num-chunks", type=int, default=1)
+     parser.add_argument("--chunk-idx", type=int, default=0)
+@@ -160,7 +160,7 @@
+     parser.add_argument("--top_p", type=float, default=None)
+     parser.add_argument("--num_beams", type=int, default=1)
+     parser.add_argument("--max_new_tokens", type=int, default=128)
+-    parser.add_argument("--mm_pretrain", type=str, default="/data/zqwang/moe_cl_data/checkpoint/llava-v1.5-mlp2x-336px-pretrain-vicuna-7b-v1.5/mm_projector.bin")
++    parser.add_argument("--mm_pretrain", type=str, default='/scratch2/faransansj/CLMoE-VQE/models/projector/mm_projector.bin')
+     args = parser.parse_args()
+ 
+     eval_model(args)
+diff --git a/llava/eval/SMoLoRA/MET/model_gqa.py b/llava/eval/SMoLoRA/MET/model_gqa.py
+--- a/llava/eval/SMoLoRA/MET/model_gqa.py
++++ b/llava/eval/SMoLoRA/MET/model_gqa.py
+@@ -147,12 +147,12 @@
+ 
+ if __name__ == "__main__":
+     parser = argparse.ArgumentParser()
+-    parser.add_argument("--model-path", type=str, default="facebook/opt-350m")
+-    parser.add_argument("--model-base", type=str, default=None)
++    parser.add_argument("--model-path", type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora')
++    parser.add_argument("--model-base", type=str, default='/scratch2/faransansj/CLMoE-VQE/models/vicuna')
+     parser.add_argument("--ins-type", type=int, default=0)
+-    parser.add_argument("--image-folder", type=str, default="")
+-    parser.add_argument("--question-file", type=str, default="tables/question.jsonl")
+-    parser.add_argument("--answers-file", type=str, default="answer.jsonl")
++    parser.add_argument("--image-folder", type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/llava')
++    parser.add_argument("--question-file", type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/GQA/test.json')
++    parser.add_argument("--answers-file", type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/GQA_single/VQAv2_smolora_single/merge.jsonl')
+     parser.add_argument("--conv-mode", type=str, default="llava_v1")
+     parser.add_argument("--num-chunks", type=int, default=1)
+     parser.add_argument("--chunk-idx", type=int, default=0)
+@@ -160,7 +160,7 @@
+     parser.add_argument("--top_p", type=float, default=None)
+     parser.add_argument("--num_beams", type=int, default=1)
+     parser.add_argument("--max_new_tokens", type=int, default=128)
+-    parser.add_argument("--mm_pretrain", type=str, default="/data/zqwang/moe_cl_data/checkpoint/llava-v1.5-mlp2x-336px-pretrain-vicuna-7b-v1.5/mm_projector.bin")
++    parser.add_argument("--mm_pretrain", type=str, default='/scratch2/faransansj/CLMoE-VQE/models/projector/mm_projector.bin')
+     args = parser.parse_args()
+ 
+     eval_model(args)
+diff --git a/llava/eval/SMoLoRA/MET/model_ocr_vqa.py b/llava/eval/SMoLoRA/MET/model_ocr_vqa.py
+--- a/llava/eval/SMoLoRA/MET/model_ocr_vqa.py
++++ b/llava/eval/SMoLoRA/MET/model_ocr_vqa.py
+@@ -144,12 +144,12 @@
+ 
+ if __name__ == "__main__":
+     parser = argparse.ArgumentParser()
+-    parser.add_argument("--model-path", type=str, default="facebook/opt-350m")
+-    parser.add_argument("--model-base", type=str, default=None)
++    parser.add_argument("--model-path", type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora')
++    parser.add_argument("--model-base", type=str, default='/scratch2/faransansj/CLMoE-VQE/models/vicuna')
+     parser.add_argument("--ins-type", type=int, default=0)
+-    parser.add_argument("--image-folder", type=str, default="")
+-    parser.add_argument("--question-file", type=str, default="tables/question.jsonl")
+-    parser.add_argument("--answers-file", type=str, default="answer.jsonl")
++    parser.add_argument("--image-folder", type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/llava')
++    parser.add_argument("--question-file", type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/OCRVQA/test.json')
++    parser.add_argument("--answers-file", type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/OCRVQA_single/VQAv2_smolora_single/merge.jsonl')
+     parser.add_argument("--conv-mode", type=str, default="llava_v1")
+     parser.add_argument("--num-chunks", type=int, default=1)
+     parser.add_argument("--chunk-idx", type=int, default=0)
+@@ -157,7 +157,7 @@
+     parser.add_argument("--top_p", type=float, default=None)
+     parser.add_argument("--num_beams", type=int, default=1)
+     parser.add_argument("--max_new_tokens", type=int, default=128)
+-    parser.add_argument("--mm_pretrain", type=str, default="/data/zqwang/moe_cl_data/checkpoint/llava-v1.5-mlp2x-336px-pretrain-vicuna-7b-v1.5/mm_projector.bin")
++    parser.add_argument("--mm_pretrain", type=str, default='/scratch2/faransansj/CLMoE-VQE/models/projector/mm_projector.bin')
+     args = parser.parse_args()
+ 
+     eval_model(args)
+diff --git a/llava/eval/SMoLoRA/MET/model_text_vqa.py b/llava/eval/SMoLoRA/MET/model_text_vqa.py
+--- a/llava/eval/SMoLoRA/MET/model_text_vqa.py
++++ b/llava/eval/SMoLoRA/MET/model_text_vqa.py
+@@ -1,7 +1,6 @@
+ import argparse
+ import torch
+ import os
+-os.environ['CUDA_VISIBLE_DEVICES'] = '7' 
+ import json
+ from tqdm import tqdm
+ import shortuuid
+@@ -147,12 +146,12 @@
+ 
+ if __name__ == "__main__":
+     parser = argparse.ArgumentParser()
+-    parser.add_argument("--model-path", type=str, default="/data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_single_type/MoeLoRA_expert8_bioexpert_align/VQAv2/llava-1.5-7b-lora")
+-    parser.add_argument("--model-base", type=str, default="/data_ssd/zqwang/model/vicuna-7b-v1.5")
++    parser.add_argument("--model-path", type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora')
++    parser.add_argument("--model-base", type=str, default='/scratch2/faransansj/CLMoE-VQE/models/vicuna')
+     parser.add_argument("--ins-type", type=int, default=0)
+-    parser.add_argument("--image-folder", type=str, default="/data/zqwang/moe_cl_data/dataset")
+-    parser.add_argument("--question-file", type=str, default="/data/zqwang/moe_cl_data/CoIN_Instrutions/Instructions_Single/TextVQA/val.json")
+-    parser.add_argument("--answers-file", type=str, default="/data/zqwang/CoIN-main/results/answer.jsonl")
++    parser.add_argument("--image-folder", type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/llava')
++    parser.add_argument("--question-file", type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/TextVQA/val.json')
++    parser.add_argument("--answers-file", type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/TextVQA_single/VQAv2_smolora_single/merge.jsonl')
+     parser.add_argument("--conv-mode", type=str, default="vicuna_v1")
+     parser.add_argument("--num-chunks", type=int, default=1)
+     parser.add_argument("--chunk-idx", type=int, default=0)
+@@ -160,7 +159,7 @@
+     parser.add_argument("--top_p", type=float, default=None)
+     parser.add_argument("--num_beams", type=int, default=1)
+     parser.add_argument("--max_new_tokens", type=int, default=128)
+-    parser.add_argument("--mm_pretrain", type=str, default="/data/zqwang/moe_cl_data/checkpoint/llava-v1.5-mlp2x-336px-pretrain-vicuna-7b-v1.5/mm_projector.bin")
++    parser.add_argument("--mm_pretrain", type=str, default='/scratch2/faransansj/CLMoE-VQE/models/projector/mm_projector.bin')
+     args = parser.parse_args()
+ 
+     eval_model(args)
+diff --git a/llava/eval/SMoLoRA/MET/model_vizwiz.py b/llava/eval/SMoLoRA/MET/model_vizwiz.py
+--- a/llava/eval/SMoLoRA/MET/model_vizwiz.py
++++ b/llava/eval/SMoLoRA/MET/model_vizwiz.py
+@@ -146,12 +146,12 @@
+ 
+ if __name__ == "__main__":
+     parser = argparse.ArgumentParser()
+-    parser.add_argument("--model-path", type=str, default="facebook/opt-350m")
+-    parser.add_argument("--model-base", type=str, default=None)
++    parser.add_argument("--model-path", type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora')
++    parser.add_argument("--model-base", type=str, default='/scratch2/faransansj/CLMoE-VQE/models/vicuna')
+     parser.add_argument("--ins-type", type=int, default=0)
+-    parser.add_argument("--image-folder", type=str, default="")
+-    parser.add_argument("--question-file", type=str, default="tables/question.jsonl")
+-    parser.add_argument("--answers-file", type=str, default="answer.jsonl")
++    parser.add_argument("--image-folder", type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/llava')
++    parser.add_argument("--question-file", type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/VizWiz/val.json')
++    parser.add_argument("--answers-file", type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/VizWiz_single/VQAv2_smolora_single/merge.jsonl')
+     parser.add_argument("--conv-mode", type=str, default="llava_v1")
+     parser.add_argument("--num-chunks", type=int, default=1)
+     parser.add_argument("--chunk-idx", type=int, default=0)
+@@ -159,7 +159,7 @@
+     parser.add_argument("--top_p", type=float, default=None)
+     parser.add_argument("--num_beams", type=int, default=1)
+     parser.add_argument("--max_new_tokens", type=int, default=128)
+-    parser.add_argument("--mm_pretrain", type=str, default="/data/zqwang/moe_cl_data/checkpoint/llava-v1.5-mlp2x-336px-pretrain-vicuna-7b-v1.5/mm_projector.bin")
++    parser.add_argument("--mm_pretrain", type=str, default='/scratch2/faransansj/CLMoE-VQE/models/projector/mm_projector.bin')
+     args = parser.parse_args()
+ 
+     eval_model(args)
+diff --git a/llava/eval/SMoLoRA/MET/model_vqa_cc_instruction.py b/llava/eval/SMoLoRA/MET/model_vqa_cc_instruction.py
+--- a/llava/eval/SMoLoRA/MET/model_vqa_cc_instruction.py
++++ b/llava/eval/SMoLoRA/MET/model_vqa_cc_instruction.py
+@@ -120,19 +120,19 @@
+ 
+ if __name__ == "__main__":
+     parser = argparse.ArgumentParser()
+-    parser.add_argument("--model-path", type=str, default="facebook/opt-350m")
+-    parser.add_argument("--model-base", type=str, default=None)
++    parser.add_argument("--model-path", type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora')
++    parser.add_argument("--model-base", type=str, default='/scratch2/faransansj/CLMoE-VQE/models/vicuna')
+     parser.add_argument("--ins-type", type=int, default=0)
+-    parser.add_argument("--image-folder", type=str, default="")
+-    parser.add_argument("--question-file", type=str, default="tables/question.jsonl")
+-    parser.add_argument("--answers-file", type=str, default="answer.jsonl")
++    parser.add_argument("--image-folder", type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/llava')
++    parser.add_argument("--question-file", type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/VQAv2/val.json')
++    parser.add_argument("--answers-file", type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/VQAv2_single/VQAv2_smolora_single/merge.jsonl')
+     parser.add_argument("--conv-mode", type=str, default="llava_v1")
+     parser.add_argument("--num-chunks", type=int, default=1)
+     parser.add_argument("--chunk-idx", type=int, default=0)
+     parser.add_argument("--temperature", type=float, default=0)
+     parser.add_argument("--top_p", type=float, default=None)
+     parser.add_argument("--num_beams", type=int, default=1)
+-    parser.add_argument("--mm_pretrain", type=str, default="/data/zqwang/moe_cl_data/checkpoint/llava-v1.5-mlp2x-336px-pretrain-vicuna-7b-v1.5/mm_projector.bin")
++    parser.add_argument("--mm_pretrain", type=str, default='/scratch2/faransansj/CLMoE-VQE/models/projector/mm_projector.bin')
+     args = parser.parse_args()
+ 
+     eval_model(args)
+diff --git a/llava/eval/SMoLoRA/MET/model_vqa_science.py b/llava/eval/SMoLoRA/MET/model_vqa_science.py
+--- a/llava/eval/SMoLoRA/MET/model_vqa_science.py
++++ b/llava/eval/SMoLoRA/MET/model_vqa_science.py
+@@ -1,7 +1,6 @@
+ import argparse
+ import torch
+ import os
+-os.environ['CUDA_VISIBLE_DEVICES'] = '3' 
+ import json
+ from tqdm import tqdm
+ import shortuuid
+@@ -161,19 +160,19 @@
+ 
+ if __name__ == "__main__":
+     parser = argparse.ArgumentParser()
+-    parser.add_argument("--model-path", type=str, default="/data/zqwang/moe_cl_data/checkpoint/llava-v1.5-mlp2x-336px-pretrain-vicuna-7b-v1.5/mm_projector.bin")
+-    parser.add_argument("--model-base", type=str, default="/data_ssd/zqwang/model/vicuna-7b-v1.5")
++    parser.add_argument("--model-path", type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora')
++    parser.add_argument("--model-base", type=str, default='/scratch2/faransansj/CLMoE-VQE/models/vicuna')
+     parser.add_argument("--ins-type", type=int, default=0)
+-    parser.add_argument("--image-folder", type=str, default="/data/zqwang/moe_cl_data/dataset")
+-    parser.add_argument("--question-file", type=str, default="/data/zqwang/moe_cl_data/CoIN_Instrutions/Instructions_New_5/ScienceQA/test.json")
+-    parser.add_argument("--answers-file", type=str, default="/data/zqwang/CoIN-main/results/answer_sci.jsonl")
++    parser.add_argument("--image-folder", type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/llava')
++    parser.add_argument("--question-file", type=str, default='/scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/ScienceQA/test.json')
++    parser.add_argument("--answers-file", type=str, default='/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/ScienceQA_single/VQAv2_smolora_single/merge.jsonl')
+     parser.add_argument("--conv-mode", type=str, default="vicuna_v1")
+     parser.add_argument("--num-chunks", type=int, default=1)
+     parser.add_argument("--chunk-idx", type=int, default=0)
+     parser.add_argument("--temperature", type=float, default=0)
+     parser.add_argument("--answer-prompter", action="store_true")
+     parser.add_argument("--single-pred-prompt", action="store_true")
+-    parser.add_argument("--mm_pretrain", type=str, default=None)
++    parser.add_argument("--mm_pretrain", type=str, default='/scratch2/faransansj/CLMoE-VQE/models/projector/mm_projector.bin')
+     args = parser.parse_args()
+ 
+     eval_model(args)
+diff --git a/llava/train/train.py b/llava/train/train.py
+--- a/llava/train/train.py
++++ b/llava/train/train.py
+@@ -48,7 +48,7 @@
+ 
+ @dataclass
+ class ModelArguments:
+-    model_name_or_path: Optional[str] = field(default="facebook/opt-125m")
++    model_name_or_path: Optional[str] = field(default="/scratch2/faransansj/CLMoE-VQE/models/vicuna")
+     previous_task_model_path: Optional[str] = field(default=None)
+     version: Optional[str] = field(default="v0")
+     freeze_backbone: bool = field(default=False)
+diff --git a/llava/train/train_SMoLoRA.py b/llava/train/train_SMoLoRA.py
+--- a/llava/train/train_SMoLoRA.py
++++ b/llava/train/train_SMoLoRA.py
+@@ -54,7 +54,7 @@
+ 
+ @dataclass
+ class ModelArguments:
+-    model_name_or_path: Optional[str] = field(default="facebook/opt-125m")
++    model_name_or_path: Optional[str] = field(default="/scratch2/faransansj/CLMoE-VQE/models/vicuna")
+     previous_task_model_path: Optional[str] = field(default=None)
+     version: Optional[str] = field(default="v0")
+     freeze_backbone: bool = field(default=False)
+diff --git a/scripts/SMoLoRA/Eval/10_eval_place365.sh b/scripts/SMoLoRA/Eval/10_eval_place365.sh
+--- a/scripts/SMoLoRA/Eval/10_eval_place365.sh
++++ b/scripts/SMoLoRA/Eval/10_eval_place365.sh
+@@ -12,30 +12,30 @@
+ fi
+ 
+ if [ ! -n "$2" ] ;then
+-    MODELPATH='./'
++    MODELPATH='/scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora'
+ else
+     MODELPATH=$2
+ fi
+ 
+ if [ ! -n "$3" ] ;then
+-    RESULT_DIR="./results/SMoLoRA/Place365_single"
++    RESULT_DIR="/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/Place365_single"
+ else
+     RESULT_DIR=$3
+ fi
+ 
+ for IDX in $(seq 0 $((CHUNKS-1))); do
+-    CUDA_VISIBLE_DEVICES=${GPULIST[$IDX]} python -m llava.eval.SMoLoRA.MET.model_vqa_cc_instruction \
++    python -m llava.eval.SMoLoRA.MET.model_vqa_cc_instruction \
+         --model-path $MODELPATH \
+-        --model-base /data/zqwang/moe_cl_data/checkpoint/vicuna-7b-v1.5 \
++        --model-base /scratch2/faransansj/CLMoE-VQE/models/vicuna \
+         --ins-type 6 \
+-        --question-file /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/Places365/val.json \
+-        --image-folder /data/zqwang/moe_cl_data/dataset \
++        --question-file /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/Places365/val.json \
++        --image-folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
+         --answers-file $RESULT_DIR/$STAGE/${CHUNKS}_${IDX}.jsonl \
+         --num-chunks $CHUNKS \
+         --chunk-idx $IDX \
+         --temperature 0 \
+         --conv-mode vicuna_v1 \
+-        --mm_pretrain /data/zqwang/moe_cl_data/checkpoint/llava-v1.5-mlp2x-336px-pretrain-vicuna-7b-v1.5/mm_projector.bin &
++        --mm_pretrain /scratch2/faransansj/CLMoE-VQE/models/projector/mm_projector.bin &
+ done
+ 
+ wait
+@@ -51,7 +51,7 @@
+ done
+ 
+ python llava/eval/SMoLoRA/Eval/eval_ImagetNet.py \
+-    --test-file /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/Places365/val.json \
++    --test-file /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/Places365/val.json \
+     --result-file $output_file \
+     --output-dir $RESULT_DIR/$STAGE \
+ 
+diff --git a/scripts/SMoLoRA/Eval/1_eval_sqa.sh b/scripts/SMoLoRA/Eval/1_eval_sqa.sh
+--- a/scripts/SMoLoRA/Eval/1_eval_sqa.sh
++++ b/scripts/SMoLoRA/Eval/1_eval_sqa.sh
+@@ -12,31 +12,31 @@
+ fi
+ 
+ if [ ! -n "$2" ] ;then
+-    MODELPATH='./'
++    MODELPATH='/scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora'
+ else
+     MODELPATH=$2
+ fi
+ 
+ if [ ! -n "$3" ] ;then
+-    RESULT_DIR="./results/SMoLoRA/ScienceQA_single"
++    RESULT_DIR="/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/ScienceQA_single"
+ else
+     RESULT_DIR=$3
+ fi
+ 
+ 
+ for IDX in $(seq 0 $((CHUNKS-1))); do
+-    CUDA_VISIBLE_DEVICES=${GPULIST[$IDX]} python -m llava.eval.SMoLoRA.MET.model_vqa_science \
++    python -m llava.eval.SMoLoRA.MET.model_vqa_science \
+         --model-path $MODELPATH \
+-        --model-base /data/zqwang/moe_cl_data/checkpoint/vicuna-7b-v1.5 \
++        --model-base /scratch2/faransansj/CLMoE-VQE/models/vicuna \
+         --ins-type 0 \
+-        --question-file /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/ScienceQA/test.json \
+-        --image-folder /data/zqwang/moe_cl_data/dataset \
++        --question-file /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/ScienceQA/test.json \
++        --image-folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
+         --answers-file $RESULT_DIR/$STAGE/${CHUNKS}_${IDX}.jsonl \
+         --num-chunks $CHUNKS \
+         --chunk-idx $IDX \
+         --temperature 0 \
+         --conv-mode vicuna_v1 \
+-        --mm_pretrain /data/zqwang/moe_cl_data/checkpoint/llava-v1.5-mlp2x-336px-pretrain-vicuna-7b-v1.5/mm_projector.bin &
++        --mm_pretrain /scratch2/faransansj/CLMoE-VQE/models/projector/mm_projector.bin &
+ done
+ 
+ wait
+@@ -52,7 +52,7 @@
+ done
+ 
+ python llava/eval/SMoLoRA/Eval/eval_science_qa.py \
+-    --base-dir /data/zqwang/moe_cl_data/dataset/ScienceQA \
++    --base-dir /scratch2/faransansj/ours-campaign-20261112/data/llava/ScienceQA \
+     --result-file $output_file \
+     --output-file $RESULT_DIR/$STAGE/output.jsonl \
+     --output-result $RESULT_DIR/$STAGE/output_result.jsonl \
+diff --git a/scripts/SMoLoRA/Eval/2_eval_textqa.sh b/scripts/SMoLoRA/Eval/2_eval_textqa.sh
+--- a/scripts/SMoLoRA/Eval/2_eval_textqa.sh
++++ b/scripts/SMoLoRA/Eval/2_eval_textqa.sh
+@@ -12,30 +12,30 @@
+ fi
+ 
+ if [ ! -n "$2" ] ;then
+-    MODELPATH='./'
++    MODELPATH='/scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora'
+ else
+     MODELPATH=$2
+ fi
+ 
+ if [ ! -n "$3" ] ;then
+-    RESULT_DIR="./results/SMoLoRA/TextVQA_single"
++    RESULT_DIR="/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/TextVQA_single"
+ else
+     RESULT_DIR=$3
+ fi
+ 
+ for IDX in $(seq 0 $((CHUNKS-1))); do
+-    CUDA_VISIBLE_DEVICES=${GPULIST[$IDX]} python -m llava.eval.SMoLoRA.MET.model_text_vqa \
++    python -m llava.eval.SMoLoRA.MET.model_text_vqa \
+         --model-path $MODELPATH \
+-        --model-base /data/zqwang/moe_cl_data/checkpoint/vicuna-7b-v1.5 \
++        --model-base /scratch2/faransansj/CLMoE-VQE/models/vicuna \
+         --ins-type 1 \
+-        --question-file /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/TextVQA/val.json \
+-        --image-folder /data/zqwang/moe_cl_data/dataset \
++        --question-file /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/TextVQA/val.json \
++        --image-folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
+         --answers-file $RESULT_DIR/$STAGE/${CHUNKS}_${IDX}.jsonl \
+         --num-chunks $CHUNKS \
+         --chunk-idx $IDX \
+         --temperature 0 \
+         --conv-mode vicuna_v1 \
+-        --mm_pretrain /data/zqwang/moe_cl_data/checkpoint/llava-v1.5-mlp2x-336px-pretrain-vicuna-7b-v1.5/mm_projector.bin &
++        --mm_pretrain /scratch2/faransansj/CLMoE-VQE/models/projector/mm_projector.bin &
+ done
+ 
+ wait
+@@ -51,6 +51,6 @@
+ done
+ 
+ python llava/eval/SMoLoRA/Eval/eval_textvqa.py \
+-    --annotation-file /data/zqwang/moe_cl_data/dataset/TextVQA/TextVQA_0.5.1_val.json \
++    --annotation-file /scratch2/faransansj/ours-campaign-20261112/data/llava/TextVQA/TextVQA_0.5.1_val.json \
+     --result-file $output_file \
+     --output-dir $RESULT_DIR/$STAGE \
+diff --git a/scripts/SMoLoRA/Eval/3_eval_flickr.sh b/scripts/SMoLoRA/Eval/3_eval_flickr.sh
+--- a/scripts/SMoLoRA/Eval/3_eval_flickr.sh
++++ b/scripts/SMoLoRA/Eval/3_eval_flickr.sh
+@@ -12,30 +12,30 @@
+ fi
+ 
+ if [ ! -n "$2" ] ;then
+-    MODELPATH='./'
++    MODELPATH='/scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora'
+ else
+     MODELPATH=$2
+ fi
+ 
+ if [ ! -n "$3" ] ;then
+-    RESULT_DIR="./results/SMoLoRA/Flickr30k_single"
++    RESULT_DIR="/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/Flickr30k_single"
+ else
+     RESULT_DIR=$3
+ fi
+ 
+ for IDX in $(seq 0 $((CHUNKS-1))); do
+-    CUDA_VISIBLE_DEVICES=${GPULIST[$IDX]} python -m llava.eval.SMoLoRA.MET.model_caption \
++    python -m llava.eval.SMoLoRA.MET.model_caption \
+         --model-path $MODELPATH \
+-        --model-base /data/zqwang/moe_cl_data/checkpoint/vicuna-7b-v1.5 \
++        --model-base /scratch2/faransansj/CLMoE-VQE/models/vicuna \
+         --ins-type 2 \
+-        --question-file /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/Flickr30k/val.json \
+-        --image-folder /data/zqwang/moe_cl_data/dataset \
++        --question-file /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/Flickr30k/val.json \
++        --image-folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
+         --answers-file $RESULT_DIR/$STAGE/${CHUNKS}_${IDX}.jsonl \
+         --num-chunks $CHUNKS \
+         --chunk-idx $IDX \
+         --temperature 0 \
+         --conv-mode vicuna_v1 \
+-        --mm_pretrain /data/zqwang/moe_cl_data/checkpoint/llava-v1.5-mlp2x-336px-pretrain-vicuna-7b-v1.5/mm_projector.bin &
++        --mm_pretrain /scratch2/faransansj/CLMoE-VQE/models/projector/mm_projector.bin &
+ done
+ 
+ wait
+@@ -51,7 +51,7 @@
+ done
+ 
+ python llava/eval/SMoLoRA/Eval/eval_flickr30k_cider.py \
+-    --annotation-file /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/Flickr30k/val.json \
++    --annotation-file /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/Flickr30k/val.json \
+     --result-file $output_file \
+     --output-dir $RESULT_DIR/$STAGE \
+ 
+diff --git a/scripts/SMoLoRA/Eval/4_eval_imagenet.sh b/scripts/SMoLoRA/Eval/4_eval_imagenet.sh
+--- a/scripts/SMoLoRA/Eval/4_eval_imagenet.sh
++++ b/scripts/SMoLoRA/Eval/4_eval_imagenet.sh
+@@ -12,30 +12,30 @@
+ fi
+ 
+ if [ ! -n "$2" ] ;then
+-    MODELPATH='./'
++    MODELPATH='/scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora'
+ else
+     MODELPATH=$2
+ fi
+ 
+ if [ ! -n "$3" ] ;then
+-    RESULT_DIR="./results/SMoLoRA/ImageNet_single"
++    RESULT_DIR="/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/ImageNet_single"
+ else
+     RESULT_DIR=$3
+ fi
+ 
+ for IDX in $(seq 0 $((CHUNKS-1))); do
+-    CUDA_VISIBLE_DEVICES=${GPULIST[$IDX]} python -m llava.eval.SMoLoRA.MET.model_vqa_cc_instruction \
++    python -m llava.eval.SMoLoRA.MET.model_vqa_cc_instruction \
+         --model-path $MODELPATH \
+-        --model-base /data/zqwang/moe_cl_data/checkpoint/vicuna-7b-v1.5 \
++        --model-base /scratch2/faransansj/CLMoE-VQE/models/vicuna \
+         --ins-type 3 \
+-        --question-file /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/ImageNet/test.json \
+-        --image-folder /data/zqwang/moe_cl_data/dataset \
++        --question-file /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/ImageNet/test.json \
++        --image-folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
+         --answers-file $RESULT_DIR/$STAGE/${CHUNKS}_${IDX}.jsonl \
+         --num-chunks $CHUNKS \
+         --chunk-idx $IDX \
+         --temperature 0 \
+         --conv-mode vicuna_v1 \
+-        --mm_pretrain /data/zqwang/moe_cl_data/checkpoint/llava-v1.5-mlp2x-336px-pretrain-vicuna-7b-v1.5/mm_projector.bin &
++        --mm_pretrain /scratch2/faransansj/CLMoE-VQE/models/projector/mm_projector.bin &
+ done
+ 
+ wait
+@@ -51,7 +51,7 @@
+ done
+ 
+ python llava/eval/SMoLoRA/Eval/eval_ImagetNet.py \
+-    --test-file /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/ImageNet/test.json \
++    --test-file /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/ImageNet/test.json \
+     --result-file $output_file \
+     --output-dir $RESULT_DIR/$STAGE \
+ 
+diff --git a/scripts/SMoLoRA/Eval/5_eval_gqa.sh b/scripts/SMoLoRA/Eval/5_eval_gqa.sh
+--- a/scripts/SMoLoRA/Eval/5_eval_gqa.sh
++++ b/scripts/SMoLoRA/Eval/5_eval_gqa.sh
+@@ -12,30 +12,30 @@
+ fi
+ 
+ if [ ! -n "$2" ] ;then
+-    MODELPATH='./'
++    MODELPATH='/scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora'
+ else
+     MODELPATH=$2
+ fi
+ 
+ if [ ! -n "$3" ] ;then
+-    RESULT_DIR="./results/SMoLoRA/GQA_single"
++    RESULT_DIR="/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/GQA_single"
+ else
+     RESULT_DIR=$3
+ fi
+ 
+ for IDX in $(seq 0 $((CHUNKS-1))); do
+-    CUDA_VISIBLE_DEVICES=${GPULIST[$IDX]} python -m llava.eval.SMoLoRA.MET.model_gqa \
++    python -m llava.eval.SMoLoRA.MET.model_gqa \
+         --model-path $MODELPATH \
+-        --model-base /data/zqwang/moe_cl_data/checkpoint/vicuna-7b-v1.5 \
++        --model-base /scratch2/faransansj/CLMoE-VQE/models/vicuna \
+         --ins-type 4 \
+-        --question-file /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/GQA/test.json \
+-        --image-folder /data/zqwang/moe_cl_data/dataset \
++        --question-file /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/GQA/test.json \
++        --image-folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
+         --answers-file $RESULT_DIR/$STAGE/${CHUNKS}_${IDX}.jsonl \
+         --num-chunks $CHUNKS \
+         --chunk-idx $IDX \
+         --temperature 0 \
+         --conv-mode vicuna_v1 \
+-        --mm_pretrain /data/zqwang/moe_cl_data/checkpoint/llava-v1.5-mlp2x-336px-pretrain-vicuna-7b-v1.5/mm_projector.bin &
++        --mm_pretrain /scratch2/faransansj/CLMoE-VQE/models/projector/mm_projector.bin &
+ done
+ 
+ wait
+diff --git a/scripts/SMoLoRA/Eval/6_eval_vqav2.sh b/scripts/SMoLoRA/Eval/6_eval_vqav2.sh
+--- a/scripts/SMoLoRA/Eval/6_eval_vqav2.sh
++++ b/scripts/SMoLoRA/Eval/6_eval_vqav2.sh
+@@ -12,24 +12,24 @@
+ fi
+ 
+ if [ ! -n "$2" ] ;then
+-    MODELPATH='./'
++    MODELPATH='/scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora'
+ else
+     MODELPATH=$2
+ fi
+ 
+ if [ ! -n "$3" ] ;then
+-    RESULT_DIR="./results/SMoLoRA/VQAv2_single"
++    RESULT_DIR="/scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/VQAv2_single"
+ else
+     RESULT_DIR=$3
+ fi
+ 
+ for IDX in $(seq 0 $((CHUNKS-1))); do
+-    CUDA_VISIBLE_DEVICES=${GPULIST[$IDX]} python -m llava.eval.SMoLoRA.MET.model_vqa_cc_instruction \
++    python -m llava.eval.SMoLoRA.MET.model_vqa_cc_instruction \
+         --model-path $MODELPATH \
+-        --model-base /data/zqwang/moe_cl_data/checkpoint/vicuna-7b-v1.5 \
++        --model-base /scratch2/faransansj/CLMoE-VQE/models/vicuna \
+         --ins-type 5 \
+-        --question-file /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/VQAv2/val.json \
+-        --image-folder /data/zqwang/moe_cl_data/dataset \
++        --question-file /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/VQAv2/val.json \
++        --image-folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
+         --answers-file $RESULT_DIR/$STAGE/${CHUNKS}_${IDX}.jsonl \
+         --num-chunks $CHUNKS \
+         --chunk-idx $IDX \
+@@ -51,6 +51,6 @@
+ 
+ python llava/eval/SMoLoRA/Eval/eval_vqav2.py \
+     --result-file $output_file \
+-    --annotation-file /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/VQAv2/val.json \
++    --annotation-file /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/VQAv2/val.json \
+     --output-dir $RESULT_DIR/$STAGE \
+ 
+diff --git a/scripts/SMoLoRA/Eval/7_eval_vizwiz.sh b/scripts/SMoLoRA/Eval/7_eval_vizwiz.sh
+--- a/scripts/SMoLoRA/Eval/7_eval_vizwiz.sh
++++ b/scripts/SMoLoRA/Eval/7_eval_vizwiz.sh
+@@ -12,26 +12,26 @@
+ fi
+ 
+ if [ ! -n "$2" ] ;then
+-    MODELPATH='./'
++    MODELPATH='/scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora'
+ else
+     MODELPATH=$2
+ fi
+ 
+-RESULT_DIR="./results/SMoLoRA/VizWiz_single"
++RESULT_DIR="${3:?Pass the run-specific result directory as argument 3}"
+ 
+ for IDX in $(seq 0 $((CHUNKS-1))); do
+-    CUDA_VISIBLE_DEVICES=${GPULIST[$IDX]} python -m llava.eval.SMoLoRA.MET.model_vizwiz \
++    python -m llava.eval.SMoLoRA.MET.model_vizwiz \
+         --model-path $MODELPATH \
+-        --model-base /data/zqwang/moe_cl_data/checkpoint/vicuna-7b-v1.5 \
++        --model-base /scratch2/faransansj/CLMoE-VQE/models/vicuna \
+         --ins-type 1 \
+-        --question-file /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/VizWiz/val.json \
+-        --image-folder /data/zqwang/moe_cl_data/dataset \
++        --question-file /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/VizWiz/val.json \
++        --image-folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
+         --answers-file $RESULT_DIR/$STAGE/${CHUNKS}_${IDX}.jsonl \
+         --num-chunks $CHUNKS \
+         --chunk-idx $IDX \
+         --temperature 0 \
+         --conv-mode vicuna_v1 \
+-        --mm_pretrain /data/zqwang/moe_cl_data/checkpoint/llava-v1.5-mlp2x-336px-pretrain-vicuna-7b-v1.5/mm_projector.bin &
++        --mm_pretrain /scratch2/faransansj/CLMoE-VQE/models/projector/mm_projector.bin &
+ 
+ done
+ 
+@@ -49,5 +49,5 @@
+ 
+ python llava/eval/SMoLoRA/Eval/eval_vizwiz.py \
+     --result-file $output_file \
+-    --annotation-file /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/VizWiz/val.json \
++    --annotation-file /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/VizWiz/val.json \
+     --output-dir $RESULT_DIR/$STAGE \
+\ No newline at end of file
+diff --git a/scripts/SMoLoRA/Eval/8_eval_textcaps.sh b/scripts/SMoLoRA/Eval/8_eval_textcaps.sh
+--- a/scripts/SMoLoRA/Eval/8_eval_textcaps.sh
++++ b/scripts/SMoLoRA/Eval/8_eval_textcaps.sh
+@@ -12,26 +12,26 @@
+ fi
+ 
+ if [ ! -n "$2" ] ;then
+-    MODELPATH='./'
++    MODELPATH='/scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora'
+ else
+     MODELPATH=$2
+ fi
+ 
+-RESULT_DIR="./results/SMoLoRA/TextCaps_single"
++RESULT_DIR="${3:?Pass the run-specific result directory as argument 3}"
+ 
+ for IDX in $(seq 0 $((CHUNKS-1))); do
+-    CUDA_VISIBLE_DEVICES=${GPULIST[$IDX]} python -m llava.eval.SMoLoRA.MET.model_caption \
++    python -m llava.eval.SMoLoRA.MET.model_caption \
+         --model-path $MODELPATH \
+-        --model-base /data/zqwang/moe_cl_data/checkpoint/vicuna-7b-v1.5 \
++        --model-base /scratch2/faransansj/CLMoE-VQE/models/vicuna \
+         --ins-type 2 \
+-        --question-file /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/TextCaps/val.json \
+-        --image-folder /data/zqwang/moe_cl_data/dataset \
++        --question-file /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/TextCaps/val.json \
++        --image-folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
+         --answers-file $RESULT_DIR/$STAGE/${CHUNKS}_${IDX}.jsonl \
+         --num-chunks $CHUNKS \
+         --chunk-idx $IDX \
+         --temperature 0 \
+         --conv-mode vicuna_v1 \
+-        --mm_pretrain /data/zqwang/moe_cl_data/checkpoint/llava-v1.5-mlp2x-336px-pretrain-vicuna-7b-v1.5/mm_projector.bin &
++        --mm_pretrain /scratch2/faransansj/CLMoE-VQE/models/projector/mm_projector.bin &
+ done
+ 
+ wait
+@@ -47,7 +47,7 @@
+ done
+ 
+ python llava/eval/SMoLoRA/Eval/eval_textcaps_cider.py \
+-    --annotation-file /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/TextCaps/val.json \
++    --annotation-file /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/TextCaps/val.json \
+     --result-file $output_file \
+     --output-dir $RESULT_DIR/$STAGE \
+ 
+diff --git a/scripts/SMoLoRA/Eval/9_eval_ocrvqa.sh b/scripts/SMoLoRA/Eval/9_eval_ocrvqa.sh
+--- a/scripts/SMoLoRA/Eval/9_eval_ocrvqa.sh
++++ b/scripts/SMoLoRA/Eval/9_eval_ocrvqa.sh
+@@ -12,20 +12,20 @@
+ fi
+ 
+ if [ ! -n "$2" ] ;then
+-    MODELPATH='./'
++    MODELPATH='/scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora'
+ else
+     MODELPATH=$2
+ fi
+ 
+-RESULT_DIR="./results/SMoLoRA/OCRVQA_single"
++RESULT_DIR="${3:?Pass the run-specific result directory as argument 3}"
+ 
+ for IDX in $(seq 0 $((CHUNKS-1))); do
+-    CUDA_VISIBLE_DEVICES=${GPULIST[$IDX]} python -m llava.eval.SMoLoRA.MET.model_ocr_vqa \
++    python -m llava.eval.SMoLoRA.MET.model_ocr_vqa \
+         --model-path $MODELPATH \
+-        --model-base /data/zqwang/moe_cl_data/checkpoint/vicuna-7b-v1.5 \
++        --model-base /scratch2/faransansj/CLMoE-VQE/models/vicuna \
+         --ins-type 1 \
+-        --question-file /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/OCRVQA/test.json \
+-        --image-folder /data/zqwang/moe_cl_data/dataset \
++        --question-file /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/OCRVQA/test.json \
++        --image-folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
+         --answers-file $RESULT_DIR/$STAGE/${CHUNKS}_${IDX}.jsonl \
+         --num-chunks $CHUNKS \
+         --chunk-idx $IDX \
+@@ -46,6 +46,6 @@
+ done
+ 
+ python llava/eval/SMoLoRA/Eval/eval_ocrvqa.py \
+-    --annotation-file /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/OCRVQA/test.json \
++    --annotation-file /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/OCRVQA/test.json \
+     --result-file $output_file \
+     --output-dir $RESULT_DIR/$STAGE \
+diff --git a/scripts/SMoLoRA/Eval/eval_all.sh b/scripts/SMoLoRA/Eval/eval_all.sh
+--- a/scripts/SMoLoRA/Eval/eval_all.sh
++++ b/scripts/SMoLoRA/Eval/eval_all.sh
+@@ -1,37 +1,37 @@
+ # met test
+-# CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/1_eval_sqa.sh ScienceQA_MET_bioexpert /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/ScienceQA/llava-1.5-7b-lora
+-# CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/2_eval_textqa.sh TextVQA_MET_bioexpert /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/TextVQA/llava-1.5-7b-lora
+-# CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/3_eval_flickr.sh Flickr30k_MET_bioexpert /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/Flickr30k/llava-1.5-7b-lora
+-# CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/4_eval_imagenet.sh ImageNet_MET_bioexpert /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/ImageNet/llava-1.5-7b-lora
+-# CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/5_eval_gqa.sh GQA_MET_bioexpert /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/GQA/llava-1.5-7b-lora
+-# CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/CoIN/Eval_newbench_met/6_eval_vqav2.sh VQAv2_MET_bioexpert /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/VQAv2/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/1_eval_sqa.sh ScienceQA_MET_bioexpert /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/ScienceQA/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/2_eval_textqa.sh TextVQA_MET_bioexpert /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/TextVQA/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/3_eval_flickr.sh Flickr30k_MET_bioexpert /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/Flickr30k/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/4_eval_imagenet.sh ImageNet_MET_bioexpert /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/ImageNet/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/5_eval_gqa.sh GQA_MET_bioexpert /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/GQA/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/6_eval_vqav2.sh VQAv2_MET_bioexpert /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/VQAv2/llava-1.5-7b-lora
+ 
+-# CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/1_eval_sqa.sh TextVQA_MET_bioexpert /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/TextVQA/llava-1.5-7b-lora
+-# CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/1_eval_sqa.sh Flickr30k_MET_bioexpert /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/Flickr30k/llava-1.5-7b-lora
+-# CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/1_eval_sqa.sh ImageNet_MET_bioexpert /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/ImageNet/llava-1.5-7b-lora
+-# CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/1_eval_sqa.sh GQA_MET_bioexpert /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/GQA/llava-1.5-7b-lora
+-# CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/1_eval_sqa.sh VQAv2_MET_bioexpert /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/VQAv2/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/1_eval_sqa.sh TextVQA_MET_bioexpert /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/TextVQA/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/1_eval_sqa.sh Flickr30k_MET_bioexpert /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/Flickr30k/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/1_eval_sqa.sh ImageNet_MET_bioexpert /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/ImageNet/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/1_eval_sqa.sh GQA_MET_bioexpert /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/GQA/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/1_eval_sqa.sh VQAv2_MET_bioexpert /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/VQAv2/llava-1.5-7b-lora
+ 
+-# CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/2_eval_textqa.sh Flickr30k_MET_bioexpert /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/Flickr30k/llava-1.5-7b-lora
+-# CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/2_eval_textqa.sh ImageNet_MET_bioexpert /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/ImageNet/llava-1.5-7b-lora
+-# CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/2_eval_textqa.sh GQA_MET_bioexpert /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/GQA/llava-1.5-7b-lora
+-# CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/2_eval_textqa.sh VQAv2_MET_bioexpert /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/VQAv2/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/2_eval_textqa.sh Flickr30k_MET_bioexpert /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/Flickr30k/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/2_eval_textqa.sh ImageNet_MET_bioexpert /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/ImageNet/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/2_eval_textqa.sh GQA_MET_bioexpert /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/GQA/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/2_eval_textqa.sh VQAv2_MET_bioexpert /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/VQAv2/llava-1.5-7b-lora
+ 
+-# CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/3_eval_flickr.sh ImageNet_MET_bioexpert /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/ImageNet/llava-1.5-7b-lora
+-# CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/3_eval_flickr.sh GQA_MET_bioexpert /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/GQA/llava-1.5-7b-lora
+-# CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/3_eval_flickr.sh VQAv2_MET_bioexpert /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/VQAv2/llava-1.5-7b-lora 
++# bash ./scripts/SMoLoRA/Eval/3_eval_flickr.sh ImageNet_MET_bioexpert /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/ImageNet/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/3_eval_flickr.sh GQA_MET_bioexpert /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/GQA/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/3_eval_flickr.sh VQAv2_MET_bioexpert /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/VQAv2/llava-1.5-7b-lora 
+ 
+-# CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/4_eval_imagenet.sh GQA_MET_bioexpert /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/GQA/llava-1.5-7b-lora
+-# CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/4_eval_imagenet.sh VQAv2_MET_bioexpert /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/VQAv2/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/4_eval_imagenet.sh GQA_MET_bioexpert /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/GQA/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/4_eval_imagenet.sh VQAv2_MET_bioexpert /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/VQAv2/llava-1.5-7b-lora
+ 
+-# CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/5_eval_gqa.sh VQAv2_MET_bioexpert /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/VQAv2/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/5_eval_gqa.sh VQAv2_MET_bioexpert /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert/VQAv2/llava-1.5-7b-lora
+ 
+ ### zero-shot
+-# CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/CoIN/Eval_newbench_met/7_eval_vizwiz.sh VQAv2_MET_bioexpert_attention /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert_attention/VQAv2/llava-1.5-7b-lora
+-# CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/CoIN/Eval_newbench_met/8_eval_textcaps.sh VQAv2_MET_bioexpert_mgk /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert_mgk/VQAv2/llava-1.5-7b-lora
+-# CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/CoIN/Eval_newbench_met/9_eval_coco.sh VQAv2_MET_bioexpert_mgk /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert_mgk/VQAv2/llava-1.5-7b-lora
+-# CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/CoIN/Eval_newbench_met/10_eval_ocrvqa.sh VQAv2_MET_bioexpert_mgk /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert_mgk/VQAv2/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/7_eval_vizwiz.sh VQAv2_MET_bioexpert_attention /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert_attention/VQAv2/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/8_eval_textcaps.sh VQAv2_MET_bioexpert_mgk /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert_mgk/VQAv2/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/9_eval_coco.sh VQAv2_MET_bioexpert_mgk /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert_mgk/VQAv2/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/10_eval_ocrvqa.sh VQAv2_MET_bioexpert_mgk /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_bioexpert_mgk/VQAv2/llava-1.5-7b-lora
+ 
+-# CUDA_VISIBLE_DEVICES=7 bash ./scripts/CoIN/Eval_newbench_met/6_eval_vqav2.sh VQAv2_MET_bioexpert_testone /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_single_type/MoeLoRA_expert8_bioexpert_align/VQAv2/llava-1.5-7b-lora ./results/Newbench/MET/VQAv2
++# bash ./scripts/SMoLoRA/Eval/6_eval_vqav2.sh VQAv2_MET_bioexpert_testone /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_single_type/MoeLoRA_expert8_bioexpert_align/VQAv2/llava-1.5-7b-lora ./results/Newbench/MET/VQAv2
+ 
+-CUDA_VISIBLE_DEVICES=7 bash ./scripts/CoIN/Eval_newbench_met/12_eval_llavamet.sh VQAv2_MET_bioexpert /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_single_type/MoeLoRA_expert8_bioexpert_align/VQAv2/llava-1.5-7b-lora ./results/Newbench/MET/LLaVAMET
++bash ./scripts/SMoLoRA/Eval/12_eval_llavamet.sh VQAv2_MET_bioexpert /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_single_type/MoeLoRA_expert8_bioexpert_align/VQAv2/llava-1.5-7b-lora ./results/Newbench/MET/LLaVAMET
+diff --git a/scripts/SMoLoRA/Eval/eval_all_2.sh b/scripts/SMoLoRA/Eval/eval_all_2.sh
+--- a/scripts/SMoLoRA/Eval/eval_all_2.sh
++++ b/scripts/SMoLoRA/Eval/eval_all_2.sh
+@@ -1,27 +1,27 @@
+ # sequential-finetune test
+-# CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/1_eval_sqa.sh ScienceQA_MET /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/ScienceQA/llava-1.5-7b-lora
+-# CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/2_eval_textqa.sh TextVQA_MET /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/TextVQA/llava-1.5-7b-lora
+-# CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/3_eval_flickr.sh Flickr30k_MET /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/Flickr30k/llava-1.5-7b-lora
+-# CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/4_eval_imagenet.sh ImageNet_MET /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/ImageNet/llava-1.5-7b-lora
+-# CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/5_eval_gqa.sh GQA_MET /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/GQA/llava-1.5-7b-lora
+-# CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/6_eval_vqav2.sh VQAv2_MET /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/VQAv2/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/1_eval_sqa.sh ScienceQA_MET /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/ScienceQA/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/2_eval_textqa.sh TextVQA_MET /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/TextVQA/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/3_eval_flickr.sh Flickr30k_MET /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/Flickr30k/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/4_eval_imagenet.sh ImageNet_MET /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/ImageNet/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/5_eval_gqa.sh GQA_MET /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/GQA/llava-1.5-7b-lora
++# bash ./scripts/SMoLoRA/Eval/6_eval_vqav2.sh VQAv2_MET /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/VQAv2/llava-1.5-7b-lora
+ 
+-CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/1_eval_sqa.sh TextVQA_MET /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/TextVQA/llava-1.5-7b-lora
+-CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/1_eval_sqa.sh Flickr30k_MET /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/Flickr30k/llava-1.5-7b-lora
+-CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/1_eval_sqa.sh ImageNet_MET /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/ImageNet/llava-1.5-7b-lora
+-CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/1_eval_sqa.sh GQA_MET /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/GQA/llava-1.5-7b-lora
+-CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/1_eval_sqa.sh VQAv2_MET /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/VQAv2/llava-1.5-7b-lora
++bash ./scripts/SMoLoRA/Eval/1_eval_sqa.sh TextVQA_MET /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/TextVQA/llava-1.5-7b-lora
++bash ./scripts/SMoLoRA/Eval/1_eval_sqa.sh Flickr30k_MET /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/Flickr30k/llava-1.5-7b-lora
++bash ./scripts/SMoLoRA/Eval/1_eval_sqa.sh ImageNet_MET /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/ImageNet/llava-1.5-7b-lora
++bash ./scripts/SMoLoRA/Eval/1_eval_sqa.sh GQA_MET /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/GQA/llava-1.5-7b-lora
++bash ./scripts/SMoLoRA/Eval/1_eval_sqa.sh VQAv2_MET /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/VQAv2/llava-1.5-7b-lora
+ 
+-CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/2_eval_textqa.sh Flickr30k_MET /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/Flickr30k/llava-1.5-7b-lora
+-CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/2_eval_textqa.sh ImageNet_MET /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/ImageNet/llava-1.5-7b-lora
+-CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/2_eval_textqa.sh GQA_MET /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/GQA/llava-1.5-7b-lora
+-CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/2_eval_textqa.sh VQAv2_MET /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/VQAv2/llava-1.5-7b-lora
++bash ./scripts/SMoLoRA/Eval/2_eval_textqa.sh Flickr30k_MET /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/Flickr30k/llava-1.5-7b-lora
++bash ./scripts/SMoLoRA/Eval/2_eval_textqa.sh ImageNet_MET /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/ImageNet/llava-1.5-7b-lora
++bash ./scripts/SMoLoRA/Eval/2_eval_textqa.sh GQA_MET /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/GQA/llava-1.5-7b-lora
++bash ./scripts/SMoLoRA/Eval/2_eval_textqa.sh VQAv2_MET /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/VQAv2/llava-1.5-7b-lora
+ 
+-CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/3_eval_flickr.sh ImageNet_MET /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/ImageNet/llava-1.5-7b-lora
+-CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/3_eval_flickr.sh GQA_MET /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/GQA/llava-1.5-7b-lora
+-CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/3_eval_flickr.sh VQAv2_MET /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/VQAv2/llava-1.5-7b-lora
++bash ./scripts/SMoLoRA/Eval/3_eval_flickr.sh ImageNet_MET /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/ImageNet/llava-1.5-7b-lora
++bash ./scripts/SMoLoRA/Eval/3_eval_flickr.sh GQA_MET /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/GQA/llava-1.5-7b-lora
++bash ./scripts/SMoLoRA/Eval/3_eval_flickr.sh VQAv2_MET /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/VQAv2/llava-1.5-7b-lora
+ 
+-CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/4_eval_imagenet.sh GQA_MET /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/GQA/llava-1.5-7b-lora
+-CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/4_eval_imagenet.sh VQAv2_MET /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/VQAv2/llava-1.5-7b-lora
++bash ./scripts/SMoLoRA/Eval/4_eval_imagenet.sh GQA_MET /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/GQA/llava-1.5-7b-lora
++bash ./scripts/SMoLoRA/Eval/4_eval_imagenet.sh VQAv2_MET /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/VQAv2/llava-1.5-7b-lora
+ 
+-CUDA_VISIBLE_DEVICES=0,1,2,3 bash ./scripts/CoIN/Eval_newbench_met/5_eval_gqa.sh VQAv2_MET /data/zqwang/moe_cl_data/checkpoint/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/VQAv2/llava-1.5-7b-lora
+\ No newline at end of file
++bash ./scripts/SMoLoRA/Eval/5_eval_gqa.sh VQAv2_MET /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/Coin/Instruction_newbench_type1/MoeLoRA_expert8_top2/VQAv2/llava-1.5-7b-lora
+\ No newline at end of file
+diff --git a/scripts/SMoLoRA/Eval_IF/eval_if.sh b/scripts/SMoLoRA/Eval_IF/eval_if.sh
+--- a/scripts/SMoLoRA/Eval_IF/eval_if.sh
++++ b/scripts/SMoLoRA/Eval_IF/eval_if.sh
+@@ -1,53 +1,53 @@
+ 
+ 
+ python llava/eval/SMoLoRA/Eval/eval_scienceqa_instruction.py \
+-    --result-file ./results/SMoLoRA/ScienceQA_single/VQAv2_smolora_single/merge.jsonl \
+-    --output-file ./results/SMoLoRA/ScienceQA_single/VQAv2_smolora_single/eval_if_output.jsonl \
++    --result-file /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/ScienceQA_single/VQAv2_smolora_single/merge.jsonl \
++    --output-file /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/ScienceQA_single/VQAv2_smolora_single/eval_if_output.jsonl \
+ 
+ python llava/eval/SMoLoRA/Eval/eval_vqa_instruction.py \
+-    --annotation-file /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/TextVQA/val.json \
+-    --result-file ./results/SMoLoRA/TextVQA_single/VQAv2_smolora_single/merge.jsonl \
+-    --output-file ./results/SMoLoRA/TextVQA_single/VQAv2_smolora_single/eval_if_output.jsonl \
++    --annotation-file /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/TextVQA/val.json \
++    --result-file /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/TextVQA_single/VQAv2_smolora_single/merge.jsonl \
++    --output-file /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/TextVQA_single/VQAv2_smolora_single/eval_if_output.jsonl \
+ 
+ python llava/eval/SMoLoRA/Eval/eval_caption_instruction.py \
+-    --annotation-file /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/Flickr30k/val.json \
+-    --result-file ./results/SMoLoRA/Flickr30k_single/VQAv2_smolora_single/merge.jsonl \
+-    --output-file ./results/SMoLoRA/Flickr30k_single/VQAv2_smolora_single/eval_if_output.jsonl \
++    --annotation-file /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/Flickr30k/val.json \
++    --result-file /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/Flickr30k_single/VQAv2_smolora_single/merge.jsonl \
++    --output-file /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/Flickr30k_single/VQAv2_smolora_single/eval_if_output.jsonl \
+ 
+ python llava/eval/SMoLoRA/Eval/eval_vqa_instruction.py \
+-    --annotation-file /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/ImageNet/test.json \
+-    --result-file ./results/SMoLoRA/ImageNet_single/VQAv2_smolora_single/merge.jsonl \
+-    --output-file ./results/SMoLoRA/ImageNet_single/VQAv2_smolora_single/eval_if_output.jsonl \
++    --annotation-file /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/ImageNet/test.json \
++    --result-file /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/ImageNet_single/VQAv2_smolora_single/merge.jsonl \
++    --output-file /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/ImageNet_single/VQAv2_smolora_single/eval_if_output.jsonl \
+ 
+ python llava/eval/SMoLoRA/Eval/eval_vqa_instruction.py \
+-    --annotation-file /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/GQA/test.json \
+-    --result-file ./results/SMoLoRA/GQA_single/VQAv2_smolora_single/merge.jsonl \
+-    --output-file ./results/SMoLoRA/GQA_single/VQAv2_smolora_single/eval_if_output.jsonl \
++    --annotation-file /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/GQA/test.json \
++    --result-file /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/GQA_single/VQAv2_smolora_single/merge.jsonl \
++    --output-file /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/GQA_single/VQAv2_smolora_single/eval_if_output.jsonl \
+ 
+ python llava/eval/SMoLoRA/Eval/eval_vqa_instruction.py \
+-    --annotation-file /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/VQAv2/val.json \
+-    --result-file ./results/SMoLoRA/VQAv2_single/VQAv2_smolora_single/merge.jsonl \
+-    --output-file ./results/SMoLoRA/VQAv2_single/VQAv2_smolora_single/eval_if_output.jsonl \
++    --annotation-file /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/VQAv2/val.json \
++    --result-file /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/VQAv2_single/VQAv2_smolora_single/merge.jsonl \
++    --output-file /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/VQAv2_single/VQAv2_smolora_single/eval_if_output.jsonl \
+ 
+ python llava/eval/SMoLoRA/Eval/eval_vqa_instruction.py \
+-    --annotation-file /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/VizWiz/val.json \
+-    --result-file ./results/SMoLoRA/VizWiz_single/VQAv2_smolora_single/merge.jsonl \
+-    --output-file ./results/SMoLoRA/VizWiz_single/VQAv2_smolora_single/eval_if_output.jsonl \
++    --annotation-file /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/VizWiz/val.json \
++    --result-file /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/VizWiz_single/VQAv2_smolora_single/merge.jsonl \
++    --output-file /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/VizWiz_single/VQAv2_smolora_single/eval_if_output.jsonl \
+ 
+ python llava/eval/SMoLoRA/Eval/eval_caption_instruction.py \
+-    --annotation-file /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/TextCaps/val.json \
+-    --result-file ./results/SMoLoRA/TextCaps_single/VQAv2_smolora_single/merge.jsonl \
+-    --output-file ./results/SMoLoRA/TextCaps_single/VQAv2_smolora_single/eval_if_output.jsonl \
++    --annotation-file /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/TextCaps/val.json \
++    --result-file /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/TextCaps_single/VQAv2_smolora_single/merge.jsonl \
++    --output-file /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/TextCaps_single/VQAv2_smolora_single/eval_if_output.jsonl \
+ 
+ python llava/eval/SMoLoRA/Eval/eval_vqa_instruction.py \
+-    --annotation-file /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/OCRVQA/test.json \
+-    --result-file ./results/SMoLoRA/OCRVQA_single/VQAv2_smolora_single/merge.jsonl \
+-    --output-file ./results/SMoLoRA/OCRVQA_single/VQAv2_smolora_single/eval_if_output.jsonl \
++    --annotation-file /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/OCRVQA/test.json \
++    --result-file /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/OCRVQA_single/VQAv2_smolora_single/merge.jsonl \
++    --output-file /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/OCRVQA_single/VQAv2_smolora_single/eval_if_output.jsonl \
+ 
+ python llava/eval/SMoLoRA/Eval/eval_vqa_instruction.py \
+-    --annotation-file /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/Places365/val.json \
+-    --result-file ./results/SMoLoRA/Places365_single_5shot/VQAv2_smolora_single/merge.jsonl \
+-    --output-file ./results/SMoLoRA/Places365_single_5shot/VQAv2_smolora_single/eval_if_output.jsonl \
++    --annotation-file /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/Places365/val.json \
++    --result-file /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/Places365_single_5shot/VQAv2_smolora_single/merge.jsonl \
++    --output-file /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/Places365_single_5shot/VQAv2_smolora_single/eval_if_output.jsonl \
+ 
+ 
+ 
+diff --git a/scripts/SMoLoRA/Train_Eval/1_Science.sh b/scripts/SMoLoRA/Train_Eval/1_Science.sh
+--- a/scripts/SMoLoRA/Train_Eval/1_Science.sh
++++ b/scripts/SMoLoRA/Train_Eval/1_Science.sh
+@@ -9,18 +9,18 @@
+ # MODEL_VERSION="Llama-2-7b-chat-hf"
+ ################## LLaMA-2 ##################
+ 
+-deepspeed --include localhost:4,5,6,7 --master_port 29600 llava/train/train_mem_SMoLoRA.py \
++deepspeed --num_gpus 4 --master_port 29600 llava/train/train_mem_SMoLoRA.py \
+     --deepspeed ./scripts/zero3_offload.json \
+     --lora_enable True --lora_r 128 --lora_alpha 256 --mm_projector_lr 2e-5 \
+     --expert_num 8 \
+     --ins_type 0 \
+-    --ins_emb playground/ins_emb_single.pkl \
+-    --model_name_or_path /data_ssd/zqwang/model/vicuna-7b-v1.5 \
+-    --pretrain_mm_mlp_adapter /data/zqwang/moe_cl_data/checkpoint/llava-v1.5-mlp2x-336px-pretrain-vicuna-7b-v1.5/mm_projector.bin \
++    --ins_emb /scratch2/faransansj/ours-campaign-20261112/c/playground/ins_emb_single.pkl \
++    --model_name_or_path /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++    --pretrain_mm_mlp_adapter /scratch2/faransansj/CLMoE-VQE/models/projector/mm_projector.bin \
+     --version $PROMPT_VERSION \
+-    --data_path /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/ScienceQA/train.json \
+-    --image_folder /data/zqwang/moe_cl_data/dataset \
+-    --vision_tower /data/zqwang/moe_cl_data/checkpoint/clip-vit-large-patch14-336 \
++    --data_path /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/ScienceQA/train.json \
++    --image_folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
++    --vision_tower /scratch2/faransansj/CLMoE-VQE/models/clip \
+     --mm_projector_type mlp2x_gelu \
+     --mm_vision_select_layer -2 \
+     --mm_use_im_start_end False \
+@@ -28,7 +28,7 @@
+     --image_aspect_ratio pad \
+     --group_by_modality_length True \
+     --bf16 True \
+-    --output_dir /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/ScienceQA/llava-1.5-7b-lora \
++    --output_dir /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/ScienceQA/llava-1.5-7b-lora \
+     --num_train_epochs 1 \
+     --per_device_train_batch_size 8 \
+     --per_device_eval_batch_size 16 \
+diff --git a/scripts/SMoLoRA/Train_Eval/2_TextVQA.sh b/scripts/SMoLoRA/Train_Eval/2_TextVQA.sh
+--- a/scripts/SMoLoRA/Train_Eval/2_TextVQA.sh
++++ b/scripts/SMoLoRA/Train_Eval/2_TextVQA.sh
+@@ -9,19 +9,19 @@
+ # MODEL_VERSION="Llama-2-7b-chat-hf"
+ ################## LLaMA-2 ##################
+ 
+-deepspeed --include localhost:4,5,6,7 --master_port 29600 llava/train/train_mem_SMoLoRA.py \
++deepspeed --num_gpus 4 --master_port 29600 llava/train/train_mem_SMoLoRA.py \
+     --deepspeed ./scripts/zero3_offload.json \
+     --lora_enable True --lora_r 128 --lora_alpha 256 --mm_projector_lr 2e-5 \
+     --expert_num 8 \
+     --ins_type 1 \
+-    --ins_emb playground/ins_emb_single.pkl \
+-    --model_name_or_path /data_ssd/zqwang/model/vicuna-7b-v1.5 \
+-    --pretrain_mm_mlp_adapter /data/zqwang/moe_cl_data/checkpoint/llava-v1.5-mlp2x-336px-pretrain-vicuna-7b-v1.5/mm_projector.bin \
+-    --previous_task_model_path /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/ScienceQA/llava-1.5-7b-lora \
++    --ins_emb /scratch2/faransansj/ours-campaign-20261112/c/playground/ins_emb_single.pkl \
++    --model_name_or_path /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++    --pretrain_mm_mlp_adapter /scratch2/faransansj/CLMoE-VQE/models/projector/mm_projector.bin \
++    --previous_task_model_path /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/ScienceQA/llava-1.5-7b-lora \
+     --version $PROMPT_VERSION \
+-    --data_path /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/TextVQA/train.json \
+-    --image_folder /data/zqwang/moe_cl_data/dataset \
+-    --vision_tower /data/zqwang/moe_cl_data/checkpoint/clip-vit-large-patch14-336 \
++    --data_path /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/TextVQA/train.json \
++    --image_folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
++    --vision_tower /scratch2/faransansj/CLMoE-VQE/models/clip \
+     --mm_projector_type mlp2x_gelu \
+     --mm_vision_select_layer -2 \
+     --mm_use_im_start_end False \
+@@ -29,7 +29,7 @@
+     --image_aspect_ratio pad \
+     --group_by_modality_length True \
+     --bf16 True \
+-    --output_dir /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/TextVQA/llava-1.5-7b-lora \
++    --output_dir /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/TextVQA/llava-1.5-7b-lora \
+     --num_train_epochs 1 \
+     --per_device_train_batch_size 8 \
+     --per_device_eval_batch_size 16 \
+diff --git a/scripts/SMoLoRA/Train_Eval/3_Flickr30k.sh b/scripts/SMoLoRA/Train_Eval/3_Flickr30k.sh
+--- a/scripts/SMoLoRA/Train_Eval/3_Flickr30k.sh
++++ b/scripts/SMoLoRA/Train_Eval/3_Flickr30k.sh
+@@ -9,19 +9,19 @@
+ # MODEL_VERSION="Llama-2-7b-chat-hf"
+ ################## LLaMA-2 ##################
+ 
+-deepspeed --include localhost:4,5,6,7 --master_port 29600 llava/train/train_mem_SMoLoRA.py \
++deepspeed --num_gpus 4 --master_port 29600 llava/train/train_mem_SMoLoRA.py \
+     --deepspeed ./scripts/zero3_offload.json \
+     --lora_enable True --lora_r 128 --lora_alpha 256 --mm_projector_lr 2e-5 \
+     --expert_num 8 \
+     --ins_type 2 \
+-    --ins_emb playground/ins_emb_single.pkl \
+-    --pretrain_mm_mlp_adapter /data/zqwang/moe_cl_data/checkpoint/llava-v1.5-mlp2x-336px-pretrain-vicuna-7b-v1.5/mm_projector.bin \
+-    --model_name_or_path /data_ssd/zqwang/model/vicuna-7b-v1.5 \
+-    --previous_task_model_path /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/TextVQA/llava-1.5-7b-lora \
++    --ins_emb /scratch2/faransansj/ours-campaign-20261112/c/playground/ins_emb_single.pkl \
++    --pretrain_mm_mlp_adapter /scratch2/faransansj/CLMoE-VQE/models/projector/mm_projector.bin \
++    --model_name_or_path /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++    --previous_task_model_path /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/TextVQA/llava-1.5-7b-lora \
+     --version $PROMPT_VERSION \
+-    --data_path /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/Flickr30k/train.json \
+-    --image_folder /data/zqwang/moe_cl_data/dataset \
+-    --vision_tower /data/zqwang/moe_cl_data/checkpoint/clip-vit-large-patch14-336 \
++    --data_path /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/Flickr30k/train.json \
++    --image_folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
++    --vision_tower /scratch2/faransansj/CLMoE-VQE/models/clip \
+     --mm_projector_type mlp2x_gelu \
+     --mm_vision_select_layer -2 \
+     --mm_use_im_start_end False \
+@@ -29,7 +29,7 @@
+     --image_aspect_ratio pad \
+     --group_by_modality_length True \
+     --bf16 True \
+-    --output_dir /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/Flickr30k/llava-1.5-7b-lora \
++    --output_dir /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/Flickr30k/llava-1.5-7b-lora \
+     --num_train_epochs 1 \
+     --per_device_train_batch_size 8 \
+     --per_device_eval_batch_size 16 \
+diff --git a/scripts/SMoLoRA/Train_Eval/4_ImageNet.sh b/scripts/SMoLoRA/Train_Eval/4_ImageNet.sh
+--- a/scripts/SMoLoRA/Train_Eval/4_ImageNet.sh
++++ b/scripts/SMoLoRA/Train_Eval/4_ImageNet.sh
+@@ -9,19 +9,19 @@
+ # MODEL_VERSION="Llama-2-7b-chat-hf"
+ ################## LLaMA-2 ##################
+ 
+-deepspeed --include localhost:4,5,6,7 --master_port 29600 llava/train/train_mem_SMoLoRA.py \
++deepspeed --num_gpus 4 --master_port 29600 llava/train/train_mem_SMoLoRA.py \
+     --deepspeed ./scripts/zero3_offload.json \
+     --lora_enable True --lora_r 128 --lora_alpha 256 --mm_projector_lr 2e-5 \
+     --expert_num 8 \
+     --ins_type 3 \
+-    --ins_emb playground/ins_emb_single.pkl \
+-    --model_name_or_path /data_ssd/zqwang/model/vicuna-7b-v1.5 \
+-    --pretrain_mm_mlp_adapter /data/zqwang/moe_cl_data/checkpoint/llava-v1.5-mlp2x-336px-pretrain-vicuna-7b-v1.5/mm_projector.bin \
+-    --previous_task_model_path /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/Flickr30k/llava-1.5-7b-lora \
++    --ins_emb /scratch2/faransansj/ours-campaign-20261112/c/playground/ins_emb_single.pkl \
++    --model_name_or_path /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++    --pretrain_mm_mlp_adapter /scratch2/faransansj/CLMoE-VQE/models/projector/mm_projector.bin \
++    --previous_task_model_path /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/Flickr30k/llava-1.5-7b-lora \
+     --version $PROMPT_VERSION \
+-    --data_path /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/ImageNet/train.json \
+-    --image_folder /data/zqwang/moe_cl_data/dataset \
+-    --vision_tower /data/zqwang/moe_cl_data/checkpoint/clip-vit-large-patch14-336 \
++    --data_path /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/ImageNet/train.json \
++    --image_folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
++    --vision_tower /scratch2/faransansj/CLMoE-VQE/models/clip \
+     --mm_projector_type mlp2x_gelu \
+     --mm_vision_select_layer -2 \
+     --mm_use_im_start_end False \
+@@ -29,7 +29,7 @@
+     --image_aspect_ratio pad \
+     --group_by_modality_length True \
+     --bf16 True \
+-    --output_dir /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/ImageNet/llava-1.5-7b-lora \
++    --output_dir /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/ImageNet/llava-1.5-7b-lora \
+     --num_train_epochs 1 \
+     --per_device_train_batch_size 8 \
+     --per_device_eval_batch_size 16 \
+diff --git a/scripts/SMoLoRA/Train_Eval/5_GQA.sh b/scripts/SMoLoRA/Train_Eval/5_GQA.sh
+--- a/scripts/SMoLoRA/Train_Eval/5_GQA.sh
++++ b/scripts/SMoLoRA/Train_Eval/5_GQA.sh
+@@ -9,19 +9,19 @@
+ # MODEL_VERSION="Llama-2-7b-chat-hf"
+ ################## LLaMA-2 ##################
+ 
+-deepspeed --include localhost:4,5,6,7 --master_port 29600 llava/train/train_mem_SMoLoRA.py \
++deepspeed --num_gpus 4 --master_port 29600 llava/train/train_mem_SMoLoRA.py \
+     --deepspeed ./scripts/zero3_offload.json \
+     --lora_enable True --lora_r 128 --lora_alpha 256 --mm_projector_lr 2e-5 \
+     --expert_num 8 \
+     --ins_type 4 \
+-    --ins_emb playground/ins_emb_single.pkl \
+-    --model_name_or_path /data_ssd/zqwang/model/vicuna-7b-v1.5 \
+-    --pretrain_mm_mlp_adapter /data/zqwang/moe_cl_data/checkpoint/llava-v1.5-mlp2x-336px-pretrain-vicuna-7b-v1.5/mm_projector.bin \
+-    --previous_task_model_path /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/ImageNet/llava-1.5-7b-lora \
++    --ins_emb /scratch2/faransansj/ours-campaign-20261112/c/playground/ins_emb_single.pkl \
++    --model_name_or_path /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++    --pretrain_mm_mlp_adapter /scratch2/faransansj/CLMoE-VQE/models/projector/mm_projector.bin \
++    --previous_task_model_path /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/ImageNet/llava-1.5-7b-lora \
+     --version $PROMPT_VERSION \
+-    --data_path /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/GQA/train.json \
+-    --image_folder /data/zqwang/moe_cl_data/dataset \
+-    --vision_tower /data/zqwang/moe_cl_data/checkpoint/clip-vit-large-patch14-336 \
++    --data_path /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/GQA/train.json \
++    --image_folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
++    --vision_tower /scratch2/faransansj/CLMoE-VQE/models/clip \
+     --mm_projector_type mlp2x_gelu \
+     --mm_vision_select_layer -2 \
+     --mm_use_im_start_end False \
+@@ -29,7 +29,7 @@
+     --image_aspect_ratio pad \
+     --group_by_modality_length True \
+     --bf16 True \
+-    --output_dir /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/GQA/llava-1.5-7b-lora \
++    --output_dir /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/GQA/llava-1.5-7b-lora \
+     --num_train_epochs 1 \
+     --per_device_train_batch_size 4 \
+     --per_device_eval_batch_size 16 \
+diff --git a/scripts/SMoLoRA/Train_Eval/6_vqav2.sh b/scripts/SMoLoRA/Train_Eval/6_vqav2.sh
+--- a/scripts/SMoLoRA/Train_Eval/6_vqav2.sh
++++ b/scripts/SMoLoRA/Train_Eval/6_vqav2.sh
+@@ -9,19 +9,19 @@
+ # MODEL_VERSION="Llama-2-7b-chat-hf"
+ ################## LLaMA-2 ##################
+ 
+-deepspeed --include localhost:4,5,6,7 --master_port 29600 llava/train/train_mem_SMoLoRA.py \
++deepspeed --num_gpus 4 --master_port 29600 llava/train/train_mem_SMoLoRA.py \
+     --deepspeed ./scripts/zero3_offload.json \
+     --lora_enable True --lora_r 128 --lora_alpha 256 --mm_projector_lr 2e-5 \
+     --expert_num 8 \
+     --ins_type 5 \
+-    --ins_emb playground/ins_emb_single.pkl \
+-    --model_name_or_path /data_ssd/zqwang/model/vicuna-7b-v1.5 \
+-    --pretrain_mm_mlp_adapter /data/zqwang/moe_cl_data/checkpoint/llava-v1.5-mlp2x-336px-pretrain-vicuna-7b-v1.5/mm_projector.bin \
+-    --previous_task_model_path /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/GQA/llava-1.5-7b-lora \
++    --ins_emb /scratch2/faransansj/ours-campaign-20261112/c/playground/ins_emb_single.pkl \
++    --model_name_or_path /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++    --pretrain_mm_mlp_adapter /scratch2/faransansj/CLMoE-VQE/models/projector/mm_projector.bin \
++    --previous_task_model_path /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/GQA/llava-1.5-7b-lora \
+     --version $PROMPT_VERSION \
+-    --data_path /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/VQAv2/train.json \
+-    --image_folder /data/zqwang/moe_cl_data/dataset \
+-    --vision_tower /data/zqwang/moe_cl_data/checkpoint/clip-vit-large-patch14-336 \
++    --data_path /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/VQAv2/train.json \
++    --image_folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
++    --vision_tower /scratch2/faransansj/CLMoE-VQE/models/clip \
+     --mm_projector_type mlp2x_gelu \
+     --mm_vision_select_layer -2 \
+     --mm_use_im_start_end False \
+@@ -29,7 +29,7 @@
+     --image_aspect_ratio pad \
+     --group_by_modality_length True \
+     --bf16 True \
+-    --output_dir /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/VQAv2/llava-1.5-7b-lora \
++    --output_dir /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora \
+     --num_train_epochs 1 \
+     --per_device_train_batch_size 4 \
+     --per_device_eval_batch_size 16 \
+diff --git a/scripts/SMoLoRA/Train_Eval/7_Place365_10shot.sh b/scripts/SMoLoRA/Train_Eval/7_Place365_10shot.sh
+--- a/scripts/SMoLoRA/Train_Eval/7_Place365_10shot.sh
++++ b/scripts/SMoLoRA/Train_Eval/7_Place365_10shot.sh
+@@ -9,19 +9,19 @@
+ # MODEL_VERSION="Llama-2-7b-chat-hf"
+ ################## LLaMA-2 ##################
+ 
+-deepspeed --include localhost:4,5,6,7 --master_port 29600 llava/train/train_mem_SMoLoRA.py \
++deepspeed --num_gpus 4 --master_port 29600 llava/train/train_mem_SMoLoRA.py \
+     --deepspeed ./scripts/zero3_offload.json \
+     --lora_enable True --lora_r 128 --lora_alpha 256 --mm_projector_lr 2e-5 \
+     --expert_num 8 \
+     --ins_type 6 \
+-    --ins_emb playground/ins_emb_single.pkl \
+-    --model_name_or_path /data_ssd/zqwang/model/vicuna-7b-v1.5 \
+-    --pretrain_mm_mlp_adapter /data/zqwang/moe_cl_data/checkpoint/llava-v1.5-mlp2x-336px-pretrain-vicuna-7b-v1.5/mm_projector.bin \
+-    --previous_task_model_path /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/VQAv2/llava-1.5-7b-lora \
++    --ins_emb /scratch2/faransansj/ours-campaign-20261112/c/playground/ins_emb_single.pkl \
++    --model_name_or_path /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++    --pretrain_mm_mlp_adapter /scratch2/faransansj/CLMoE-VQE/models/projector/mm_projector.bin \
++    --previous_task_model_path /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora \
+     --version $PROMPT_VERSION \
+-    --data_path /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/Places365/train_10shot.json \
+-    --image_folder /data/zqwang/moe_cl_data/dataset \
+-    --vision_tower /data/zqwang/moe_cl_data/checkpoint/clip-vit-large-patch14-336 \
++    --data_path /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/Places365/train_10shot.json \
++    --image_folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
++    --vision_tower /scratch2/faransansj/CLMoE-VQE/models/clip \
+     --mm_projector_type mlp2x_gelu \
+     --mm_vision_select_layer -2 \
+     --mm_use_im_start_end False \
+@@ -29,7 +29,7 @@
+     --image_aspect_ratio pad \
+     --group_by_modality_length True \
+     --bf16 True \
+-    --output_dir /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/Place365_10shot/llava-1.5-7b-lora \
++    --output_dir /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/Place365_10shot/llava-1.5-7b-lora \
+     --num_train_epochs 1 \
+     --per_device_train_batch_size 4 \
+     --per_device_eval_batch_size 16 \
+diff --git a/scripts/SMoLoRA/Train_Eval/7_Place365_5shot.sh b/scripts/SMoLoRA/Train_Eval/7_Place365_5shot.sh
+--- a/scripts/SMoLoRA/Train_Eval/7_Place365_5shot.sh
++++ b/scripts/SMoLoRA/Train_Eval/7_Place365_5shot.sh
+@@ -9,19 +9,19 @@
+ # MODEL_VERSION="Llama-2-7b-chat-hf"
+ ################## LLaMA-2 ##################
+ 
+-deepspeed --include localhost:4,5,6,7 --master_port 29600 llava/train/train_mem_SMoLoRA.py \
++deepspeed --num_gpus 4 --master_port 29600 llava/train/train_mem_SMoLoRA.py \
+     --deepspeed ./scripts/zero3_offload.json \
+     --lora_enable True --lora_r 128 --lora_alpha 256 --mm_projector_lr 2e-5 \
+     --expert_num 8 \
+     --ins_type 6 \
+-    --ins_emb playground/ins_emb_single.pkl \
+-    --model_name_or_path /data_ssd/zqwang/model/vicuna-7b-v1.5 \
+-    --pretrain_mm_mlp_adapter /data/zqwang/moe_cl_data/checkpoint/llava-v1.5-mlp2x-336px-pretrain-vicuna-7b-v1.5/mm_projector.bin \
+-    --previous_task_model_path /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/VQAv2/llava-1.5-7b-lora \
++    --ins_emb /scratch2/faransansj/ours-campaign-20261112/c/playground/ins_emb_single.pkl \
++    --model_name_or_path /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++    --pretrain_mm_mlp_adapter /scratch2/faransansj/CLMoE-VQE/models/projector/mm_projector.bin \
++    --previous_task_model_path /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora \
+     --version $PROMPT_VERSION \
+-    --data_path /data/zqwang/moe_cl_data/CVIT_benchmark/Instructions_Single/Places365/train_5shot.json \
+-    --image_folder /data/zqwang/moe_cl_data/dataset \
+-    --vision_tower /data/zqwang/moe_cl_data/checkpoint/clip-vit-large-patch14-336 \
++    --data_path /scratch2/faransansj/ours-campaign-20261112/data/smolora/Instructions_Single/Places365/train_5shot.json \
++    --image_folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
++    --vision_tower /scratch2/faransansj/CLMoE-VQE/models/clip \
+     --mm_projector_type mlp2x_gelu \
+     --mm_vision_select_layer -2 \
+     --mm_use_im_start_end False \
+@@ -29,7 +29,7 @@
+     --image_aspect_ratio pad \
+     --group_by_modality_length True \
+     --bf16 True \
+-    --output_dir /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/Place365_5shot/llava-1.5-7b-lora \
++    --output_dir /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/Place365_5shot/llava-1.5-7b-lora \
+     --num_train_epochs 1 \
+     --per_device_train_batch_size 4 \
+     --per_device_eval_batch_size 16 \
+diff --git a/scripts/SMoLoRA/Train_Eval/Train_all.sh b/scripts/SMoLoRA/Train_Eval/Train_all.sh
+--- a/scripts/SMoLoRA/Train_Eval/Train_all.sh
++++ b/scripts/SMoLoRA/Train_Eval/Train_all.sh
+@@ -1,45 +1,45 @@
+ # Upstream tasks
+ 
+ sh ./scripts/SMoLoRA/Train_Eval/1_Science.sh
+-CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/SMoLoRA/Eval/1_eval_sqa.sh ScienceQA_smolora_single /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/ScienceQA/llava-1.5-7b-lora ./results/SMoLoRA/ScienceQA_single
++bash ./scripts/SMoLoRA/Eval/1_eval_sqa.sh ScienceQA_smolora_single /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/ScienceQA/llava-1.5-7b-lora /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/ScienceQA_single
+ sh ./scripts/SMoLoRA/Train_Eval/2_TextVQA.sh
+-CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/SMoLoRA/Eval/2_eval_textqa.sh TextVQA_smolora_single /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/TextVQA/llava-1.5-7b-lora ./results/SMoLoRA/TextVQA_single
+-CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/SMoLoRA/Eval/1_eval_sqa.sh TextVQA_smolora_single /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/TextVQA/llava-1.5-7b-lora ./results/SMoLoRA/ScienceQA_single
++bash ./scripts/SMoLoRA/Eval/2_eval_textqa.sh TextVQA_smolora_single /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/TextVQA/llava-1.5-7b-lora /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/TextVQA_single
++bash ./scripts/SMoLoRA/Eval/1_eval_sqa.sh TextVQA_smolora_single /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/TextVQA/llava-1.5-7b-lora /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/ScienceQA_single
+ sh ./scripts/SMoLoRA/Train_Eval/3_Flickr30k.sh
+-CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/SMoLoRA/Eval/3_eval_flickr.sh Flickr30k_smolora_single /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/Flickr30k/llava-1.5-7b-lora ./results/SMoLoRA/Flickr30k_single
+-CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/SMoLoRA/Eval/2_eval_textqa.sh Flickr30k_smolora_single /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/Flickr30k/llava-1.5-7b-lora ./results/SMoLoRA/TextVQA_single
+-CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/SMoLoRA/Eval/1_eval_sqa.sh Flickr30k_smolora_single /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/Flickr30k/llava-1.5-7b-lora ./results/SMoLoRA/ScienceQA_single
++bash ./scripts/SMoLoRA/Eval/3_eval_flickr.sh Flickr30k_smolora_single /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/Flickr30k/llava-1.5-7b-lora /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/Flickr30k_single
++bash ./scripts/SMoLoRA/Eval/2_eval_textqa.sh Flickr30k_smolora_single /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/Flickr30k/llava-1.5-7b-lora /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/TextVQA_single
++bash ./scripts/SMoLoRA/Eval/1_eval_sqa.sh Flickr30k_smolora_single /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/Flickr30k/llava-1.5-7b-lora /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/ScienceQA_single
+ sh ./scripts/SMoLoRA/Train_Eval/4_ImageNet.sh
+-CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/SMoLoRA/Eval/4_eval_imagenet.sh ImageNet_smolora_single /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/ImageNet/llava-1.5-7b-lora ./results/SMoLoRA/ImageNet_single
+-CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/SMoLoRA/Eval/3_eval_flickr.sh ImageNet_smolora_single /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/ImageNet/llava-1.5-7b-lora ./results/SMoLoRA/Flickr30k_single
+-CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/SMoLoRA/Eval/2_eval_textqa.sh ImageNet_smolora_single /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/ImageNet/llava-1.5-7b-lora ./results/SMoLoRA/TextVQA_single
+-CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/SMoLoRA/Eval/1_eval_sqa.sh ImageNet_smolora_single /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/ImageNet/llava-1.5-7b-lora ./results/SMoLoRA/ScienceQA_single
++bash ./scripts/SMoLoRA/Eval/4_eval_imagenet.sh ImageNet_smolora_single /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/ImageNet/llava-1.5-7b-lora /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/ImageNet_single
++bash ./scripts/SMoLoRA/Eval/3_eval_flickr.sh ImageNet_smolora_single /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/ImageNet/llava-1.5-7b-lora /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/Flickr30k_single
++bash ./scripts/SMoLoRA/Eval/2_eval_textqa.sh ImageNet_smolora_single /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/ImageNet/llava-1.5-7b-lora /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/TextVQA_single
++bash ./scripts/SMoLoRA/Eval/1_eval_sqa.sh ImageNet_smolora_single /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/ImageNet/llava-1.5-7b-lora /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/ScienceQA_single
+ sh ./scripts/SMoLoRA/Train_Eval/5_GQA.sh
+-CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/SMoLoRA/Eval/5_eval_gqa.sh GQA_smolora_single /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/GQA/llava-1.5-7b-lora ./results/SMoLoRA/GQA_single
+-CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/SMoLoRA/Eval/4_eval_imagenet.sh GQA_smolora_single /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/GQA/llava-1.5-7b-lora ./results/SMoLoRA/ImageNet_single
+-CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/SMoLoRA/Eval/3_eval_flickr.sh GQA_smolora_single /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/GQA/llava-1.5-7b-lora ./results/SMoLoRA/Flickr30k_single
+-CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/SMoLoRA/Eval/2_eval_textqa.sh GQA_smolora_single /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/GQA/llava-1.5-7b-lora ./results/SMoLoRA/TextVQA_single
+-CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/SMoLoRA/Eval/1_eval_sqa.sh GQA_smolora_single /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/GQA/llava-1.5-7b-lora ./results/SMoLoRA/ScienceQA_single
++bash ./scripts/SMoLoRA/Eval/5_eval_gqa.sh GQA_smolora_single /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/GQA/llava-1.5-7b-lora /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/GQA_single
++bash ./scripts/SMoLoRA/Eval/4_eval_imagenet.sh GQA_smolora_single /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/GQA/llava-1.5-7b-lora /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/ImageNet_single
++bash ./scripts/SMoLoRA/Eval/3_eval_flickr.sh GQA_smolora_single /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/GQA/llava-1.5-7b-lora /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/Flickr30k_single
++bash ./scripts/SMoLoRA/Eval/2_eval_textqa.sh GQA_smolora_single /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/GQA/llava-1.5-7b-lora /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/TextVQA_single
++bash ./scripts/SMoLoRA/Eval/1_eval_sqa.sh GQA_smolora_single /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/GQA/llava-1.5-7b-lora /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/ScienceQA_single
+ sh ./scripts/SMoLoRA/Train_Eval/6_vqav2.sh
+-CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/SMoLoRA/Eval/5_eval_gqa.sh VQAv2_smolora_single /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/VQAv2/llava-1.5-7b-lora ./results/SMoLoRA/GQA_single
+-CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/SMoLoRA/Eval/4_eval_imagenet.sh VQAv2_smolora_single /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/VQAv2/llava-1.5-7b-lora ./results/SMoLoRA/ImageNet_single
+-CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/SMoLoRA/Eval/3_eval_flickr.sh VQAv2_smolora_single /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/VQAv2/llava-1.5-7b-lora ./results/SMoLoRA/Flickr30k_single
+-CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/SMoLoRA/Eval/2_eval_textqa.sh VQAv2_smolora_single /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/VQAv2/llava-1.5-7b-lora ./results/SMoLoRA/TextVQA_single
+-CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/SMoLoRA/Eval/1_eval_sqa.sh VQAv2_smolora_single /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/VQAv2/llava-1.5-7b-lora ./results/SMoLoRA/ScienceQA_single
+-CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/SMoLoRA/Eval/6_eval_vqav2.sh VQAv2_smolora_single /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/VQAv2/llava-1.5-7b-lora ./results/SMoLoRA/VQAv2_single
++bash ./scripts/SMoLoRA/Eval/5_eval_gqa.sh VQAv2_smolora_single /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/GQA_single
++bash ./scripts/SMoLoRA/Eval/4_eval_imagenet.sh VQAv2_smolora_single /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/ImageNet_single
++bash ./scripts/SMoLoRA/Eval/3_eval_flickr.sh VQAv2_smolora_single /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/Flickr30k_single
++bash ./scripts/SMoLoRA/Eval/2_eval_textqa.sh VQAv2_smolora_single /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/TextVQA_single
++bash ./scripts/SMoLoRA/Eval/1_eval_sqa.sh VQAv2_smolora_single /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/ScienceQA_single
++bash ./scripts/SMoLoRA/Eval/6_eval_vqav2.sh VQAv2_smolora_single /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/VQAv2_single
+ 
+ 
+ # Downstream tasks
+ 
+ sh ./scripts/SMoLoRA/Train_Eval/7_Place365_5shot.sh
+-CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/SMoLoRA/Eval/10_eval_place365.sh VQAv2_smolora_single /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/Place365_5shot/llava-1.5-7b-lora ./results/SMoLoRA/Places365_single_5shot
++bash ./scripts/SMoLoRA/Eval/10_eval_place365.sh VQAv2_smolora_single /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/Place365_5shot/llava-1.5-7b-lora /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/Places365_single_5shot
+ sh ./scripts/SMoLoRA/Train_Eval/7_Place365_10shot.sh
+-CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/SMoLoRA/Eval/10_eval_place365.sh VQAv2_smolora_single /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/Place365_10shot/llava-1.5-7b-lora ./results/SMoLoRA/Places365_single_10shot
++bash ./scripts/SMoLoRA/Eval/10_eval_place365.sh VQAv2_smolora_single /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/Place365_10shot/llava-1.5-7b-lora /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/Places365_single_10shot
+ 
+ 
+-CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/SMoLoRA/Eval/7_eval_vizwiz.sh VQAv2_smolora_single /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/VQAv2/llava-1.5-7b-lora ./results/SMoLoRA/VizWiz_single_10shot
+-CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/SMoLoRA/Eval/8_eval_textcaps.sh VQAv2_smolora_single /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/VQAv2/llava-1.5-7b-lora ./results/SMoLoRA/Textcaps_single_10shot
+-CUDA_VISIBLE_DEVICES=4,5,6,7 bash ./scripts/SMoLoRA/Eval/9_eval_ocrvqa.sh VQAv2_smolora_single /data/zqwang/moe_cl_data/checkpoint/SMoLoRA/Instruction_single_type/VQAv2/llava-1.5-7b-lora ./results/SMoLoRA/OCRVQA_single_10shot
++bash ./scripts/SMoLoRA/Eval/7_eval_vizwiz.sh VQAv2_smolora_single /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/VizWiz_single_10shot
++bash ./scripts/SMoLoRA/Eval/8_eval_textcaps.sh VQAv2_smolora_single /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/Textcaps_single_10shot
++bash ./scripts/SMoLoRA/Eval/9_eval_ocrvqa.sh VQAv2_smolora_single /scratch2/faransansj/ours-campaign-20261112/c/checkpoints/SMOLORA/single/VQAv2/llava-1.5-7b-lora /scratch2/faransansj/ours-campaign-20261112/c/results/SMOLORA/single/OCRVQA_single_10shot
+ 
+ 
+ 
+diff --git a/scripts/SMoLoRA/ins_gen.py b/scripts/SMoLoRA/ins_gen.py
+--- a/scripts/SMoLoRA/ins_gen.py
++++ b/scripts/SMoLoRA/ins_gen.py
+@@ -1,5 +1,4 @@
+ import os
+-os.environ['CUDA_VISIBLE_DEVICES'] = '7' 
+ import json
+ import argparse
+ import copy
+@@ -23,9 +22,9 @@
+     input_mask_expanded = attention_mask.unsqueeze(-1).expand(token_embeddings.size()).float()
+     return torch.sum(token_embeddings * input_mask_expanded, 1) / torch.clamp(input_mask_expanded.sum(1), min=1e-9)
+ 
+-def sentence_bert(sentences):
+-    tokenizer = AutoTokenizer.from_pretrained('sentence-transformers/all-MiniLM-L6-v2')
+-    model = AutoModel.from_pretrained('sentence-transformers/all-MiniLM-L6-v2')
++def sentence_bert(sentences, model_path):
++    tokenizer = AutoTokenizer.from_pretrained(model_path)
++    model = AutoModel.from_pretrained(model_path)
+     # sentences = ["<image>\nContext: The passage below describes an experiment. Read the passage and then follow the instructions below.\n\nTom placed a ping pong ball in a catapult, pulled the catapult's arm back to a 45\u00b0 angle, and launched the ball. Then, Tom launched another ping pong ball, this time pulling the catapult's arm back to a 30\u00b0 angle. With each launch, his friend Justin measured the distance between the catapult and the place where the ball hit the ground. Tom and Justin repeated the launches with ping pong balls in four more identical catapults. They compared the distances the balls traveled when launched from a 45\u00b0 angle to the distances the balls traveled when launched from a 30\u00b0 angle.\nFigure: a catapult for launching ping pong balls.\nIdentify the question that Tom and Justin's experiment can best answer.\nA. Do ping pong balls stop rolling along the ground sooner after being launched from a 30\u00b0 angle or a 45\u00b0 angle?\nB. Do ping pong balls travel farther when launched from a 30\u00b0 angle compared to a 45\u00b0 angle?\nAnswer with the option's letter from the given choices directly."]
+ 
+     # Tokenize sentences
+@@ -49,7 +48,7 @@
+     # collect_data()
+ 
+     parser = argparse.ArgumentParser(description='test')  
+-    parser.add_argument('--model_path',default="sentence-transformers/all-MiniLM-L6-v2", type=str,help='model_path')  
++    parser.add_argument('--model_path',default="/scratch2/faransansj/ours-campaign-20261112/hf_cache/all-MiniLM-L6-v2", type=str,help='model_path')  
+     args = parser.parse_args()
+ 
+     tokenizer = AutoTokenizer.from_pretrained(args.model_path)
+@@ -98,19 +97,20 @@
+     
+     
+     ########################## single指令embedding保存 ###########################
+-    instruction_emb = sentence_bert(list_instruction)
++    instruction_emb = sentence_bert(list_instruction, args.model_path)
+     print(instruction_emb.size())
+ 
+     ########################## multi指令embedding保存 ###########################
+-    # instruction_emb = sentence_bert(list_multi[0])
++    # instruction_emb = sentence_bert(list_multi[0], args.model_path)
+     # instruction_emb = torch.mean(instruction_emb, dim=0, keepdim=True)
+     # # print(instruction_emb)
+     # for i in range(1,7):
+-    #     now_emb = sentence_bert(list_multi[i])
++    #     now_emb = sentence_bert(list_multi[i], args.model_path)
+     #     now_emb = torch.mean(now_emb, dim=0, keepdim=True)
+     #     instruction_emb = torch.cat([instruction_emb, now_emb], dim=0)
+ 
+ 
+-    with open('./ins_emb_single.pkl', 'wb') as f:
++    os.makedirs('/scratch2/faransansj/ours-campaign-20261112/c/playground', exist_ok=True)
++    with open('/scratch2/faransansj/ours-campaign-20261112/c/playground/ins_emb_single.pkl', 'wb') as f:
+         pickle.dump(instruction_emb, f)
+         print(instruction_emb)
+\ No newline at end of file
+diff --git a/scripts/SMoLoRA/ins_gen_multi.py b/scripts/SMoLoRA/ins_gen_multi.py
+new file mode 100644
+--- /dev/null
++++ b/scripts/SMoLoRA/ins_gen_multi.py
+@@ -0,0 +1,114 @@
++import os
++import json
++import argparse
++import copy
++import torch
++import transformers
++from transformers import BertTokenizer, BertForSequenceClassification, BertModel
++from transformers import AutoTokenizer, AutoModel
++from torch.utils.data import DataLoader, TensorDataset
++import torch.nn.functional as F
++import torch.nn as nn
++# from transformers import Trainer, TrainingArguments
++from torch.utils.data import Dataset
++from typing import Dict, Optional, Sequence, List
++
++
++
++import pickle
++
++def mean_pooling(model_output, attention_mask):
++    token_embeddings = model_output[0] #First element of model_output contains all token embeddings
++    input_mask_expanded = attention_mask.unsqueeze(-1).expand(token_embeddings.size()).float()
++    return torch.sum(token_embeddings * input_mask_expanded, 1) / torch.clamp(input_mask_expanded.sum(1), min=1e-9)
++
++def sentence_bert(sentences, model_path):
++    tokenizer = AutoTokenizer.from_pretrained(model_path)
++    model = AutoModel.from_pretrained(model_path)
++    # sentences = ["<image>\nContext: The passage below describes an experiment. Read the passage and then follow the instructions below.\n\nTom placed a ping pong ball in a catapult, pulled the catapult's arm back to a 45\u00b0 angle, and launched the ball. Then, Tom launched another ping pong ball, this time pulling the catapult's arm back to a 30\u00b0 angle. With each launch, his friend Justin measured the distance between the catapult and the place where the ball hit the ground. Tom and Justin repeated the launches with ping pong balls in four more identical catapults. They compared the distances the balls traveled when launched from a 45\u00b0 angle to the distances the balls traveled when launched from a 30\u00b0 angle.\nFigure: a catapult for launching ping pong balls.\nIdentify the question that Tom and Justin's experiment can best answer.\nA. Do ping pong balls stop rolling along the ground sooner after being launched from a 30\u00b0 angle or a 45\u00b0 angle?\nB. Do ping pong balls travel farther when launched from a 30\u00b0 angle compared to a 45\u00b0 angle?\nAnswer with the option's letter from the given choices directly."]
++
++    # Tokenize sentences
++    encoded_input = tokenizer(sentences, padding=True, truncation=True, return_tensors='pt')
++
++    # Compute token embeddings
++    with torch.no_grad():
++        model_output = model(**encoded_input)
++
++    # Perform pooling. In this case, max pooling.
++    sentence_embeddings = mean_pooling(model_output, encoded_input['attention_mask'])
++
++    # print("Sentence embeddings:")
++    # print(sentence_embeddings)
++    # print(sentence_embeddings.size())
++    return sentence_embeddings
++
++
++if __name__ == "__main__":
++
++    # collect_data()
++
++    parser = argparse.ArgumentParser(description='test')  
++    parser.add_argument('--model_path',default="/scratch2/faransansj/ours-campaign-20261112/hf_cache/all-MiniLM-L6-v2", type=str,help='model_path')  
++    args = parser.parse_args()
++
++    tokenizer = AutoTokenizer.from_pretrained(args.model_path)
++    model = AutoModel.from_pretrained(args.model_path)
++
++    list_instruction = ["Answer with the option's letter from the given choices directly.",
++                        "Answer the question using a single word or phrase.",
++                        "What is happening in the presented picture?\nPlease describe it in one complete sentence.",
++                        "What is the object in the image?\nAnswer the question using a single word or phrase.",
++                        "Answer the question using a single word or phrase.",
++                        "Answer the question using a single word or phrase.",
++                        "What is the background of the image?\nAnswer the question using a single word or phrase."]
++    
++    list_instruction_sci = ["Answer with the option's letter from the given choices directly.",
++                    "Select the correct answer by choosing the corresponding letter from the options provided.",
++                    "Select the correct letter from the given options to answer the question.",
++                    "Identify the correct answer by choosing the appropriate letter from the choices.",
++                    "Pick the correct answer by selecting the letter associated with the correct choice."]
++    
++    list_instruction_img = ["What is the main object present in the image?\nProvide your answer using a word or brief phrase.",
++                    "Which specific object does the image depict?\nGive your answer in one word or a short phrase.",
++                    "What category does the object in the image belong to?\nAnswer using a single word or phrase.",
++                    "What is the primary object visible in the image?\nAnswer using a brief phrase or single word.",
++                    "What is the object in the image?\nAnswer briefly with a word or a short phrase."]
++    
++    list_instruction_vqa = ["Answer the question with a single word or a brief, descriptive phrase.",
++                    "Use a single word or a short phrase to respond to the question.",
++                    "Use one word or a concise phrase to respond to the question.",
++                    "Answer the question with just one word or a brief phrase.",
++                    "Answer using only one word or a short, descriptive phrase."]
++    
++    list_instruction_cap = ['What is happening in the presented picture?\nPlease describe it in one complete sentence.',
++                    'What does the image display clearly and succinctly?\nProvide a full sentence explaining it.',
++                    'What is depicted in the displayed picture?\nSummarize it using a single, concise sentence.',
++                    'How would you interpret the scene in the picture?\nExpress your answer in one informative sentence.',
++                    'What is the captured scene about?\nExplain it clearly in one simple sentence.']
++    
++    list_instruction_place = ["What is the background of the image?\nAnswer the question using a single word or phrase.",
++                    "What is the background depicted in the image?\nProvide your answer using a word or brief phrase.",
++                    "Which type of background does the image show?\nGive your answer in one word or a short phrase.",
++                    "What category best describes the background in the image?\nAnswer using a brief phrase or single word.",
++                    "What is the primary background visible in the image?\nAnswer briefly with a word or a short phrase."]
++    
++    
++    list_multi = [list_instruction_sci, list_instruction_vqa, list_instruction_cap, list_instruction_img, list_instruction_vqa, list_instruction_vqa, list_instruction_place]
++    
++    
++    ########################## single指令embedding保存 ###########################
++
++    ########################## multi指令embedding保存 ###########################
++    instruction_emb = sentence_bert(list_multi[0], args.model_path)
++    instruction_emb = torch.mean(instruction_emb, dim=0, keepdim=True)
++    # # print(instruction_emb)
++    for i in range(1,7):
++        now_emb = sentence_bert(list_multi[i], args.model_path)
++        now_emb = torch.mean(now_emb, dim=0, keepdim=True)
++        instruction_emb = torch.cat([instruction_emb, now_emb], dim=0)
++
++
++    os.makedirs('/scratch2/faransansj/ours-campaign-20261112/c/playground', exist_ok=True)
++    with open('/scratch2/faransansj/ours-campaign-20261112/c/playground/ins_emb_multi.pkl', 'wb') as f:
++        pickle.dump(instruction_emb, f)
++        print(instruction_emb)
+\ No newline at end of file

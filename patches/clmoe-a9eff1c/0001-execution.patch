@@ -1,0 +1,954 @@
+CL-MoE execution-only repairs.
+Base: a9eff1c35a0cea13aa48e7233f5bbc8dd7b09471
+Apply from the pinned source root with patch -p1.
+
+CLMOE_TASK_FILE is required for training/statistic/params and must name a
+run-local file in an existing directory. Rank statistics and index files live
+beside it. Keep that directory common across a run's tasks, distinct across
+methods/directions/restarts. CLMOE_CHECKPOINT_ROOT optionally selects the
+run's native checkpoint hierarchy (default: campaign b/checkpoints/CL4VQA).
+The first checkpoint lives at <root>/<task>/llava-1.5-7b-lora; subsequent raw
+checkpoints at <root>/Only_Pretrain_1.5_MOE_2/<task>/llava-1.5-7b-lora. params.py
+writes merged checkpoints at <root>/<task>/llava-1.5-7b-lora, as upstream.
+
+Native shell scripts are argument references, not campaign launchers. The
+scheduler-owned evaluator replaces their GPU-mask slicing. Campaign callers
+supply expert_num=8, lora_r=64, lora_alpha=128 and microbatch=8 on two GPUs;
+these native reference defaults and all algorithm/scorer code stay unchanged.
+
+diff --git a/llava/train/train_MOE.py b/llava/train/train_MOE.py
+--- a/llava/train/train_MOE.py
++++ b/llava/train/train_MOE.py
+@@ -34,7 +34,7 @@
+ from llava.model import *
+ from llava.mm_utils import tokenizer_image_token
+ 
+-sys.path.append('~/CLMoE/')
++sys.path.append('/scratch2/faransansj/ours-campaign-20261112/src/clmoe')
+ 
+ from CLMoE.peft import PeftModel, TaskType, get_peft_model, CLMoEMOELoraConfig, WEIGHTS_NAME, set_peft_model_state_dict
+ 
+@@ -807,7 +807,7 @@
+     parser = transformers.HfArgumentParser(
+         (ModelArguments, DataArguments, TrainingArguments))
+     model_args, data_args, training_args = parser.parse_args_into_dataclasses()
+-    with open("/public1/home/jzhou/hty/CLMoE/task.txt", "w") as t:
++    with open(os.environ["CLMOE_TASK_FILE"], "w", encoding="utf-8") as t:
+         t.write(model_args.task)
+     local_rank = training_args.local_rank
+     compute_dtype = (torch.float16 if training_args.fp16 else (torch.bfloat16 if training_args.bf16 else torch.float32))
+diff --git a/CLMoE/peft/tuners/clitmoelora.py b/CLMoE/peft/tuners/clitmoelora.py
+--- a/CLMoE/peft/tuners/clitmoelora.py
++++ b/CLMoE/peft/tuners/clitmoelora.py
+@@ -1,6 +1,8 @@
+ # -*- encoding: utf-8 -*-
+ # here put the import lib
+ import importlib
++import datetime
++import os
+ import re
+ import warnings
+ import math
+@@ -8,7 +10,6 @@
+ import copy
+ 
+ import numpy as np
+-import tensorflow as tf
+ 
+ import torch
+ import torch.nn as nn
+@@ -397,23 +398,24 @@
+ 
+             router = torch.softmax(router, dim=-1)
+ 
+-            with open("/your/catalogue/CLMoE/task.txt", "r" , encoding="utf-8") as f:
+-                task = f.read()
+-
+-            current_time = datetime.datetime.now()
+-
+-            current_second = current_time.second
+-            if current_second == 30:
++            if self.training and datetime.datetime.now().second == 30:
++                task_file = os.environ["CLMOE_TASK_FILE"]
++                with open(task_file, "r", encoding="utf-8") as f:
++                    task = f.read()
+                 router_topk_values, router_topk_indices = torch.topk(router, 2, dim=-1)  
+                 invalid_mask = (router_topk_values[:,:,0] == router_topk_values[:,:,1])
+                 router_topk_indices[invalid_mask] = -1
+                 flattened_tensor = router_topk_indices.cpu().flatten()
+                 unique_values, counts = np.unique(flattened_tensor, return_counts=True)
+-                txt_file_path = "value_counts_" + task + ".txt"
+-            
+-            with open(txt_file_path, "a") as txt_file:
+-                for value, count in zip(unique_values, counts):
+-                    txt_file.write(f"{value}:{count}\n")
++                rank = (torch.distributed.get_rank()
++                        if torch.distributed.is_initialized()
++                        else int(os.environ.get("RANK", "0")))
++                txt_file_path = os.path.join(
++                    os.path.dirname(os.path.abspath(task_file)),
++                    f"value_counts_{task}_rank{rank}.txt")
++                with open(txt_file_path, "a") as txt_file:
++                    for value, count in zip(unique_values, counts):
++                        txt_file.write(f"{value}:{count}\n")
+             
+             # alpha = 0.5
+             # arr = [] # The contribution of top-2 experts infered from the statistics
+diff --git a/statistic.py b/statistic.py
+--- a/statistic.py
++++ b/statistic.py
+@@ -1,4 +1,6 @@
+ import argparse
++import glob
++import os
+ 
+ # Parse command line arguments
+ parser = argparse.ArgumentParser()
+@@ -6,8 +8,12 @@
+ args = parser.parse_args()
+ 
+ # Construct txt file path based on task
+-txt_file_path = "value_counts_" + args.task + '.txt'
+-print(txt_file_path)
++run_dir = os.path.dirname(os.path.abspath(os.environ["CLMOE_TASK_FILE"]))
++txt_file_pattern = os.path.join(run_dir, "value_counts_" + args.task + "_rank*.txt")
++txt_file_paths = sorted(glob.glob(txt_file_pattern))
++if not txt_file_paths:
++    raise FileNotFoundError(txt_file_pattern)
++print(txt_file_paths)
+ 
+ # Use dictionary to map task to output file path
+ task_to_file = {
+@@ -25,6 +31,8 @@
+ 
+ # Get the output file path based on the task
+ output_file_path = task_to_file.get(args.task)
++if output_file_path:
++    output_file_path = os.path.join(run_dir, output_file_path)
+ 
+ # Read txt file and calculate the sum for each index
+ def calculate_sum_from_txt(file_path):
+@@ -48,7 +56,10 @@
+     return index_sum_dict
+ 
+ # Call the function to calculate sums
+-result = calculate_sum_from_txt(txt_file_path)
++result = {}
++for txt_file_path in txt_file_paths:
++    for index, count in calculate_sum_from_txt(txt_file_path).items():
++        result[index] = result.get(index, 0) + count
+ 
+ # Sort the dictionary by values in descending order
+ sorted_result = dict(sorted(result.items(), key=lambda item: item[1], reverse=True))
+diff --git a/params.py b/params.py
+--- a/params.py
++++ b/params.py
+@@ -10,7 +10,8 @@
+ args = parser.parse_args()
+ 
+ # Load finetuned weights
+-base_path = "/your/catalogue/CLMoE/checkpoints/CL4VQA"
++base_path = os.environ.get("CLMOE_CHECKPOINT_ROOT", "/scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA")
++run_dir = os.path.dirname(os.path.abspath(os.environ["CLMOE_TASK_FILE"]))
+ finetuned_model1_path = os.path.join(base_path, args.task1, "llava-1.5-7b-lora/adapter_model.bin")
+ finetuned_model2_path = os.path.join(base_path, "Only_Pretrain_1.5_MOE_2", args.task2, "llava-1.5-7b-lora/adapter_model.bin")
+ 
+@@ -25,8 +26,8 @@
+     with open(file_path, "r") as f:
+         return [int(line.strip()) for line in f]
+ 
+-index1 = read_indices(f"/your/catalogue/CLMoE/index_{args.task1}.txt")
+-index2 = read_indices(f"/your/catalogue/CLMoE/index_{args.task2}.txt")
++index1 = read_indices(os.path.join(run_dir, f"index_{args.task1}.txt"))
++index2 = read_indices(os.path.join(run_dir, f"index_{args.task2}.txt"))
+ 
+ # Determine indices that are only in task1
+ exclusive_indices = [i for i in index1 if i not in index2]
+diff --git a/llava/model/builder.py b/llava/model/builder.py
+--- a/llava/model/builder.py
++++ b/llava/model/builder.py
+@@ -22,7 +22,7 @@
+ from llava.model import *
+ from llava.constants import DEFAULT_IMAGE_PATCH_TOKEN, DEFAULT_IM_START_TOKEN, DEFAULT_IM_END_TOKEN
+ 
+-sys.path.append('~/CLMoE/')
++sys.path.append('/scratch2/faransansj/ours-campaign-20261112/src/clmoe')
+ 
+ def load_pretrained_model(model_path, model_base, model_name, load_8bit=False, load_4bit=False, device_map="auto", device="cuda", **kwargs):
+     kwargs = {"device_map": device_map, **kwargs}
+diff --git a/llava/eval/CLMoE/model_vqa_cc_instruction.py b/llava/eval/CLMoE/model_vqa_cc_instruction.py
+--- a/llava/eval/CLMoE/model_vqa_cc_instruction.py
++++ b/llava/eval/CLMoE/model_vqa_cc_instruction.py
+@@ -101,11 +101,11 @@
+ 
+ if __name__ == "__main__":
+     parser = argparse.ArgumentParser()
+-    parser.add_argument("--model-path", type=str, default="facebook/opt-350m")
+-    parser.add_argument("--model-base", type=str, default=None)
+-    parser.add_argument("--image-folder", type=str, default="")
+-    parser.add_argument("--question-file", type=str, default="tables/question.jsonl")
+-    parser.add_argument("--answers-file", type=str, default="answer.jsonl")
++    parser.add_argument("--model-path", type=str, default="/scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/subcategory/llava-1.5-7b-lora")
++    parser.add_argument("--model-base", type=str, default="/scratch2/faransansj/CLMoE-VQE/models/vicuna")
++    parser.add_argument("--image-folder", type=str, default="/scratch2/faransansj/ours-campaign-20261112/data/llava")
++    parser.add_argument("--question-file", type=str, default="/scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/test/test_q_recognition.json")
++    parser.add_argument("--answers-file", type=str, default="/scratch2/faransansj/ours-campaign-20261112/b/results/CLMoE/recognition/answer.jsonl")
+     parser.add_argument("--conv-mode", type=str, default="llava_v1")
+     parser.add_argument("--num-chunks", type=int, default=1)
+     parser.add_argument("--chunk-idx", type=int, default=0)
+diff --git a/scripts/CLMoE/Train_MOE/1_recognition.sh b/scripts/CLMoE/Train_MOE/1_recognition.sh
+--- a/scripts/CLMoE/Train_MOE/1_recognition.sh
++++ b/scripts/CLMoE/Train_MOE/1_recognition.sh
+@@ -9,16 +9,16 @@
+ # MODEL_VERSION="Llama-2-7b-chat-hf"
+ ################## LLaMA-2 ##################
+ 
+-deepspeed --include localhost:0,1 --master_port 29600 llava/train/train_mem_MOE.py \
++deepspeed --num_gpus 2 --master_port 29600 llava/train/train_mem_MOE.py \
+     --deepspeed ./scripts/zero3_offload.json \
+     --lora_enable True --lora_r 32 --lora_alpha 64 --mm_projector_lr 2e-5 \
+     --expert_num 4 \
+-    --model_name_or_path /your/catalogue/CLMoE/checkpoint/vicuna-7b-v1.5 \
+-    --pretrain_mm_mlp_adapter /your/catalogue/CLMoE/checkpoint/llava-v1.5-mlp2x-336px-pretrain-vicuna-7b-v1.5/mm_projector.bin \
++    --model_name_or_path /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++    --pretrain_mm_mlp_adapter /scratch2/faransansj/CLMoE-VQE/models/projector/mm_projector.bin \
+     --version $PROMPT_VERSION \
+-    --data_path /your/catalogue/CLMoE/CL4VQA/train/train_q_recognition.json \
+-    --image_folder /your/catalogue/CLMoE/data/ \
+-    --vision_tower /your/catalogue/CLMoE/checkpoint/clip-vit-large-patch14-336 \
++    --data_path /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/train/train_q_recognition.json \
++    --image_folder /scratch2/faransansj/ours-campaign-20261112/data/llava/ \
++    --vision_tower /scratch2/faransansj/CLMoE-VQE/models/clip \
+     --mm_projector_type mlp2x_gelu \
+     --mm_vision_select_layer -2 \
+     --mm_use_im_start_end False \
+@@ -26,7 +26,7 @@
+     --image_aspect_ratio pad \
+     --group_by_modality_length True \
+     --bf16 True \
+-    --output_dir ./checkpoints/CL4VQA/recognition/llava-1.5-7b-lora \
++    --output_dir /scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/recognition/llava-1.5-7b-lora \
+     --num_train_epochs 1 \
+     --per_device_train_batch_size 16 \
+     --per_device_eval_batch_size 16 \
+diff --git a/scripts/CLMoE/Train_MOE/2_location.sh b/scripts/CLMoE/Train_MOE/2_location.sh
+--- a/scripts/CLMoE/Train_MOE/2_location.sh
++++ b/scripts/CLMoE/Train_MOE/2_location.sh
+@@ -9,16 +9,16 @@
+ # MODEL_VERSION="Llama-2-7b-chat-hf"
+ ################## LLaMA-2 ##################
+ 
+-deepspeed --include localhost:0,1 --master_port 29600 llava/train/train_mem_MOE.py \
++deepspeed --num_gpus 2 --master_port 29600 llava/train/train_mem_MOE.py \
+     --deepspeed ./scripts/zero3_offload.json \
+     --lora_enable True --lora_r 32 --lora_alpha 64 --mm_projector_lr 2e-5 \
+     --expert_num 4 \
+-    --model_name_or_path /your/catalogue/CLMoE/checkpoint/vicuna-7b-v1.5 \
+-    --previous_task_model_path ./checkpoints/CL4VQA/recognition/llava-1.5-7b-lora \
++    --model_name_or_path /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++    --previous_task_model_path /scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/recognition/llava-1.5-7b-lora \
+     --version $PROMPT_VERSION \
+-    --data_path /your/catalogue/CLMoE/CL4VQA/train/train_q_location.json \
+-    --image_folder /your/catalogue/CLMoE/data/ \
+-    --vision_tower /your/catalogue/CLMoE/checkpoint/clip-vit-large-patch14-336 \
++    --data_path /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/train/train_q_location.json \
++    --image_folder /scratch2/faransansj/ours-campaign-20261112/data/llava/ \
++    --vision_tower /scratch2/faransansj/CLMoE-VQE/models/clip \
+     --mm_projector_type mlp2x_gelu \
+     --mm_vision_select_layer -2 \
+     --mm_use_im_start_end False \
+@@ -26,7 +26,7 @@
+     --image_aspect_ratio pad \
+     --group_by_modality_length True \
+     --bf16 True \
+-    --output_dir ./checkpoints/CL4VQA/Only_Pretrain_1.5_MOE_2/location/llava-1.5-7b-lora \
++    --output_dir /scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/Only_Pretrain_1.5_MOE_2/location/llava-1.5-7b-lora \
+     --num_train_epochs 1 \
+     --per_device_train_batch_size 16 \
+     --per_device_eval_batch_size 16 \
+diff --git a/scripts/CLMoE/Train_MOE/3_judge.sh b/scripts/CLMoE/Train_MOE/3_judge.sh
+--- a/scripts/CLMoE/Train_MOE/3_judge.sh
++++ b/scripts/CLMoE/Train_MOE/3_judge.sh
+@@ -9,16 +9,16 @@
+ # MODEL_VERSION="Llama-2-7b-chat-hf"
+ ################## LLaMA-2 ##################
+ 
+-deepspeed --include localhost:0,1 --master_port 29600 llava/train/train_mem_MOE.py \
++deepspeed --num_gpus 2 --master_port 29600 llava/train/train_mem_MOE.py \
+     --deepspeed ./scripts/zero3_offload.json \
+     --lora_enable True --lora_r 32 --lora_alpha 64 --mm_projector_lr 2e-5 \
+     --expert_num 4 \
+-    --model_name_or_path /your/catalogue/CLMoE/checkpoint/vicuna-7b-v1.5 \
+-    --previous_task_model_path ./checkpoints/CL4VQA/location/llava-1.5-7b-lora \
++    --model_name_or_path /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++    --previous_task_model_path /scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/location/llava-1.5-7b-lora \
+     --version $PROMPT_VERSION \
+-    --data_path /your/catalogue/CLMoE/CL4VQA/train/train_q_judge.json \
+-    --image_folder /your/catalogue/CLMoE/data/ \
+-    --vision_tower /your/catalogue/CLMoE/checkpoint/clip-vit-large-patch14-336 \
++    --data_path /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/train/train_q_judge.json \
++    --image_folder /scratch2/faransansj/ours-campaign-20261112/data/llava/ \
++    --vision_tower /scratch2/faransansj/CLMoE-VQE/models/clip \
+     --mm_projector_type mlp2x_gelu \
+     --mm_vision_select_layer -2 \
+     --mm_use_im_start_end False \
+@@ -26,7 +26,7 @@
+     --image_aspect_ratio pad \
+     --group_by_modality_length True \
+     --bf16 True \
+-    --output_dir ./checkpoints/CL4VQA/Only_Pretrain_1.5_MOE_2/judge/llava-1.5-7b-lora \
++    --output_dir /scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/Only_Pretrain_1.5_MOE_2/judge/llava-1.5-7b-lora \
+     --num_train_epochs 1 \
+     --per_device_train_batch_size 16 \
+     --per_device_eval_batch_size 16 \
+diff --git a/scripts/CLMoE/Train_MOE/4_commonsense.sh b/scripts/CLMoE/Train_MOE/4_commonsense.sh
+--- a/scripts/CLMoE/Train_MOE/4_commonsense.sh
++++ b/scripts/CLMoE/Train_MOE/4_commonsense.sh
+@@ -9,16 +9,16 @@
+ # MODEL_VERSION="Llama-2-7b-chat-hf"
+ ################## LLaMA-2 ##################
+ 
+-deepspeed --include localhost:0,1 --master_port 29600 llava/train/train_mem_MOE.py \
++deepspeed --num_gpus 2 --master_port 29600 llava/train/train_mem_MOE.py \
+     --deepspeed ./scripts/zero3_offload.json \
+     --lora_enable True --lora_r 32 --lora_alpha 64 --mm_projector_lr 2e-5 \
+     --expert_num 4 \
+-    --model_name_or_path /your/catalogue/CLMoE/checkpoint/vicuna-7b-v1.5 \
+-    --previous_task_model_path ./checkpoints/CL4VQA/judge/llava-1.5-7b-lora \
++    --model_name_or_path /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++    --previous_task_model_path /scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/judge/llava-1.5-7b-lora \
+     --version $PROMPT_VERSION \
+-    --data_path /your/catalogue/CLMoE/CL4VQA/train/train_q_commonsense.json \
+-    --image_folder /your/catalogue/CLMoE/data/ \
+-    --vision_tower /your/catalogue/CLMoE/checkpoint/clip-vit-large-patch14-336 \
++    --data_path /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/train/train_q_commonsense.json \
++    --image_folder /scratch2/faransansj/ours-campaign-20261112/data/llava/ \
++    --vision_tower /scratch2/faransansj/CLMoE-VQE/models/clip \
+     --mm_projector_type mlp2x_gelu \
+     --mm_vision_select_layer -2 \
+     --mm_use_im_start_end False \
+@@ -26,7 +26,7 @@
+     --image_aspect_ratio pad \
+     --group_by_modality_length True \
+     --bf16 True \
+-    --output_dir ./checkpoints/CL4VQA/Only_Pretrain_1.5_MOE_2/commonsense/llava-1.5-7b-lora \
++    --output_dir /scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/Only_Pretrain_1.5_MOE_2/commonsense/llava-1.5-7b-lora \
+     --num_train_epochs 1 \
+     --per_device_train_batch_size 16 \
+     --per_device_eval_batch_size 16 \
+diff --git a/scripts/CLMoE/Train_MOE/5_count.sh b/scripts/CLMoE/Train_MOE/5_count.sh
+--- a/scripts/CLMoE/Train_MOE/5_count.sh
++++ b/scripts/CLMoE/Train_MOE/5_count.sh
+@@ -9,16 +9,16 @@
+ # MODEL_VERSION="Llama-2-7b-chat-hf"
+ ################## LLaMA-2 ##################
+ 
+-deepspeed --include localhost:0,1 --master_port 29600 llava/train/train_mem_MOE.py \
++deepspeed --num_gpus 2 --master_port 29600 llava/train/train_mem_MOE.py \
+     --deepspeed ./scripts/zero3_offload.json \
+     --lora_enable True --lora_r 32 --lora_alpha 64 --mm_projector_lr 2e-5 \
+     --expert_num 4 \
+-    --model_name_or_path /your/catalogue/CLMoE/checkpoint/vicuna-7b-v1.5 \
+-    --previous_task_model_path ./checkpoints/CL4VQA/commonsense/llava-1.5-7b-lora \
++    --model_name_or_path /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++    --previous_task_model_path /scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/commonsense/llava-1.5-7b-lora \
+     --version $PROMPT_VERSION \
+-    --data_path /your/catalogue/CLMoE/CL4VQA/train/train_q_count.json \
+-    --image_folder /your/catalogue/CLMoE/data/ \
+-    --vision_tower /your/catalogue/CLMoE/checkpoint/clip-vit-large-patch14-336 \
++    --data_path /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/train/train_q_count.json \
++    --image_folder /scratch2/faransansj/ours-campaign-20261112/data/llava/ \
++    --vision_tower /scratch2/faransansj/CLMoE-VQE/models/clip \
+     --mm_projector_type mlp2x_gelu \
+     --mm_vision_select_layer -2 \
+     --mm_use_im_start_end False \
+@@ -26,7 +26,7 @@
+     --image_aspect_ratio pad \
+     --group_by_modality_length True \
+     --bf16 True \
+-    --output_dir ./checkpoints/CL4VQA/Only_Pretrain_1.5_MOE_2/count/llava-1.5-7b-lora \
++    --output_dir /scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/Only_Pretrain_1.5_MOE_2/count/llava-1.5-7b-lora \
+     --num_train_epochs 1 \
+     --per_device_train_batch_size 16 \
+     --per_device_eval_batch_size 16 \
+diff --git a/scripts/CLMoE/Train_MOE/6_action.sh b/scripts/CLMoE/Train_MOE/6_action.sh
+--- a/scripts/CLMoE/Train_MOE/6_action.sh
++++ b/scripts/CLMoE/Train_MOE/6_action.sh
+@@ -9,16 +9,16 @@
+ # MODEL_VERSION="Llama-2-7b-chat-hf"
+ ################## LLaMA-2 ##################
+ 
+-deepspeed --include localhost:0,1 --master_port 29600 llava/train/train_mem_MOE.py \
++deepspeed --num_gpus 2 --master_port 29600 llava/train/train_mem_MOE.py \
+     --deepspeed ./scripts/zero3_offload.json \
+     --lora_enable True --lora_r 32 --lora_alpha 64 --mm_projector_lr 2e-5 \
+     --expert_num 4 \
+-    --model_name_or_path /your/catalogue/CLMoE/checkpoint/vicuna-7b-v1.5 \
+-    --previous_task_model_path ./checkpoints/CL4VQA/count/llava-1.5-7b-lora \
++    --model_name_or_path /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++    --previous_task_model_path /scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/count/llava-1.5-7b-lora \
+     --version $PROMPT_VERSION \
+-    --data_path /your/catalogue/CLMoE/CL4VQA/train/train_q_action.json \
+-    --image_folder /your/catalogue/CLMoE/data/ \
+-    --vision_tower /your/catalogue/CLMoE/checkpoint/clip-vit-large-patch14-336 \
++    --data_path /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/train/train_q_action.json \
++    --image_folder /scratch2/faransansj/ours-campaign-20261112/data/llava/ \
++    --vision_tower /scratch2/faransansj/CLMoE-VQE/models/clip \
+     --mm_projector_type mlp2x_gelu \
+     --mm_vision_select_layer -2 \
+     --mm_use_im_start_end False \
+@@ -26,7 +26,7 @@
+     --image_aspect_ratio pad \
+     --group_by_modality_length True \
+     --bf16 True \
+-    --output_dir ./checkpoints/CL4VQA/Only_Pretrain_1.5_MOE_2/action/llava-1.5-7b-lora \
++    --output_dir /scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/Only_Pretrain_1.5_MOE_2/action/llava-1.5-7b-lora \
+     --num_train_epochs 1 \
+     --per_device_train_batch_size 16 \
+     --per_device_eval_batch_size 16 \
+diff --git a/scripts/CLMoE/Train_MOE/7_color.sh b/scripts/CLMoE/Train_MOE/7_color.sh
+--- a/scripts/CLMoE/Train_MOE/7_color.sh
++++ b/scripts/CLMoE/Train_MOE/7_color.sh
+@@ -9,16 +9,16 @@
+ # MODEL_VERSION="Llama-2-7b-chat-hf"
+ ################## LLaMA-2 ##################
+ 
+-deepspeed --include localhost:0,1 --master_port 29600 llava/train/train_mem_MOE.py \
++deepspeed --num_gpus 2 --master_port 29600 llava/train/train_mem_MOE.py \
+     --deepspeed ./scripts/zero3_offload.json \
+     --lora_enable True --lora_r 32 --lora_alpha 64 --mm_projector_lr 2e-5 \
+     --expert_num 4 \
+-    --model_name_or_path /your/catalogue/CLMoE/checkpoint/vicuna-7b-v1.5 \
+-    --previous_task_model_path ./checkpoints/CL4VQA/action/llava-1.5-7b-lora \
++    --model_name_or_path /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++    --previous_task_model_path /scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/action/llava-1.5-7b-lora \
+     --version $PROMPT_VERSION \
+-    --data_path /your/catalogue/CLMoE/CL4VQA/train/train_q_color.json \
+-    --image_folder /your/catalogue/CLMoE/data/ \
+-    --vision_tower /your/catalogue/CLMoE/checkpoint/clip-vit-large-patch14-336 \
++    --data_path /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/train/train_q_color.json \
++    --image_folder /scratch2/faransansj/ours-campaign-20261112/data/llava/ \
++    --vision_tower /scratch2/faransansj/CLMoE-VQE/models/clip \
+     --mm_projector_type mlp2x_gelu \
+     --mm_vision_select_layer -2 \
+     --mm_use_im_start_end False \
+@@ -26,7 +26,7 @@
+     --image_aspect_ratio pad \
+     --group_by_modality_length True \
+     --bf16 True \
+-    --output_dir ./checkpoints/CL4VQA/Only_Pretrain_1.5_MOE_2/color/llava-1.5-7b-lora \
++    --output_dir /scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/Only_Pretrain_1.5_MOE_2/color/llava-1.5-7b-lora \
+     --num_train_epochs 1 \
+     --per_device_train_batch_size 16 \
+     --per_device_eval_batch_size 16 \
+diff --git a/scripts/CLMoE/Train_MOE/8_type.sh b/scripts/CLMoE/Train_MOE/8_type.sh
+--- a/scripts/CLMoE/Train_MOE/8_type.sh
++++ b/scripts/CLMoE/Train_MOE/8_type.sh
+@@ -9,16 +9,16 @@
+ # MODEL_VERSION="Llama-2-7b-chat-hf"
+ ################## LLaMA-2 ##################
+ 
+-deepspeed --include localhost:0,1 --master_port 29600 llava/train/train_mem_MOE.py \
++deepspeed --num_gpus 2 --master_port 29600 llava/train/train_mem_MOE.py \
+     --deepspeed ./scripts/zero3_offload.json \
+     --lora_enable True --lora_r 32 --lora_alpha 64 --mm_projector_lr 2e-5 \
+     --expert_num 4 \
+-    --model_name_or_path /your/catalogue/CLMoE/checkpoint/vicuna-7b-v1.5 \
+-    --previous_task_model_path ./checkpoints/CL4VQA/color/llava-1.5-7b-lora \
++    --model_name_or_path /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++    --previous_task_model_path /scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/color/llava-1.5-7b-lora \
+     --version $PROMPT_VERSION \
+-    --data_path /your/catalogue/CLMoE/CL4VQA/train/train_q_type.json \
+-    --image_folder /your/catalogue/CLMoE/data/ \
+-    --vision_tower /your/catalogue/CLMoE/checkpoint/clip-vit-large-patch14-336 \
++    --data_path /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/train/train_q_type.json \
++    --image_folder /scratch2/faransansj/ours-campaign-20261112/data/llava/ \
++    --vision_tower /scratch2/faransansj/CLMoE-VQE/models/clip \
+     --mm_projector_type mlp2x_gelu \
+     --mm_vision_select_layer -2 \
+     --mm_use_im_start_end False \
+@@ -26,7 +26,7 @@
+     --image_aspect_ratio pad \
+     --group_by_modality_length True \
+     --bf16 True \
+-    --output_dir ./checkpoints/CL4VQA/Only_Pretrain_1.5_MOE_2/type/llava-1.5-7b-lora \
++    --output_dir /scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/Only_Pretrain_1.5_MOE_2/type/llava-1.5-7b-lora \
+     --num_train_epochs 1 \
+     --per_device_train_batch_size 16 \
+     --per_device_eval_batch_size 16 \
+diff --git a/scripts/CLMoE/Train_MOE/9_subcategory.sh b/scripts/CLMoE/Train_MOE/9_subcategory.sh
+--- a/scripts/CLMoE/Train_MOE/9_subcategory.sh
++++ b/scripts/CLMoE/Train_MOE/9_subcategory.sh
+@@ -9,16 +9,16 @@
+ # MODEL_VERSION="Llama-2-7b-chat-hf"
+ ################## LLaMA-2 ##################
+ 
+-deepspeed --include localhost:0,1 --master_port 29600 llava/train/train_mem_MOE.py \
++deepspeed --num_gpus 2 --master_port 29600 llava/train/train_mem_MOE.py \
+     --deepspeed ./scripts/zero3_offload.json \
+     --lora_enable True --lora_r 32 --lora_alpha 64 --mm_projector_lr 2e-5 \
+     --expert_num 4 \
+-    --model_name_or_path /your/catalogue/CLMoE/checkpoint/vicuna-7b-v1.5 \
+-    --previous_task_model_path ./checkpoints/CL4VQA/type/llava-1.5-7b-lora \
++    --model_name_or_path /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++    --previous_task_model_path /scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/type/llava-1.5-7b-lora \
+     --version $PROMPT_VERSION \
+-    --data_path /your/catalogue/CLMoE/CL4VQA/train/train_q_subcategory.json \
+-    --image_folder /your/catalogue/CLMoE/data/ \
+-    --vision_tower /your/catalogue/CLMoE/checkpoint/clip-vit-large-patch14-336 \
++    --data_path /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/train/train_q_subcategory.json \
++    --image_folder /scratch2/faransansj/ours-campaign-20261112/data/llava/ \
++    --vision_tower /scratch2/faransansj/CLMoE-VQE/models/clip \
+     --mm_projector_type mlp2x_gelu \
+     --mm_vision_select_layer -2 \
+     --mm_use_im_start_end False \
+@@ -26,7 +26,7 @@
+     --image_aspect_ratio pad \
+     --group_by_modality_length True \
+     --bf16 True \
+-    --output_dir ./checkpoints/CL4VQA/Only_Pretrain_1.5_MOE_2/subcategory/llava-1.5-7b-lora \
++    --output_dir /scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/Only_Pretrain_1.5_MOE_2/subcategory/llava-1.5-7b-lora \
+     --num_train_epochs 1 \
+     --per_device_train_batch_size 16 \
+     --per_device_eval_batch_size 16 \
+diff --git a/scripts/CLMoE/Train_MOE/10_causal.sh b/scripts/CLMoE/Train_MOE/10_causal.sh
+--- a/scripts/CLMoE/Train_MOE/10_causal.sh
++++ b/scripts/CLMoE/Train_MOE/10_causal.sh
+@@ -9,16 +9,16 @@
+ # MODEL_VERSION="Llama-2-7b-chat-hf"
+ ################## LLaMA-2 ##################
+ 
+-deepspeed --include localhost:0,1 --master_port 29600 llava/train/train_mem_MOE.py \
++deepspeed --num_gpus 2 --master_port 29600 llava/train/train_mem_MOE.py \
+     --deepspeed ./scripts/zero3_offload.json \
+     --lora_enable True --lora_r 32 --lora_alpha 64 --mm_projector_lr 2e-5 \
+     --expert_num 4 \
+-    --model_name_or_path /your/catalogue/CLMoE/checkpoint/vicuna-7b-v1.5 \
+-    --previous_task_model_path ./checkpoints/CL4VQA/subcategory/llava-1.5-7b-lora \
++    --model_name_or_path /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++    --previous_task_model_path /scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/subcategory/llava-1.5-7b-lora \
+     --version $PROMPT_VERSION \
+-    --data_path /your/catalogue/CLMoE/CL4VQA/train/train_q_causal.json \
+-    --image_folder /your/catalogue/CLMoE/data/ \
+-    --vision_tower /your/catalogue/CLMoE/checkpoint/clip-vit-large-patch14-336 \
++    --data_path /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/train/train_q_causal.json \
++    --image_folder /scratch2/faransansj/ours-campaign-20261112/data/llava/ \
++    --vision_tower /scratch2/faransansj/CLMoE-VQE/models/clip \
+     --mm_projector_type mlp2x_gelu \
+     --mm_vision_select_layer -2 \
+     --mm_use_im_start_end False \
+@@ -26,7 +26,7 @@
+     --image_aspect_ratio pad \
+     --group_by_modality_length True \
+     --bf16 True \
+-    --output_dir ./checkpoints/CL4VQA/Only_Pretrain_1.5_MOE_2/causal/llava-1.5-7b-lora \
++    --output_dir /scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/Only_Pretrain_1.5_MOE_2/causal/llava-1.5-7b-lora \
+     --num_train_epochs 1 \
+     --per_device_train_batch_size 16 \
+     --per_device_eval_batch_size 16 \
+diff --git a/scripts/CLMoE/Train_MOE/Train_Multi.sh b/scripts/CLMoE/Train_MOE/Train_Multi.sh
+--- a/scripts/CLMoE/Train_MOE/Train_Multi.sh
++++ b/scripts/CLMoE/Train_MOE/Train_Multi.sh
+@@ -9,16 +9,16 @@
+ # MODEL_VERSION="Llama-2-7b-chat-hf"
+ ################## LLaMA-2 ##################
+ 
+-deepspeed --include localhost:0,1 --master_port 29600 llava/train/train_mem_MOE.py \
++deepspeed --num_gpus 2 --master_port 29600 llava/train/train_mem_MOE.py \
+     --deepspeed ./scripts/zero3_offload.json \
+     --lora_enable True --lora_r 32 --lora_alpha 64 --mm_projector_lr 2e-5 \
+     --expert_num 4 \
+-    --model_name_or_path /your/catalogue/CLMoE/checkpoint/vicuna-7b-v1.5 \
+-    --pretrain_mm_mlp_adapter /your/catalogue/CLMoE/checkpoint/llava-v1.5-mlp2x-336px-pretrain-vicuna-7b-v1.5/mm_projector.bin \
++    --model_name_or_path /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++    --pretrain_mm_mlp_adapter /scratch2/faransansj/CLMoE-VQE/models/projector/mm_projector.bin \
+     --version $PROMPT_VERSION \
+-    --data_path /your/catalogue/CLMoE/CL4VQA/train/train_q_all.json \
+-    --image_folder /your/catalogue/CLMoE/data/ \
+-    --vision_tower /your/catalogue/CLMoE/checkpoint/clip-vit-large-patch14-336 \
++    --data_path /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/train/train_q_all.json \
++    --image_folder /scratch2/faransansj/ours-campaign-20261112/data/llava/ \
++    --vision_tower /scratch2/faransansj/CLMoE-VQE/models/clip \
+     --mm_projector_type mlp2x_gelu \
+     --mm_vision_select_layer -2 \
+     --mm_use_im_start_end False \
+@@ -26,7 +26,7 @@
+     --image_aspect_ratio pad \
+     --group_by_modality_length True \
+     --bf16 True \
+-    --output_dir ./checkpoints/CL4VQA/Only_Pretrain_1.5_MOE_2/all/llava-1.5-7b-lora \
++    --output_dir /scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/Only_Pretrain_1.5_MOE_2/all/llava-1.5-7b-lora \
+     --num_train_epochs 1 \
+     --per_device_train_batch_size 16 \
+     --per_device_eval_batch_size 16 \
+diff --git a/scripts/CLMoE/Eval/1_eval_recognition.sh b/scripts/CLMoE/Eval/1_eval_recognition.sh
+--- a/scripts/CLMoE/Eval/1_eval_recognition.sh
++++ b/scripts/CLMoE/Eval/1_eval_recognition.sh
+@@ -12,19 +12,19 @@
+ fi
+ 
+ if [ ! -n "$2" ] ;then
+-    MODELPATH='/your/catalogue/CLMoE/checkpoints/CL4VQA/subcategory/llava-1.5-7b-lora'
++    MODELPATH='/scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/subcategory/llava-1.5-7b-lora'
+ else
+     MODELPATH=$2
+ fi
+ 
+-RESULT_DIR="./results/CLMoE/recognition"
++RESULT_DIR="/scratch2/faransansj/ours-campaign-20261112/b/results/CLMoE/recognition"
+ 
+ for IDX in $(seq 0 $((CHUNKS-1))); do
+     CUDA_VISIBLE_DEVICES=${GPULIST[$IDX]} python -m llava.eval.CLMoE.model_vqa_cc_instruction \
+         --model-path $MODELPATH \
+-        --model-base /your/catalogue/CLMoE/checkpoint/vicuna-7b-v1.5 \
+-        --question-file /your/catalogue/CLMoE/CL4VQA/test/test_q_recognition.json \
+-        --image-folder /your/catalogue/CLMoE/data \
++        --model-base /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++        --question-file /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/test/test_q_recognition.json \
++        --image-folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
+         --answers-file $RESULT_DIR/$STAGE/${CHUNKS}_${IDX}.jsonl \
+         --num-chunks $CHUNKS \
+         --chunk-idx $IDX \
+@@ -45,6 +45,6 @@
+ done
+ 
+ python llava/eval/CLMoE/eval_vqav2.py \
+-    --annotation_file /your/catalogue/CLMoE/CL4VQA/test/test_q_recognition.json \
++    --annotation_file /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/test/test_q_recognition.json \
+     --result-file $output_file \
+     --output-dir $RESULT_DIR/$STAGE/output_result.jsonl \
+diff --git a/scripts/CLMoE/Eval/2_eval_location.sh b/scripts/CLMoE/Eval/2_eval_location.sh
+--- a/scripts/CLMoE/Eval/2_eval_location.sh
++++ b/scripts/CLMoE/Eval/2_eval_location.sh
+@@ -12,19 +12,19 @@
+ fi
+ 
+ if [ ! -n "$2" ] ;then
+-    MODELPATH='/your/catalogue/CLMoE/checkpoints/CL4VQA/subcategory/llava-1.5-7b-lora'
++    MODELPATH='/scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/subcategory/llava-1.5-7b-lora'
+ else
+     MODELPATH=$2
+ fi
+ 
+-RESULT_DIR="./results/CLMoE/location"
++RESULT_DIR="/scratch2/faransansj/ours-campaign-20261112/b/results/CLMoE/location"
+ 
+ for IDX in $(seq 0 $((CHUNKS-1))); do
+     CUDA_VISIBLE_DEVICES=${GPULIST[$IDX]} python -m llava.eval.CLMoE.model_vqa_cc_instruction \
+         --model-path $MODELPATH \
+-        --model-base /your/catalogue/CLMoE/checkpoint/vicuna-7b-v1.5 \
+-        --question-file /your/catalogue/CLMoE/CL4VQA/test/test_q_location.json \
+-        --image-folder /your/catalogue/CLMoE/data \
++        --model-base /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++        --question-file /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/test/test_q_location.json \
++        --image-folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
+         --answers-file $RESULT_DIR/$STAGE/${CHUNKS}_${IDX}.jsonl \
+         --num-chunks $CHUNKS \
+         --chunk-idx $IDX \
+@@ -45,6 +45,6 @@
+ done
+ 
+ python llava/eval/CLMoE/eval_vqav2.py \
+-    --annotation_file /your/catalogue/CLMoE/CL4VQA/test/test_q_location.json \
++    --annotation_file /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/test/test_q_location.json \
+     --result-file $output_file \
+     --output-dir $RESULT_DIR/$STAGE/output_result.jsonl \
+diff --git a/scripts/CLMoE/Eval/3_eval_judge.sh b/scripts/CLMoE/Eval/3_eval_judge.sh
+--- a/scripts/CLMoE/Eval/3_eval_judge.sh
++++ b/scripts/CLMoE/Eval/3_eval_judge.sh
+@@ -12,19 +12,19 @@
+ fi
+ 
+ if [ ! -n "$2" ] ;then
+-    MODELPATH='/your/catalogue/CLMoE/checkpoints/CL4VQA/subcategory/llava-1.5-7b-lora'
++    MODELPATH='/scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/subcategory/llava-1.5-7b-lora'
+ else
+     MODELPATH=$2
+ fi
+ 
+-RESULT_DIR="./results/CLMoE/judge"
++RESULT_DIR="/scratch2/faransansj/ours-campaign-20261112/b/results/CLMoE/judge"
+ 
+ for IDX in $(seq 0 $((CHUNKS-1))); do
+     CUDA_VISIBLE_DEVICES=${GPULIST[$IDX]} python -m llava.eval.CLMoE.model_vqa_cc_instruction \
+         --model-path $MODELPATH \
+-        --model-base /your/catalogue/CLMoE/checkpoint/vicuna-7b-v1.5 \
+-        --question-file /your/catalogue/CLMoE/CL4VQA/test/test_q_judge.json \
+-        --image-folder /your/catalogue/CLMoE/data \
++        --model-base /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++        --question-file /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/test/test_q_judge.json \
++        --image-folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
+         --answers-file $RESULT_DIR/$STAGE/${CHUNKS}_${IDX}.jsonl \
+         --num-chunks $CHUNKS \
+         --chunk-idx $IDX \
+@@ -45,6 +45,6 @@
+ done
+ 
+ python llava/eval/CLMoE/eval_vqav2.py \
+-    --annotation_file /your/catalogue/CLMoE/CL4VQA/test/test_q_judge.json \
++    --annotation_file /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/test/test_q_judge.json \
+     --result-file $output_file \
+     --output-dir $RESULT_DIR/$STAGE/output_result.jsonl \
+diff --git a/scripts/CLMoE/Eval/4_eval_commonsense.sh b/scripts/CLMoE/Eval/4_eval_commonsense.sh
+--- a/scripts/CLMoE/Eval/4_eval_commonsense.sh
++++ b/scripts/CLMoE/Eval/4_eval_commonsense.sh
+@@ -12,19 +12,19 @@
+ fi
+ 
+ if [ ! -n "$2" ] ;then
+-    MODELPATH='/your/catalogue/CLMoE/checkpoints/CL4VQA/subcategory/llava-1.5-7b-lora'
++    MODELPATH='/scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/subcategory/llava-1.5-7b-lora'
+ else
+     MODELPATH=$2
+ fi
+ 
+-RESULT_DIR="./results/CLMoE/commonsense"
++RESULT_DIR="/scratch2/faransansj/ours-campaign-20261112/b/results/CLMoE/commonsense"
+ 
+ for IDX in $(seq 0 $((CHUNKS-1))); do
+     CUDA_VISIBLE_DEVICES=${GPULIST[$IDX]} python -m llava.eval.CLMoE.model_vqa_cc_instruction \
+         --model-path $MODELPATH \
+-        --model-base /your/catalogue/CLMoE/checkpoint/vicuna-7b-v1.5 \
+-        --question-file /your/catalogue/CLMoE/CL4VQA/test/test_q_commonsense.json \
+-        --image-folder /your/catalogue/CLMoE/data \
++        --model-base /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++        --question-file /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/test/test_q_commonsense.json \
++        --image-folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
+         --answers-file $RESULT_DIR/$STAGE/${CHUNKS}_${IDX}.jsonl \
+         --num-chunks $CHUNKS \
+         --chunk-idx $IDX \
+@@ -45,6 +45,6 @@
+ done
+ 
+ python llava/eval/CLMoE/eval_vqav2.py \
+-    --annotation_file /your/catalogue/CLMoE/CL4VQA/test/test_q_commonsense.json \
++    --annotation_file /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/test/test_q_commonsense.json \
+     --result-file $output_file \
+     --output-dir $RESULT_DIR/$STAGE/output_result.jsonl \
+diff --git a/scripts/CLMoE/Eval/5_eval_count.sh b/scripts/CLMoE/Eval/5_eval_count.sh
+--- a/scripts/CLMoE/Eval/5_eval_count.sh
++++ b/scripts/CLMoE/Eval/5_eval_count.sh
+@@ -12,19 +12,19 @@
+ fi
+ 
+ if [ ! -n "$2" ] ;then
+-    MODELPATH='/your/catalogue/CLMoE/checkpoints/CL4VQA/subcategory/llava-1.5-7b-lora'
++    MODELPATH='/scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/subcategory/llava-1.5-7b-lora'
+ else
+     MODELPATH=$2
+ fi
+ 
+-RESULT_DIR="./results/CLMoE/count"
++RESULT_DIR="/scratch2/faransansj/ours-campaign-20261112/b/results/CLMoE/count"
+ 
+ for IDX in $(seq 0 $((CHUNKS-1))); do
+     CUDA_VISIBLE_DEVICES=${GPULIST[$IDX]} python -m llava.eval.CLMoE.model_vqa_cc_instruction \
+         --model-path $MODELPATH \
+-        --model-base /your/catalogue/CLMoE/checkpoint/vicuna-7b-v1.5 \
+-        --question-file /your/catalogue/CLMoE/CL4VQA/test/test_q_count.json \
+-        --image-folder /your/catalogue/CLMoE/data \
++        --model-base /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++        --question-file /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/test/test_q_count.json \
++        --image-folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
+         --answers-file $RESULT_DIR/$STAGE/${CHUNKS}_${IDX}.jsonl \
+         --num-chunks $CHUNKS \
+         --chunk-idx $IDX \
+@@ -46,6 +46,6 @@
+ done
+ 
+ python llava/eval/CLMoE/eval_vqav2.py \
+-    --annotation_file /your/catalogue/CLMoE/CL4VQA/test/test_q_count.json \
++    --annotation_file /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/test/test_q_count.json \
+     --result-file $output_file \
+     --output-dir $RESULT_DIR/$STAGE/output_result.jsonl \
+diff --git a/scripts/CLMoE/Eval/6_eval_action.sh b/scripts/CLMoE/Eval/6_eval_action.sh
+--- a/scripts/CLMoE/Eval/6_eval_action.sh
++++ b/scripts/CLMoE/Eval/6_eval_action.sh
+@@ -12,19 +12,19 @@
+ fi
+ 
+ if [ ! -n "$2" ] ;then
+-    MODELPATH='/your/catalogue/CLMoE/checkpoints/CL4VQA/subcategory/llava-1.5-7b-lora'
++    MODELPATH='/scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/subcategory/llava-1.5-7b-lora'
+ else
+     MODELPATH=$2
+ fi
+ 
+-RESULT_DIR="./results/CLMoE/action"
++RESULT_DIR="/scratch2/faransansj/ours-campaign-20261112/b/results/CLMoE/action"
+ 
+ for IDX in $(seq 0 $((CHUNKS-1))); do
+     CUDA_VISIBLE_DEVICES=${GPULIST[$IDX]} python -m llava.eval.CLMoE.model_vqa_cc_instruction \
+         --model-path $MODELPATH \
+-        --model-base /your/catalogue/CLMoE/checkpoint/vicuna-7b-v1.5 \
+-        --question-file /your/catalogue/CLMoE/CL4VQA/test/test_q_action.json \
+-        --image-folder /your/catalogue/CLMoE/data \
++        --model-base /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++        --question-file /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/test/test_q_action.json \
++        --image-folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
+         --answers-file $RESULT_DIR/$STAGE/${CHUNKS}_${IDX}.jsonl \
+         --num-chunks $CHUNKS \
+         --chunk-idx $IDX \
+@@ -45,6 +45,6 @@
+ done
+ 
+ python llava/eval/CLMoE/eval_vqav2.py \
+-    --annotation_file /your/catalogue/CLMoE/CL4VQA/test/test_q_action.json \
++    --annotation_file /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/test/test_q_action.json \
+     --result-file $output_file \
+     --output-dir $RESULT_DIR/$STAGE/output_result.jsonl \
+diff --git a/scripts/CLMoE/Eval/7_eval_color.sh b/scripts/CLMoE/Eval/7_eval_color.sh
+--- a/scripts/CLMoE/Eval/7_eval_color.sh
++++ b/scripts/CLMoE/Eval/7_eval_color.sh
+@@ -12,19 +12,19 @@
+ fi
+ 
+ if [ ! -n "$2" ] ;then
+-    MODELPATH='/your/catalogue/CLMoE/checkpoints/CL4VQA/subcategory/llava-1.5-7b-lora'
++    MODELPATH='/scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/subcategory/llava-1.5-7b-lora'
+ else
+     MODELPATH=$2
+ fi
+ 
+-RESULT_DIR="./results/CLMoE/color"
++RESULT_DIR="/scratch2/faransansj/ours-campaign-20261112/b/results/CLMoE/color"
+ 
+ for IDX in $(seq 0 $((CHUNKS-1))); do
+     CUDA_VISIBLE_DEVICES=${GPULIST[$IDX]} python -m llava.eval.CLMoE.model_vqa_cc_instruction \
+         --model-path $MODELPATH \
+-        --model-base /your/catalogue/CLMoE/checkpoint/vicuna-7b-v1.5 \
+-        --question-file /your/catalogue/CLMoE/CL4VQA/test/test_q_color.json \
+-        --image-folder /your/catalogue/CLMoE/data \
++        --model-base /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++        --question-file /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/test/test_q_color.json \
++        --image-folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
+         --answers-file $RESULT_DIR/$STAGE/${CHUNKS}_${IDX}.jsonl \
+         --num-chunks $CHUNKS \
+         --chunk-idx $IDX \
+@@ -45,6 +45,6 @@
+ done
+ 
+ python llava/eval/CLMoE/eval_vqav2.py \
+-    --annotation_file /your/catalogue/CLMoE/CL4VQA/test/test_q_color.json \
++    --annotation_file /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/test/test_q_color.json \
+     --result-file $output_file \
+     --output-dir $RESULT_DIR/$STAGE/output_result.jsonl \
+diff --git a/scripts/CLMoE/Eval/8_eval_type.sh b/scripts/CLMoE/Eval/8_eval_type.sh
+--- a/scripts/CLMoE/Eval/8_eval_type.sh
++++ b/scripts/CLMoE/Eval/8_eval_type.sh
+@@ -12,19 +12,19 @@
+ fi
+ 
+ if [ ! -n "$2" ] ;then
+-    MODELPATH='/your/catalogue/CLMoE/checkpoints/CL4VQA/subcategory/llava-1.5-7b-lora'
++    MODELPATH='/scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/subcategory/llava-1.5-7b-lora'
+ else
+     MODELPATH=$2
+ fi
+ 
+-RESULT_DIR="./results/CLMoE/type"
++RESULT_DIR="/scratch2/faransansj/ours-campaign-20261112/b/results/CLMoE/type"
+ 
+ for IDX in $(seq 0 $((CHUNKS-1))); do
+     CUDA_VISIBLE_DEVICES=${GPULIST[$IDX]} python -m llava.eval.CLMoE.model_vqa_cc_instruction \
+         --model-path $MODELPATH \
+-        --model-base /your/catalogue/CLMoE/checkpoint/vicuna-7b-v1.5 \
+-        --question-file /your/catalogue/CLMoE/CL4VQA/test/test_q_type.json \
+-        --image-folder /your/catalogue/CLMoE/data \
++        --model-base /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++        --question-file /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/test/test_q_type.json \
++        --image-folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
+         --answers-file $RESULT_DIR/$STAGE/${CHUNKS}_${IDX}.jsonl \
+         --num-chunks $CHUNKS \
+         --chunk-idx $IDX \
+@@ -45,6 +45,6 @@
+ done
+ 
+ python llava/eval/CLMoE/eval_vqav2.py \
+-    --annotation_file /your/catalogue/CLMoE/CL4VQA/test/test_q_type.json \
++    --annotation_file /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/test/test_q_type.json \
+     --result-file $output_file \
+     --output-dir $RESULT_DIR/$STAGE/output_result.jsonl \
+diff --git a/scripts/CLMoE/Eval/9_eval_subcategory.sh b/scripts/CLMoE/Eval/9_eval_subcategory.sh
+--- a/scripts/CLMoE/Eval/9_eval_subcategory.sh
++++ b/scripts/CLMoE/Eval/9_eval_subcategory.sh
+@@ -12,19 +12,19 @@
+ fi
+ 
+ if [ ! -n "$2" ] ;then
+-    MODELPATH='/your/catalogue/CLMoE/checkpoints/CL4VQA/subcategory/llava-1.5-7b-lora'
++    MODELPATH='/scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/subcategory/llava-1.5-7b-lora'
+ else
+     MODELPATH=$2
+ fi
+ 
+-RESULT_DIR="./results/CLMoE/subcategory"
++RESULT_DIR="/scratch2/faransansj/ours-campaign-20261112/b/results/CLMoE/subcategory"
+ 
+ for IDX in $(seq 0 $((CHUNKS-1))); do
+     CUDA_VISIBLE_DEVICES=${GPULIST[$IDX]} python -m llava.eval.CLMoE.model_vqa_cc_instruction \
+         --model-path $MODELPATH \
+-        --model-base /your/catalogue/CLMoE/checkpoint/vicuna-7b-v1.5 \
+-        --question-file /your/catalogue/CLMoE/CL4VQA/test/test_q_subcategory.json \
+-        --image-folder /your/catalogue/CLMoE/data \
++        --model-base /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++        --question-file /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/test/test_q_subcategory.json \
++        --image-folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
+         --answers-file $RESULT_DIR/$STAGE/${CHUNKS}_${IDX}.jsonl \
+         --num-chunks $CHUNKS \
+         --chunk-idx $IDX \
+@@ -45,6 +45,6 @@
+ done
+ 
+ python llava/eval/CLMoE/eval_vqav2.py \
+-    --annotation_file /your/catalogue/CLMoE/CL4VQA/test/test_q_subcategory.json \
++    --annotation_file /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/test/test_q_subcategory.json \
+     --result-file $output_file \
+     --output-dir $RESULT_DIR/$STAGE/output_result.jsonl \
+diff --git a/scripts/CLMoE/Eval/10_eval_causal.sh b/scripts/CLMoE/Eval/10_eval_causal.sh
+--- a/scripts/CLMoE/Eval/10_eval_causal.sh
++++ b/scripts/CLMoE/Eval/10_eval_causal.sh
+@@ -12,19 +12,19 @@
+ fi
+ 
+ if [ ! -n "$2" ] ;then
+-    MODELPATH='/your/catalogue/CLMoE/checkpoints/CL4VQA/subcategory/llava-1.5-7b-lora'
++    MODELPATH='/scratch2/faransansj/ours-campaign-20261112/b/checkpoints/CL4VQA/subcategory/llava-1.5-7b-lora'
+ else
+     MODELPATH=$2
+ fi
+ 
+-RESULT_DIR="./results/CLMoE/causal"
++RESULT_DIR="/scratch2/faransansj/ours-campaign-20261112/b/results/CLMoE/causal"
+ 
+ for IDX in $(seq 0 $((CHUNKS-1))); do
+     CUDA_VISIBLE_DEVICES=${GPULIST[$IDX]} python -m llava.eval.CLMoE.model_vqa_cc_instruction \
+         --model-path $MODELPATH \
+-        --model-base /your/catalogue/CLMoE/checkpoint/vicuna-7b-v1.5 \
+-        --question-file /your/catalogue/CLMoE/CL4VQA/test/test_q_causal.json \
+-        --image-folder /your/catalogue/CLMoE/data \
++        --model-base /scratch2/faransansj/CLMoE-VQE/models/vicuna \
++        --question-file /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/test/test_q_causal.json \
++        --image-folder /scratch2/faransansj/ours-campaign-20261112/data/llava \
+         --answers-file $RESULT_DIR/$STAGE/${CHUNKS}_${IDX}.jsonl \
+         --num-chunks $CHUNKS \
+         --chunk-idx $IDX \
+@@ -45,6 +45,6 @@
+ done
+ 
+ python llava/eval/CLMoE/eval_vqav2.py \
+-    --annotation_file /your/catalogue/CLMoE/CL4VQA/test/test_q_causal.json \
++    --annotation_file /scratch2/faransansj/ours-campaign-20261112/data/cl4vqa/test/test_q_causal.json \
+     --result-file $output_file \
+     --output-dir $RESULT_DIR/$STAGE/output_result.jsonl \
+diff --git a/llava/eval/CLMoE/eval_vqav2.py b/llava/eval/CLMoE/eval_vqav2.py
+--- a/llava/eval/CLMoE/eval_vqav2.py
++++ b/llava/eval/CLMoE/eval_vqav2.py
+@@ -3,7 +3,6 @@
+ import json
+ import re
+ 
+-from llava.eval.m4c_evaluator import TextVQAAccuracyEvaluator
+ 
+ 
+ def get_args():

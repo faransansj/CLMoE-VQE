@@ -1,0 +1,46 @@
+--- a/VL-T5/src/vqacl_tv.py
++++ b/VL-T5/src/vqacl_tv.py
+@@ -82,6 +82,10 @@
+         super().__init__(
+             args,
+             train=train)
++
++        # Retain dynamic loss-scale history across visual groups and tasks.
++        if train and self.args.fp16 and _use_native_amp:
++            self.scaler = torch.cuda.amp.GradScaler()
+ 
+         if not self.verbose:
+             set_global_logging_level(logging.ERROR, ["transformers"])
+@@ -383,9 +387,7 @@
+                         total_train_num *= 2
+                     self.optim, self.lr_scheduler = self.create_optimizer_and_scheduler(total_train_num)
+ 
+-                    if self.args.fp16 and _use_native_amp:
+-                        self.scaler = torch.cuda.amp.GradScaler()
+-                    elif _use_apex:
++                    if _use_apex:
+                         self.model, self.optim = amp.initialize(
+                             self.model, self.optim, opt_level='O1', verbosity=self.verbose)
+ 
+@@ -577,12 +579,19 @@
+                         self.model.parameters(), self.args.clip_grad_norm)
+ 
+             if self.args.fp16 and _use_native_amp:
++                scale_before = self.scaler.get_scale()
+                 self.scaler.step(self.optim)
+                 self.scaler.update()
++                scale_after = self.scaler.get_scale()
++                if not 0.0 < scale_after < float("inf"):
++                    raise FloatingPointError("GradScaler loss scale became non-positive or nonfinite")
++                # Default GradScaler decreases the scale only on a skipped update.
++                optimizer_updated = scale_before > 0 and scale_after >= scale_before
+             else:  # this
+                 self.optim.step()
+-
+-            if self.lr_scheduler:
++                optimizer_updated = True
++
++            if self.lr_scheduler and optimizer_updated:
+                 self.lr_scheduler.step()
+             # This also clears auxiliary optimizer parameters such as HoroCon's
+             # learnable per-layer curvatures.

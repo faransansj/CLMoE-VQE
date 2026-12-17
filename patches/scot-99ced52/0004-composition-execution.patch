@@ -1,0 +1,510 @@
+diff --git a/VL-T5/src/vqacl_comp_tv.py b/VL-T5/src/vqacl_comp_tv.py
+--- a/VL-T5/src/vqacl_comp_tv.py
++++ b/VL-T5/src/vqacl_comp_tv.py
+@@ -44,7 +44,7 @@
+ #  10 task
+ from Question_type import All_task, Comp_task, show_results_matrix, evaluate_metric, Category_splits, ImgId_cate_map, random_dic
+ 
+-from task_vector_euc import TaskVector, consolidate_layer
++from task_vector import TaskVector, consolidate_layer
+ 
+ def cycle(iterable):
+     # iterate with shuffling
+@@ -87,6 +87,10 @@
+             args,
+             train=train)
+ 
++        # Retain dynamic loss-scale history across visual groups and tasks.
++        if train and self.args.fp16 and _use_native_amp:
++            self.scaler = torch.cuda.amp.GradScaler()
++
+         if not self.verbose:
+             set_global_logging_level(logging.ERROR, ["transformers"])
+ 
+@@ -119,12 +123,12 @@
+ 
+         # Load Checkpoint
+         self.start_epoch = None
+-        if args.load is not None:
++        if train and args.load is not None:
+             ckpt_path = args.load + '.pth'
+             self.load_checkpoint(ckpt_path)
+ 
+         # --------------------- random seed --------------------#
+-        if self.args.from_scratch:
++        if train and self.args.from_scratch:
+             if args.ifseed:
+                 self.init_weights(seed=args.seed, ifseed=True)
+             else:
+@@ -218,7 +222,8 @@
+                     each_memory = int(self.M / task_idx)
+                     
+                     data_info_path = (
+-                                'datasets/vqa/Partition_Q/karpathy_train_' + f'{self.task_list[task_idx - 1]}.json')
++                        proj_dir.parent / 'datasets' / 'vqa' / 'Partition_Q'
++                        / f'karpathy_train_{self.task_list[task_idx - 1]}.json')
+                     with open(data_info_path) as f:
+                         data_info_dicts = json.load(f)
+ 
+@@ -363,25 +368,22 @@
+ 
+             for idx, cateGroup in enumerate(Category_splits_random):
+                 torch.cuda.empty_cache()
+-                print('-------- Training the cate group ', cateGroup,' of task ', task,'------')
+ 
+                 self.train_loader_cate = train_loader[cateGroup]
+                 self.val_loader_cate = val_loader[cateGroup]
+                 self.memory_loader_cate = memory_loader[cateGroup]
+ 
+-                # # Optimizer
+-                # if self.iftrain:
+-                #     if len(self.memory_loader_cate.dataset) > 0:
+-                #         total_train_num = 2 * len(self.train_loader_cate.dataset)
+-                #     else:
+-                #         total_train_num = len(self.train_loader_cate.dataset)
+-                #     self.optim, self.lr_scheduler = self.create_optimizer_and_scheduler(total_train_num)
+-
+-                #     if self.args.fp16 and _use_native_amp:
+-                #         self.scaler = torch.cuda.amp.GradScaler()
+-                #     elif _use_apex:
+-                #         self.model, self.optim = amp.initialize(
+-                #             self.model, self.optim, opt_level='O1', verbosity=self.verbose)
++                if cateGroup == self.composition_test_cate and task != self.task_list[latest_task_idx+1]:
++                    print(f"SCOT_GROUP_SKIP task_idx={task_idx} task={task} group={cateGroup} reason=composition_holdout", flush=True)
++                    continue
++
++                print(
++                    f"SCOT_GROUP_BEGIN task_idx={task_idx} task={task} group={cateGroup} "
++                    f"epochs={self.args.epochs} train_questions={len(self.train_loader_cate.dataset)} "
++                    f"replay_questions={len(self.memory_loader_cate.dataset)} "
++                    f"train_batches={len(self.train_loader_cate)}",
++                    flush=True,
++                )
+ 
+                 # Optimizer
+                 if self.iftrain:
+@@ -393,16 +395,9 @@
+                         total_train_num *= 2
+                     self.optim, self.lr_scheduler = self.create_optimizer_and_scheduler(total_train_num)
+ 
+-                    if self.args.fp16 and _use_native_amp:
+-                        self.scaler = torch.cuda.amp.GradScaler()
+-                    elif _use_apex:
++                    if _use_apex:
+                         self.model, self.optim = amp.initialize(
+                             self.model, self.optim, opt_level='O1', verbosity=self.verbose)
+-
+-                if cateGroup == self.composition_test_cate and task != self.task_list[latest_task_idx+1]:
+-                    print("-------- Pass the training for", cateGroup, 'for after composition testing.--------')
+-                    continue
+-
+ 
+                 for epoch in range(self.args.epochs):
+                     torch.cuda.empty_cache()
+@@ -476,6 +471,12 @@
+                     if self.args.distributed:
+                         dist.barrier()
+ 
++                print(
++                    f"SCOT_GROUP_END task_idx={task_idx} task={task} group={cateGroup} "
++                    f"epochs={self.args.epochs}",
++                    flush=True,
++                )
++
+             if self.verbose:
+                 self.save(task + "_LAST")
+ 
+@@ -492,21 +493,14 @@
+             
+             print(f"***************** Calculated contextual task vector for task {task} ************************")
+             
+-            # ========= Testing =========     # Comment this when you resume through checkpoint to avoid test error on all task
+-            # self.test(task)
++            # Consolidate once; all subsets score the same unchanged weights.
++            self.consolidate(task, task_idx)
+             self.test(task, task_idx)
+             if self.composition_test_cate in Category_splits:
+                 self.test(task, task_idx, comp=True)
+                 self.test_nocomp(task, task_idx)
+-
+-        try:
+-            Q_prototype = self.model.module.Q_prototype
+-            V_prototype = self.model.module.V_prototype
+-            torch.save(Q_prototype, args.output + "/Q_prototype.pt")
+-            torch.save(V_prototype, args.output + "/V_prototype.pt")
+-            print(" ======= Saved the learned prototypes ======= ")
+-        except:
+-            print('save prototype error')
++            self.save_results_matrices()
++
+ 
+ 
+     def train_step(self, batch, epoch_results, task_idx, each_memory):
+@@ -514,16 +508,15 @@
+         if self.args.fp16 and _use_native_amp:
+             with autocast():
+                 if self.args.distributed:
+-                    #results = self.model.module.train_step(batch)
+                     results = self.model.module.train_step(batch, task_idx, self.args.proto_alpha, self.args.proto_beta, each_memory, self.task_total_num)
+ 
+                 else:
+-                    results = self.model.train_step(batch)
++                    results = self.model.train_step(batch, task_idx, self.args.proto_alpha, self.args.proto_beta, each_memory, self.task_total_num)
+         else:  # this
+             if self.args.distributed:
+                 results = self.model.module.train_step(batch, task_idx, self.args.proto_alpha, self.args.proto_beta, each_memory, self.task_total_num)
+             else:
+-                results = self.model.train_step(batch)
++                results = self.model.train_step(batch, task_idx, self.args.proto_alpha, self.args.proto_beta, each_memory, self.task_total_num)
+ 
+         loss = results['loss']
+         lambda_Q = self.args.lambda_Q
+@@ -577,12 +570,19 @@
+                         self.model.parameters(), self.args.clip_grad_norm)
+ 
+             if self.args.fp16 and _use_native_amp:
++                scale_before = self.scaler.get_scale()
+                 self.scaler.step(self.optim)
+                 self.scaler.update()
++                scale_after = self.scaler.get_scale()
++                if not 0.0 < scale_after < float("inf"):
++                    raise FloatingPointError("GradScaler loss scale became non-positive or nonfinite")
++                # Default GradScaler decreases the scale only on a skipped update.
++                optimizer_updated = scale_before > 0 and scale_after >= scale_before
+             else:  # this
+                 self.optim.step()
+-
+-            if self.lr_scheduler:
++                optimizer_updated = True
++
++            if self.lr_scheduler and optimizer_updated:
+                 self.lr_scheduler.step()
+             # for param in self.model.parameters():
+             #     param.grad = None
+@@ -614,6 +614,12 @@
+         return results, lr
+ 
+     def Test(self, load=False):
++        args = self.args
++        checkpoint = os.path.join(args.output, "final_model_tv.pth")
++        final_model = torch.load(checkpoint, map_location="cpu")
++        self.model.load_state_dict(final_model, strict=True)
++        del final_model
++        print(f"SCOT_RELOAD checkpoint={checkpoint} strict=True", flush=True)
+ 
+         for task_idx, task in enumerate(self.task_list):
+             print('======================== Now is task "', task, '" ========================')
+@@ -644,117 +650,85 @@
+             )
+             self.test_loader_dict[task] = test_loader
+ 
+-        # ========= Testing =========
+-        self.test(self.task_list[-1], comp=True)
++        # One strict reload above supplies the state for all three subsets.
++        task_idx = len(self.task_list) - 1
++        task = self.task_list[task_idx]
++        self.test(task, task_idx)
++        if self.composition_test_cate in Category_splits:
++            self.test(task, task_idx, comp=True)
++            self.test_nocomp(task, task_idx)
++        self.save_results_matrices()
++
++    def consolidate(self, task, task_idx):
++        """Reconstruct and save the stage state once, before any subset scoring."""
++        if not self.task_vectors:
++            raise ValueError("No task vectors found")
++        print(f"SCOT_CONSOLIDATION_BEGIN task_idx={task_idx} task={task}", flush=True)
++        initial_model_wt = os.path.join(self.args.output, "initial_weights.pth")
++        if task_idx == 0:
++            m_i = self.curr_tv
++        else:
++            m_prev = self.m_prev
++            t_i = self.curr_tv
++            new_vec = {}
++            t_layers = t_i.group_by_layer()
++            for layer_id in t_layers:
++                t_l = t_i.get_layer_vector(layer_id)
++                m_l = m_prev.get_layer_vector(layer_id)
++                norm_m = m_l.norm()
++                norm_t = t_l.norm()
++
++                if norm_m > 0 and norm_t > 0:
++                    s_l = (t_l.dot(m_l) / (norm_t * norm_m + 1e-8)).item()
++                else:
++                    s_l = 1.0
++
++                alpha_min, alpha_max = 0.08, 0.45
++                layer_vec = consolidate_layer(
++                    previous=m_l,
++                    current=t_l,
++                    layer_id=layer_id,
++                    similarity=s_l,
++                    alpha_min=alpha_min,
++                    alpha_max=alpha_max,
++                )
++                new_vec.update(layer_vec)
++            m_i = TaskVector(vector=new_vec)
++
++        self.m_prev = m_i
++        final_model = m_i.apply_to(initial_model_wt, scaling_coef=1.0)
++        load_result = self.model.load_state_dict(final_model, strict=False)
++        print(f"Applied task arithmetic to {len(final_model)} floating-point tensors.")
++        if load_result.unexpected_keys:
++            print("Unexpected keys:", load_result.unexpected_keys)
++        filename = "final_model_tv.pth" if task_idx == len(self.task_list) - 1 else f"{task}_ft.pth"
++        save_path = os.path.join(self.args.output, filename)
++        if self.verbose:
++            torch.save(self.model.state_dict(), save_path)
++        if self.args.distributed:
++            dist.barrier()
++        print(
++            f"SCOT_CONSOLIDATION_END task_idx={task_idx} task={task} checkpoint={save_path}",
++            flush=True,
++        )
++
++    def save_results_matrices(self):
++        if self.verbose:
++            os.makedirs(self.args.output, exist_ok=True)
++            for filename, matrix in (
++                ("results_matrix.json", self.result_matrix),
++                ("results_matrix_comp.json", self.result_matrix_comp),
++                ("results_matrix_noncomp.json", self.result_matrix_noncomp),
++            ):
++                with open(os.path.join(self.args.output, filename), "w") as handle:
++                    json.dump(matrix, handle, indent=2, allow_nan=False)
++            print("SCOT_MATRICES_SAVED output=" + self.args.output, flush=True)
+ 
+     def test(self, task, task_idx, comp=False):
+-        # Test Set
+-        os.makedirs(self.args.output, exist_ok=True)
+-        # last_path = os.path.join(self.args.output, task + '_LAST')
+-        # self.load(last_path)
+-        
+-        if not self.args.now_train:
+-            self.model.module.Q_prototype = torch.load(self.args.output + '/Q_prototype.pt')
+-            self.model.module.V_prototype = torch.load(self.args.output + '/V_prototype.pt')
+-
+-        #### =============================
+-
+-        initial_model_wt = os.path.join(self.args.output, "initial_weights.pth")
+-        current_task_idx = task_idx   
+-
+-        # Apply combined task vector to get new model with adapted weights
+-        if not self.args.now_train:                    
+-            final_model = torch.load(f"/home/vis-comp/24m2119/VQACL/VL-T5/snap/vqacl_tv_epoch3/final_model_tv.pth")
+-            print("\n *************** Final Model is Loaded ***************\n")
+-        else:                                                                             # Test mode in Training
+-            if len(self.task_vectors) == 0:
+-                raise ValueError("No task vectors found")
+-
+-            if current_task_idx == 0:
+-                # First task: no conflict, no projection
+-                print("\n ================= Layerwise Consolodidation =================== \n")
+-                m_i = self.curr_tv
+-                self.m_prev = m_i
+-            else:
+-                m_prev = self.m_prev        # consolidated task vector
+-                t_i = self.curr_tv          # current task vector
+-
+-                # -------- Layer-wise conflict handling --------
+-                new_vec = {}
+-
+-                # group parameters by layer
+-                m_layers = m_prev.group_by_layer()
+-                t_layers = t_i.group_by_layer()
+-
+-                # ========
+-                for layer_id in t_layers:
+-                    t_l = t_i.get_layer_vector(layer_id)
+-                    m_l = m_prev.get_layer_vector(layer_id)
+-
+-                    # ---- Step 2: layer-wise conflict score ----
+-                    norm_m = m_l.norm()
+-                    norm_t = t_l.norm()
+-
+-                    if norm_m > 0 and norm_t > 0:
+-                        s_l = (t_l.dot(m_l) / (norm_t * norm_m + 1e-8)).item()
+-                    else:
+-                        s_l = 1.0
+-
+-                    alpha_min, alpha_max = 0.08, 0.45
+-                    layer_vec = consolidate_layer(
+-                        previous=m_l,
+-                        current=t_l,
+-                        layer_id=layer_id,
+-                        similarity=s_l,
+-                        alpha_min=alpha_min,
+-                        alpha_max=alpha_max,
+-                    )
+-                    new_vec.update(layer_vec)
+-                # ========
+-
+-                # build consolidated task vector
+-                m_i = TaskVector(vector=new_vec)
+-                self.m_prev = m_i
+-
+-            # -------- Reconstruct model --------
+-            final_model = m_i.apply_to(initial_model_wt, scaling_coef=1.0)
+-        # -------------------------------------------------------------------- #
+-
+-        # Replace self.model with final_model
+-        load_result = self.model.load_state_dict(final_model, strict=False)
+-        if args.now_train:
+-            print(
+-                f"\nApplied task arithmetic to {len(final_model)} tangent-adapter "
+-                "tensors; all other model tensors retain their latest trained values."
+-            )
+-            if load_result.unexpected_keys:
+-                print("\nUnexpected keys:", load_result.unexpected_keys)
+-        else:
+-            print("\nMissing keys:", load_result.missing_keys)
+-            print("\nUnexpected keys:", load_result.unexpected_keys)
+-
+-        if args.now_train:
+-            # Save the final model if this is the last task           
+-            if task_idx == 9:    
+-                save_path = os.path.join(self.args.output, "final_model_tv.pth")
+-                torch.save(self.model.state_dict(), save_path)
+-                print(f"\n*************************** Final model saved at: {save_path} ***************************\n")
+-            else:
+-                #Save all finetuned skilled model for next task
+-                save_path = os.path.join(self.args.output, f"{task}_ft.pth")
+-                torch.save(self.model.state_dict(), save_path)
+-                print(f"\n*************************** Finetuned skilled model saved for next task {self.task_list[task_idx + 1]} ***************************\n")
+-            # -------------------------------------------------------------------- #
+-        
+-        #### =============================
+-
++        """Score all or novel questions without consolidating or loading weights."""
+         # =========== test for all previous tasks
+-        Flag = 1
+         for test_task in self.coco_Ours:
+-            if self.args.now_train:
+-                if self.task_iftrain[test_task] == 0:
+-                    Flag = 0
+-            if Flag == 1:
++            if not self.args.now_train or self.task_iftrain[test_task] == 1:
+                 if comp == True:
+                     if test_task != self.task_list[0]:
+                         cate_comp = self.composition_test_cate
+@@ -790,23 +764,18 @@
+ 
+                     print(test_task, wandb_log_dict)
+ 
+-                if comp:
+-                    self.result_matrix_comp[task][test_task] = acc_dict_all['overall']
+-                else:
+-                    self.result_matrix[task][test_task] = acc_dict_all['overall']
++                    if comp:
++                        self.result_matrix_comp[task][test_task] = acc_dict_all['overall']
++                    else:
++                        self.result_matrix[task][test_task] = acc_dict_all['overall']
+ 
+                 if self.args.distributed:
+                     dist.barrier()
+ 
+     def test_nocomp(self, task, task_idx):
+-        # Test Set
+-        os.makedirs(self.args.output, exist_ok=True)
+-        # last_path = os.path.join(self.args.output, task + '_LAST')
+-        # self.load(last_path)
+-
+         # =========== test for all previous tasks
+         for test_task in self.coco_Ours:
+-            if self.task_iftrain[test_task] == 1:
++            if not self.args.now_train or self.task_iftrain[test_task] == 1:
+                 if test_task != self.task_list[0]:
+                     cate_comp = self.composition_test_cate
+                     correct_num, sum_num = 0, 0
+@@ -826,10 +795,15 @@
+ 
+                             correct_num += acc_dict_all['overall'] * len(self.test_loader.dataset)
+                             sum_num += len(self.test_loader.dataset)
+-
+-                    print(test_task, 'non composition', 'Test/Overall:', round(float(correct_num/sum_num),2))
+-
+-                    self.result_matrix_noncomp[task][test_task] = round(float(correct_num/sum_num),2)
++                            print(
++                                f"SCOT_SEEN_GROUP task_idx={task_idx} task={test_task} group={cate} "
++                                f"questions={len(self.test_loader.dataset)} overall={acc_dict_all['overall']}",
++                                flush=True,
++                            )
++
++                    if self.verbose:
++                        print(test_task, 'non composition', 'Test/Overall:', round(float(correct_num/sum_num),2))
++                        self.result_matrix_noncomp[task][test_task] = round(float(correct_num/sum_num),2)
+ 
+ 
+     def predict(self, loader, dump_path=None):
+@@ -898,7 +872,7 @@
+     coco_Ours = All_task #['q_causal', 'q_color','q_judge']#All_task
+ 
+ 
+-    trainer = Trainer(args, coco_Ours, train=True)
++    trainer = Trainer(args, coco_Ours, train=args.now_train)
+ 
+     if args.now_train:
+         if args.checkpoint != 'None':
+@@ -908,8 +882,6 @@
+ 
+         print('#------------------ result_matrix --------------------#')
+         show_results_matrix(trainer.result_matrix)
+-        path = args.output + 'results_matrix.json'
+-        # save_results_matrix(trainer.result_matrix, path)
+         metric_dict = evaluate_metric(trainer.result_matrix)
+         print('#------  Metric  ------#')
+         print('Incremental avg accuracy:', metric_dict['Incre_avg_acc'])
+@@ -923,7 +895,6 @@
+ 
+         print('#------------------ result_matrix_comp --------------------#')
+         show_results_matrix(trainer.result_matrix_comp, start=1)
+-        # save_results_matrix(trainer.result_matrix_comp, path)
+         metric_dict_comp = evaluate_metric(trainer.result_matrix_comp, start=1)
+         print('#------ Metric ------#')
+         print('Incremental avg accuracy:', metric_dict_comp['Incre_avg_acc'])
+@@ -937,7 +908,6 @@
+ 
+         print('#------------------ result_matrix_noncomp --------------------#')
+         show_results_matrix(trainer.result_matrix_noncomp, start=1)
+-        # save_results_matrix(trainer.result_matrix_noncomp, path)
+         metric_dict_noncomp = evaluate_metric(trainer.result_matrix_noncomp, start=1)
+         print('#------ Metric ------#')
+         print('Incremental avg accuracy:', metric_dict_noncomp['Incre_avg_acc'])
+@@ -955,26 +925,17 @@
+         else:
+             trainer.Test(load=False)
+ 
+-        try:
+-            # print('#------------------ Final Performance with 6 question types --------------------#')
+-            # acc = 0
+-            # dict_final = {}
+-            # for key in trainer.result_matrix_comp['q_causal']:
+-            #     if key in Comp_task:
+-            #         dict_final[key] = trainer.result_matrix_comp['q_causal'][key]
+-            #         acc += trainer.result_matrix_comp['q_causal'][key]
+-            # print(dict_final)
+-            # print('AP:', round(acc/len(Comp_task), 4))
+-
+-            print('#------------------ Final Performance --------------------#')
+-            print(trainer.result_matrix_comp['q_causal'])
+-            acc = 0
+-            for key in trainer.result_matrix_comp['q_causal']:
+-                acc += trainer.result_matrix_comp['q_causal'][key]
+-            print('AP:', round(acc/10, 4))
+-
+-        except:
+-            pass
++        if trainer.verbose:
++            for label, matrix in (
++                ("all", trainer.result_matrix),
++                ("novel", trainer.result_matrix_comp),
++                ("seen", trainer.result_matrix_noncomp),
++            ):
++                row = matrix[trainer.task_list[-1]]
++                print(f"Final {label} performance ({len(row)} question tasks):", row)
++                print(f"{label} AP:", round(sum(row.values()) / len(row), 4))
++                six_question_scores = [row[key] for key in Comp_task]
++                print(f"{label} 6Q AP:", round(sum(six_question_scores) / len(six_question_scores), 4))
+ 
+ # if __name__ == "__main__":
+ #     cudnn.benchmark = True

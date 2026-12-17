@@ -1,0 +1,48 @@
+"""One treatment at the training expansion boundary; never called during reload."""
+import hashlib
+import json
+from pathlib import Path
+
+import torch
+
+
+def tensor_digest(tensor):
+    array = tensor.detach().cpu().contiguous().numpy()
+    return hashlib.sha256(memoryview(array).cast('B')).hexdigest()
+
+
+@torch.no_grad()
+def initialize_previous_qv(bank, stage, snap, targets=72):
+    if bank.num_experts != stage + 1 or len(bank.projections) != targets:
+        raise RuntimeError('Unexpected task expansion or Q/V target count')
+    records = {}
+    for name, proj in sorted(bank.projections.items()):
+        if not name.endswith(('.q', '.v')) or (proj.rank, proj.alpha) != (8, 16):
+            raise RuntimeError('Unexpected LoRA configuration: ' + name)
+        record = records[name] = {}
+        for factor in ('A', 'B'):
+            params = getattr(proj, factor)
+            new = params[-1]
+            if len(params) != stage + 1 or not new.requires_grad or any(p.requires_grad or p.grad is not None for p in list(params)[:-1]):
+                raise RuntimeError('LoRA freeze mismatch: ' + name)
+            if factor == 'B' and torch.count_nonzero(new).item() != 0:
+                raise RuntimeError('Native allocation did not initialize B to zero: ' + name)
+            before = tensor_digest(new)
+            source = None
+            if stage:
+                old = params[stage - 1].detach()
+                if old.untyped_storage().data_ptr() == new.untyped_storage().data_ptr():
+                    raise RuntimeError('Shared LoRA storage: ' + name)
+                source = tensor_digest(old)
+                new.copy_(old)
+                if not torch.equal(old, new):
+                    raise RuntimeError('Inexact LoRA copy: ' + name)
+            initialized = tensor_digest(new) if stage else before
+            if stage and initialized != source:
+                raise RuntimeError('Incorrect initial value: ' + name)
+            record[factor] = {'allocated': before, 'source': source, 'initialized': initialized}
+    row = {'stage': stage, 'source_stage': stage - 1 if stage else None,
+           'targets': records, 'older_frozen': True, 'independent_storage': bool(stage)}
+    with (Path(snap) / f'warm_init_{stage:02d}.json').open('x') as handle:
+        json.dump(row, handle, sort_keys=True, allow_nan=False)
+        handle.write('\n')

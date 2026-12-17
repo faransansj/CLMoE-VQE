@@ -1,0 +1,11 @@
+--- a/VL-T5/src/ours_trainer.py
++++ b/VL-T5/src/ours_trainer.py
+@@ -125,6 +125,8 @@
+             self.task_iftrain[task] = 1
+             if self.ours_args.ours_mode == 'expand' or task_idx == 0:
+                 self.bank.add_expert()
++                from previous_qv import initialize_previous_qv
++                initialize_previous_qv(self.bank, task_idx, self.args.output)
+             self.bank.freeze_all_but_newest()
+             self.bank.set_active(self.bank.num_experts - 1)
+             self.model.eval()

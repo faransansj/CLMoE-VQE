@@ -56,3 +56,20 @@ def test_router_stem_excludes_source_directives_but_keeps_question():
     assert question_stem("<image>\nHow many cats?\nA. One\nB. Two") == "how many cats"
     with pytest.raises(ValueError, match="Empty"):
         question_stem("<image>\n ")
+
+
+def test_router_explicit_sample_seed_does_not_change_default_sequence():
+    features = samples(0)
+    features[:, 0] = torch.arange(len(features))
+    router = FeatureRouter(memory_per_task=5, seed=17)
+    generator = torch.Generator().manual_seed(17)
+    router.observe(features, 0, 1)
+    assert torch.equal(router.memory[0][0], features[torch.randperm(len(features), generator=generator)[:5]])
+    router.observe(features, 0, 1, seed=0)
+    generator.manual_seed(0)
+    assert torch.equal(router.memory[1][0], features[torch.randperm(len(features), generator=generator)[:5]])
+    restored = FeatureRouter.from_state_dict(router.state_dict())
+    assert restored.seed == router.seed == 17
+    restored.observe(features, 0, 1)
+    generator.manual_seed(17 + 1009 * 2)
+    assert torch.equal(restored.memory[2][0], features[torch.randperm(len(features), generator=generator)[:5]])

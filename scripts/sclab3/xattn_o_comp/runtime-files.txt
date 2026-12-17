@@ -1,0 +1,17 @@
+scripts/sclab3/xattn_o_comp/campaign.py
+scripts/sclab3/xattn_o_comp/protocol.py
+scripts/sclab3/xattn_o_comp/worker.py
+scripts/sclab3/xattn_o_comp/scoring.py
+scripts/sclab3/xattn_o_comp/runtime-files.txt
+scripts/yonsei_dc1/ours/ours_protocol.py
+scripts/yonsei_dc1/ours/reload_ours_vlt5.py
+scripts/yonsei_dc1/ours/run_ours_vlt5.py
+scripts/yonsei_dc1/ours/factorial_a/decode.py
+scripts/yonsei_dc1/ours/factorial_a/replay_trace.py
+scripts/yonsei_dc1/ours/topk_calib/calibrate.py
+scripts/yonsei_dc1/prepare_scot_protocol_assets.py
+scripts/yonsei_dc1/scot_protocol.py
+scripts/yonsei_dc1/diagnose_scot_predictions.py
+scripts/yonsei_dc1/run_scot_initialization_control.py
+ours_core/metrics.py
+artifacts/yonsei-dc1/xattn-o-lr1e3-20261127/readiness-nextqa.json

@@ -1,0 +1,64 @@
+--- train.py
++++ er_native.py
+@@ -22,12 +22,6 @@
+-OLD = Path('/scratch2/faransansj/ours-campaign-20261112')
+-TOOLS = OLD / 'repo/scripts/yonsei_dc1'
+-sys.path[:0] = [str(TOOLS / 'ours'), str(TOOLS)]
+-from ours_protocol import authenticate_readiness, require, sha256
+-from run_ours_vlt5 import configure, runtime_report
+-from run_scot_initialization_control import pretrained_proof, require_worker
++from er_site import configure_site, load_native, runtime_report, stage_ready, READY_SHA
++from ours_protocol import require, sha256
++from run_scot_initialization_control import pretrained_proof
+ from scot_protocol import ids_digest, matrix_metrics, native_flags, profile
+ 
+-READINESS = {'vqav2': '2ef22ed7873ae7b64050dd1f9de36953a9796e9064b06a34b23de10005f04f79',
+-             'nextqa': '6ef9990fb11151136e8ddecc1d8eeb7c96aa9212b9af3b4f0eda4446955cac42'}
+-REFERENCE_INIT = {66666: 'b82b07597bd46a91946185829d51cd203c7184ab41d14325728cd3be9e24dc0d',
+-                  10: '8c1d35affbcd4968ea14de34026094f8e1d8eabd73f195a5072f00c072fed5f5'}
++REFERENCE_INIT = {6666: 'a2f8970226e0276ced218367a1b94f29da8597f91cbf13d09248020dc4cbf2e1'}
+@@ -120,1 +114,2 @@
+-    with gzip.open(trace, 'xt') as handle:
++    audit = out / f'question-scores-{stage:02d}.jsonl.gz'
++    with gzip.open(trace, 'xt') as handle, gzip.open(audit, 'xt') as question_scores:
+@@ -130,2 +125,7 @@
+                 handle.write(json.dumps([task, group, list(answers.items())], separators=(',', ':'))+'\n')
++                observed = loader.evaluator.evalQA
++                require(list(observed) == list(answers) and all(math.isfinite(v) and 0 <= v <= 1 for v in observed.values()), 'Missing native per-question scores')
++                require(100 * (sum(observed.values()) / len(answers)) == score, 'Native per-question scores do not reproduce task score')
++                question_scores.write(json.dumps([task, group, list(observed.items())], separators=(',', ':'))+'\n')
++                require(all(loader.evaluator.dataset.id2datum[q]['type'] == task for q in answers), 'Unexpected scorer type')
+                 scores[group] = score, len(answers)
+@@ -140,15 +140,10 @@
+-    require_worker()
+-    ready_path = OLD / 'a' / f'readiness-{dataset}.json'
+-    require(sha256(ready_path) == READINESS[dataset], 'Readiness index changed')
+-    ready = authenticate_readiness(ready_path)
++    require(method == 'ER' and dataset == 'nextqa' and fold in ('G0','G1','G2','G3','G4'), 'Only Task 1B ER folds allowed')
++    ready = stage_ready(out)
+     config = profile(ready, dataset + ('-composition' if fold else '-standard'), fold, 'full')
+     config.update(method=method, memory=method == 'ER')
+-    require(method in ('Vanilla', 'ER'), 'Unknown baseline')
+-    configure(ready, out)
++    configure_site(ready, out)
+     native = importlib.import_module(config['module'])
+-    from ours_trainer import OursTrainerMixin
+-    # Use ONLY the shared loader method, not Ours initialization, routing or updates.
+     class Trainer(native.Trainer):
+-        _loader = OursTrainerMixin._loader
++        _loader = load_native
+     flags = native_flags(config, out)
+     sys.argv = [config['module'], *flags]
+@@ -177,1 +172,1 @@
+-    r.update(argv=flags, initialization=proof, readiness_sha256=sha256(ready_path),
++    r.update(argv=flags, initialization=proof, readiness_sha256=READY_SHA,
+@@ -235,1 +230,2 @@
+-                     trace_sha256=trace_sha, cells=cells, replay=receipt, epochs=log, wall_seconds=time.monotonic()-start)
++                     trace_sha256=trace_sha, question_scores_sha256=sha256(out/f'question-scores-{i:02d}.jsonl.gz'),
++                     cells=cells, replay=receipt, epochs=log, wall_seconds=time.monotonic()-start)
+@@ -251,1 +247,1 @@
+-         started_at=r['started_at'], ended_at=time.time(), job=os.environ['SLURM_JOB_ID'], strict_reload=True))
++         started_at=r['started_at'], ended_at=time.time(), job=None, run_id=out.parent.name, strict_reload=True))
+@@ -257,1 +253,1 @@
+-    out = Path(output).resolve(); out.mkdir()
++    out = Path(output).resolve(strict=True)

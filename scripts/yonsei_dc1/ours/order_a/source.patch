@@ -1,0 +1,25 @@
+diff --git a/VL-T5/src/ours_trainer.py b/VL-T5/src/ours_trainer.py
+index c40bf80..0287d37 100644
+--- a/VL-T5/src/ours_trainer.py
++++ b/VL-T5/src/ours_trainer.py
+@@ -445,6 +445,8 @@ class OursTrainerMixin:
+ def build_trainer(trainer_class, native, args, ours_args, *, train=False):
+     native.args = args
+     tasks = native.All_Q if trainer_class.is_nextqa else native.All_task
++    if ours_args.ours_task_order == "reverse":
++        tasks = list(reversed(tasks))
+     return trainer_class(args, tasks, train=train, ours_args=ours_args)
+ 
+ 
+diff --git a/VL-T5/src/ours_vlt5.py b/VL-T5/src/ours_vlt5.py
+index 9860d8d..d421a3c 100644
+--- a/VL-T5/src/ours_vlt5.py
++++ b/VL-T5/src/ours_vlt5.py
+@@ -31,6 +31,7 @@ def parse_ours_args(argv):
+     parser.add_argument("--ours_mode", choices=("expand", "no_expansion"), default="expand")
+     parser.add_argument("--ours_router_memory", type=_positive_int, required=True)
+     parser.add_argument("--ours_eval_split", choices=("test", "val", "both"), default="both")
++    parser.add_argument("--ours_task_order", choices=("native", "reverse"), default="native")
+     parser.add_argument("--ours_rank", type=_positive_int, default=8)
+     parser.add_argument("--ours_alpha", type=float, default=16)
+     return parser.parse_known_args(argv)

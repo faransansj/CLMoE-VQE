@@ -19,7 +19,7 @@ import torch
 from sema_vqa.metrics import continual_metrics
 from sema_vqa.readout_model import ReadoutMoEVQA
 from sema_vqa.readout_router import FeatureRouter
-from sema_vqa.readout_run import evaluate, features
+from sema_vqa.readout_run import evaluate, features, task_seed
 
 
 VARIANTS = (("raw", "joint"), ("raw", "question"), ("raw", "image"), ("stem", "joint"), ("stem", "question"))
@@ -95,7 +95,9 @@ def main():
                 if before_path.read_bytes() != (cli.parent / before_path.name).read_bytes():
                     raise AssertionError(f"Native pre-task predictions do not reconstruct stage{stage}")
                 reproduced += 1
-            router.observe(train_features[text], assignments[stage], available)
+            memory_seed = task_seed(config["seed"], stage, task["name"],
+                                    config.get("task_seed_mode", "position"), stream="router")
+            router.observe(train_features[text], assignments[stage], available, seed=memory_seed)
             scores = []
             for seen, previous in enumerate(tasks[:stage + 1]):
                 path = directory / f"predictions_after_{stage:02d}_{previous['name']}.jsonl"

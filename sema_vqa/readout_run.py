@@ -3,6 +3,10 @@
 Training task boundaries are known. Inference uses only frozen image/question
 features. Expert selection for adaptive growth uses CURRENT TRAIN labels only;
 validation/eval labels are restricted to scoring. Original SEMA remains separate.
+
+Task RNG streams default to historical sequence-position seeds. Opt in with
+--task-seed-mode=name to match initialization and sampling across task orders;
+model/replay/router contents still depend on the preceding learning sequence.
 """
 import argparse
 from collections import Counter
@@ -22,21 +26,35 @@ from .vision_run import emit, optimizer_step
 METHODS = ("shared_lora", "replay_lora", "frozen_first", "expand", "adaptive", "full_readout")
 
 
+def task_seed(seed, index, name, mode="position", *, stream):
+    """Derive an RNG seed independently of the sequence index used for logging."""
+    strides = {"initialization": 10007, "shuffle": 1000, "probe": 1, "replay": 1, "router": 1009}
+    stride = strides[stream]
+    if mode == "position":
+        return seed + index * stride
+    if mode != "name":
+        raise ValueError(f"Unknown task seed mode: {mode}")
+    # JSON framing avoids ambiguous names; SHA-256 is stable across processes.
+    identity = json.dumps([seed, name, stream], ensure_ascii=False, separators=(",", ":"))
+    return int.from_bytes(hashlib.sha256(identity.encode("utf-8")).digest()[:8], "big") & ((1 << 63) - 1)
+
+
 def atomic_json(path, value):
     temporary = path.with_suffix(path.suffix + ".tmp")
     temporary.write_text(json.dumps(value, indent=2) + "\n")
     temporary.replace(path)
 
 
-def train_phase(model, rows, replay, args, log, task):
+def train_phase(model, rows, replay, args, log, task, *, seed=None):
     model.train()
     parameters = [p for p in model.parameters() if p.requires_grad]
     if not parameters:
         raise ValueError("Training phase has no trainable parameters")
     optimizer = torch.optim.AdamW(parameters, lr=args.lr, weight_decay=0.01)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, args.epochs)
+    shuffle_seed = args.seed + task * 1000 if seed is None else seed
     for epoch in range(args.epochs):
-        rng = random.Random(args.seed + task * 1000 + epoch)
+        rng = random.Random(shuffle_seed + epoch)
         order = list(rows)
         rng.shuffle(order)
         total, steps, replay_examples = 0.0, 0, 0
@@ -133,6 +151,8 @@ def main():
     parser.add_argument("--method", choices=METHODS, required=True)
     parser.add_argument("--eval-split", choices=("validation", "eval"), default="validation")
     parser.add_argument("--seed", type=int, default=17)
+    parser.add_argument("--task-seed-mode", choices=("position", "name"), default="position",
+                        help="Seed by sequence position (historical) or task name (paired order comparisons)")
     parser.add_argument("--lr", type=float, default=0.0003)
     parser.add_argument("--epochs", type=int, default=10)
     parser.add_argument("--rank", type=int, default=8)
@@ -206,8 +226,11 @@ def main():
     started = time.time()
     for index in range(len(matrix), len(tasks)):
         task = tasks[index]
-        torch.manual_seed(args.seed + index * 10007)
-        torch.cuda.manual_seed_all(args.seed + index * 10007)
+        initialization_seed = task_seed(args.seed, index, task["name"], args.task_seed_mode, stream="initialization")
+        torch.manual_seed(initialization_seed)
+        torch.cuda.manual_seed_all(initialization_seed)
+        if args.task_seed_mode == "name":
+            random.seed(initialization_seed)
         emit(log, {"event": "task_start", "task": index, "name": task["name"]})
         rows = task["train"]
         train_features = None if router is None else features(model, rows, args)
@@ -218,7 +241,8 @@ def main():
         pre_score, _, _ = evaluate(model, router, task, eval_features.get(index), args,
                                    output / f"predictions_before_{index:02d}.jsonl")
         pre_scores.append(pre_score)
-        probe = random.Random(args.seed + index).sample(rows, min(args.probe_size, len(rows)))
+        probe_seed = task_seed(args.seed, index, task["name"], args.task_seed_mode, stream="probe")
+        probe = random.Random(probe_seed).sample(rows, min(args.probe_size, len(rows)))
         grow, expert, train = False, 0, True
         if args.method == "full_readout":
             model.text_encoder.requires_grad_(True)
@@ -247,14 +271,18 @@ def main():
         else:
             model.train_expert(0)
         if train:
-            train_phase(model, rows, replay if args.method == "replay_lora" else [], args, log, index)
+            shuffle_seed = task_seed(args.seed, index, task["name"], args.task_seed_mode, stream="shuffle")
+            train_phase(model, rows, replay if args.method == "replay_lora" else [], args, log, index,
+                        seed=shuffle_seed)
         if router is not None:
             if grow:
                 references.append(competence(model, probe, args, expert))
-            router.observe(train_features, expert, model.num_experts)
+            memory_seed = task_seed(args.seed, index, task["name"], args.task_seed_mode, stream="router")
+            router.observe(train_features, expert, model.num_experts, seed=memory_seed)
         assignments.append(expert)
         if args.method == "replay_lora":
-            replay.extend(random.Random(args.seed + index).sample(rows, min(args.replay_per_task, len(rows))))
+            replay_seed = task_seed(args.seed, index, task["name"], args.task_seed_mode, stream="replay")
+            replay.extend(random.Random(replay_seed).sample(rows, min(args.replay_per_task, len(rows))))
         scores, oracle_scores = [], []
         for seen, previous in enumerate(tasks[:index + 1]):
             score, answers, routes = evaluate(model, router, previous, eval_features.get(seen), args,

@@ -1,0 +1,335 @@
+diff --git a/Question_type.py b/Question_type.py
+index 61d5cc1..f4ab38f 100644
+--- a/Question_type.py
++++ b/Question_type.py
+@@ -1 +1,2 @@
++import os
+ import random
+@@ -233,6 +234,6 @@ Category_splits = {'G1': [58, 48, 55, 36, 64, 1, 70, 73, 42, 15, 6, 18, 49, 59,
+ 
+-with open('/home/ids/imarouf/VQACL/datasets/QuesId_task_map.json') as fp:
++with open(os.path.join(os.environ["QUAD_DATASETS"], "QuesId_task_map.json")) as fp:
+     QuesId_task_map = json.load(fp)
+ 
+-with open('/home/ids/imarouf/VQACL/datasets/ImgId_cate_map.json') as fp:
++with open(os.path.join(os.environ["QUAD_DATASETS"], "ImgId_cate_map.json")) as fp:
+     ImgId_cate_map = json.load(fp)
+@@ -305,3 +306,3 @@ def Update_memory(M, task_idx, task):
+     each_memory = int(M / (task_idx + 1))
+-    data_info_path = ('/home/ids/imarouf/VQACL/datasets/vqa/Partition_Q_v2/karpathy_train_' + f'{task}.json')
++    data_info_path = (os.path.join(os.environ["QUAD_DATASETS"], "vqa/Partition_Q_v2/karpathy_train_") + f'{task}.json')
+     with open(data_info_path) as f:
+diff --git a/VL-T5/nextqa/models/buffer_ce.py b/VL-T5/nextqa/models/buffer_ce.py
+index 7f38f39..a0048aa 100644
+--- a/VL-T5/nextqa/models/buffer_ce.py
++++ b/VL-T5/nextqa/models/buffer_ce.py
+@@ -203,4 +203,3 @@ class Trainer(TrainerBase):
+                     # idx-1 memory
+-                    #sample_list_file = os.path.join('/home/ids/imarouf/VQACL/datasets/nextqa/Partition_Q_v2/train_'+ f'{self.task_list[task_idx - 1]}.csv')
+-                    sample_list_file = os.path.join('/home/ids/imarouf/VQACL/datasets/nextqa/Partition_Q/train_'+ f'{self.task_list[task_idx - 1]}.csv')
++                    sample_list_file = os.path.join(os.path.join(os.environ["QUAD_DATASETS"], "nextqa/Partition_Q/train_")+ f'{self.task_list[task_idx - 1]}.csv')
+                     data_info_dicts = load_file(sample_list_file)
+diff --git a/VL-T5/nextqa/models/nextqa_original.py b/VL-T5/nextqa/models/nextqa_original.py
+index e44571f..eb0998d 100644
+--- a/VL-T5/nextqa/models/nextqa_original.py
++++ b/VL-T5/nextqa/models/nextqa_original.py
+@@ -206,4 +206,3 @@ class Trainer(TrainerBase):
+                     # idx-1 memory
+-                    #sample_list_file = os.path.join('/home/ids/imarouf/VQACL/datasets/nextqa/Partition_Q_v2/train_'+ f'{self.task_list[task_idx - 1]}.csv')
+-                    sample_list_file = os.path.join('/home/ids/imarouf/VQACL/datasets/nextqa/Partition_Q/train_'+ f'{self.task_list[task_idx - 1]}.csv')
++                    sample_list_file = os.path.join(os.path.join(os.environ["QUAD_DATASETS"], "nextqa/Partition_Q/train_")+ f'{self.task_list[task_idx - 1]}.csv')
+                     data_info_dicts = load_file(sample_list_file)
+diff --git a/VL-T5/nextqa/models/ours.py b/VL-T5/nextqa/models/ours.py
+index 48fd235..09a2313 100644
+--- a/VL-T5/nextqa/models/ours.py
++++ b/VL-T5/nextqa/models/ours.py
+@@ -220,4 +220,3 @@ class Trainer(TrainerBase):
+                     # idx-1 memory
+-                    #sample_list_file = os.path.join('/home/ids/imarouf/VQACL/datasets/nextqa/Partition_Q_v2/train_'+ f'{self.task_list[task_idx - 1]}.csv')
+-                    sample_list_file = os.path.join('/home/ids/imarouf/VQACL/datasets/nextqa/Partition_Q/train_'+ f'{self.task_list[task_idx - 1]}.csv')
++                    sample_list_file = os.path.join(os.path.join(os.environ["QUAD_DATASETS"], "nextqa/Partition_Q/train_")+ f'{self.task_list[task_idx - 1]}.csv')
+                     data_info_dicts = load_file(sample_list_file)
+diff --git a/VL-T5/nextqa/nextqa_data.py b/VL-T5/nextqa/nextqa_data.py
+index 6dd43c0..c766061 100644
+--- a/VL-T5/nextqa/nextqa_data.py
++++ b/VL-T5/nextqa/nextqa_data.py
+@@ -170,4 +170,3 @@ class VQAFineTuneDataset(Dataset):
+ 
+-        #sample_list_file = os.path.join('/home/ids/imarouf/VQACL/datasets/nextqa/Partition_Q_v2', '{}_{}.csv'.format(mode, task))
+-        sample_list_file = os.path.join('/home/ids/imarouf/VQACL/datasets/nextqa/Partition_Q', '{}_{}.csv'.format(mode, task))
++        sample_list_file = os.path.join(os.path.join(os.environ["QUAD_DATASETS"], "nextqa/Partition_Q"), '{}_{}.csv'.format(mode, task))
+         all_data = load_file(sample_list_file)
+@@ -199,3 +198,3 @@ class VQAFineTuneDataset(Dataset):
+         self.mot_feats = {}
+-        vid_feat_file = os.path.join('/home/ids/imarouf/VQACL/datasets/nextqa', 'vid_feat/app_mot_{}.h5'.format(mode))
++        vid_feat_file = os.path.join(os.path.join(os.environ["QUAD_DATASETS"], "nextqa"), 'vid_feat/app_mot_{}.h5'.format(mode))
+         with h5py.File(vid_feat_file, 'r') as fp:
+@@ -458,3 +457,3 @@ class VQAFineTuneDataset_memory(Dataset):
+         self.mot_feats = {}
+-        vid_feat_file = os.path.join('/home/ids/imarouf/VQACL/datasets/nextqa', 'vid_feat/app_mot_{}.h5'.format(mode))
++        vid_feat_file = os.path.join(os.path.join(os.environ["QUAD_DATASETS"], "nextqa"), 'vid_feat/app_mot_{}.h5'.format(mode))
+         with h5py.File(vid_feat_file, 'r') as fp:
+@@ -699,3 +698,3 @@ class JointVQADataset(Dataset):
+         for task in All_Q:
+-            sample_list_file = os.path.join('/home/ids/imarouf/VQACL/datasets/nextqa/Partition_Q', f'{mode}_{task}.csv')
++            sample_list_file = os.path.join(os.path.join(os.environ["QUAD_DATASETS"], "nextqa/Partition_Q"), f'{mode}_{task}.csv')
+             all_data = pd.read_csv(sample_list_file)
+@@ -720,3 +719,3 @@ class JointVQADataset(Dataset):
+         self.mot_feats = {}
+-        vid_feat_file = os.path.join('/home/ids/imarouf/VQACL/datasets/nextqa', f'vid_feat/app_mot_{mode}.h5')
++        vid_feat_file = os.path.join(os.path.join(os.environ["QUAD_DATASETS"], "nextqa"), f'vid_feat/app_mot_{mode}.h5')
+         with h5py.File(vid_feat_file, 'r') as fp:
+@@ -1116,5 +1115,5 @@ class VQADataset:
+ 
+-        sample_list_file = os.path.join('/home/ids/imarouf/VQACL/datasets/nextqa', 'train.csv')
++        sample_list_file = os.path.join(os.path.join(os.environ["QUAD_DATASETS"], "nextqa"), 'train.csv')
+         train2014_data = load_file(sample_list_file)
+-        sample_list_file = os.path.join('/home/ids/imarouf/VQACL/datasets/nextqa', 'val.csv')
++        sample_list_file = os.path.join(os.path.join(os.environ["QUAD_DATASETS"], "nextqa"), 'val.csv')
+         val2014_data = load_file(sample_list_file)
+@@ -1137,3 +1136,3 @@ class VQADataset:
+         for split in self.splits:
+-            sample_list = load_file(os.path.join('/home/ids/imarouf/VQACL/datasets/nextqa', split+'.csv'))
++            sample_list = load_file(os.path.join(os.path.join(os.environ["QUAD_DATASETS"], "nextqa"), split+'.csv'))
+             for i in range(len(sample_list)):
+@@ -1260,3 +1259,3 @@ class VQAEvaluator:
+         self.evalAnsType  = {}
+-        self.add_ref = load_file('/home/ids/imarouf/VQACL/datasets/nextqa/add_reference_answer_test.json')
++        self.add_ref = load_file(os.path.join(os.environ["QUAD_DATASETS"], "nextqa/add_reference_answer_test.json"))
+ 
+diff --git a/VL-T5/src/models/ce_buffer.py b/VL-T5/src/models/ce_buffer.py
+index 541f81e..6dd7a1f 100644
+--- a/VL-T5/src/models/ce_buffer.py
++++ b/VL-T5/src/models/ce_buffer.py
+@@ -192,3 +192,3 @@ class Trainer(TrainerBase):
+                     each_memory = int(self.M / task_idx)
+-                    data_info_path = ('/home/ids/imarouf/VQACL/datasets/vqa/Partition_Q/karpathy_train_' + f'{self.task_list[task_idx - 1]}.json')
++                    data_info_path = (os.path.join(os.environ["QUAD_DATASETS"], "vqa/Partition_Q/karpathy_train_") + f'{self.task_list[task_idx - 1]}.json')
+                     with open(data_info_path) as f:
+@@ -594,3 +594,2 @@ class Trainer(TrainerBase):
+         for task_idx, task in enumerate(self.task_list):
+-            #checkpoints_path = "/home/ids/imarouf/VQACL/VL-T5/snap/checkpoint"
+             last_path = os.path.join(self.args.output, task + '_LAST')
+@@ -635,3 +634,2 @@ class Trainer(TrainerBase):
+             os.mkdir(self.args.output)
+-        #checkpoints_path = "/home/ids/imarouf/VQACL/VL-T5/snap/checkpoint"
+         last_path = os.path.join(self.args.output, task + '_LAST')
+diff --git a/VL-T5/src/models/ours.py b/VL-T5/src/models/ours.py
+index e1ce4eb..3048c9f 100644
+--- a/VL-T5/src/models/ours.py
++++ b/VL-T5/src/models/ours.py
+@@ -198,3 +198,3 @@ class Trainer(TrainerBase):
+                 if task_idx != latest_task_idx + 1:
+-                    data_info_path = ('/home/ids/imarouf/VQACL/datasets/vqa/Partition_Q/karpathy_train_' + f'{self.task_list[task_idx - 1]}.json')
++                    data_info_path = (os.path.join(os.environ["QUAD_DATASETS"], "vqa/Partition_Q/karpathy_train_") + f'{self.task_list[task_idx - 1]}.json')
+                     with open(data_info_path) as f:
+@@ -692,3 +692,2 @@ class Trainer(TrainerBase):
+         for task_idx, task in enumerate(self.task_list):
+-            #checkpoints_path = "/home/ids/imarouf/VQACL/VL-T5/snap/checkpoint"
+             last_path = os.path.join(self.args.output, task + '_LAST')
+@@ -733,3 +732,2 @@ class Trainer(TrainerBase):
+             os.mkdir(self.args.output)
+-        #checkpoints_path = "/home/ids/imarouf/VQACL/VL-T5/snap/checkpoint"
+         last_path = os.path.join(self.args.output, task + '_LAST')
+diff --git a/VL-T5/src/models/ours_ce_buffer.py b/VL-T5/src/models/ours_ce_buffer.py
+index 480a0a7..6c09852 100644
+--- a/VL-T5/src/models/ours_ce_buffer.py
++++ b/VL-T5/src/models/ours_ce_buffer.py
+@@ -192,3 +192,3 @@ class Trainer(TrainerBase):
+                     each_memory = int(self.M / task_idx)
+-                    data_info_path = ('/home/ids/imarouf/VQACL/datasets/vqa/Partition_Q/karpathy_train_' + f'{self.task_list[task_idx - 1]}.json')
++                    data_info_path = (os.path.join(os.environ["QUAD_DATASETS"], "vqa/Partition_Q/karpathy_train_") + f'{self.task_list[task_idx - 1]}.json')
+                     with open(data_info_path) as f:
+@@ -716,3 +716,2 @@ class Trainer(TrainerBase):
+         for task_idx, task in enumerate(self.task_list):
+-            #checkpoints_path = "/home/ids/imarouf/VQACL/VL-T5/snap/checkpoint"
+             last_path = os.path.join(self.args.output, task + '_LAST')
+@@ -757,3 +756,2 @@ class Trainer(TrainerBase):
+             os.mkdir(self.args.output)
+-        #checkpoints_path = "/home/ids/imarouf/VQACL/VL-T5/snap/checkpoint"
+         last_path = os.path.join(self.args.output, task + '_LAST')
+diff --git a/VL-T5/src/models/ours_compo.py b/VL-T5/src/models/ours_compo.py
+index 2fb3ca0..5cc8d7a 100644
+--- a/VL-T5/src/models/ours_compo.py
++++ b/VL-T5/src/models/ours_compo.py
+@@ -194,3 +194,3 @@ class Trainer(TrainerBase):
+                     each_memory = int(self.M / task_idx)
+-                    data_info_path = ('/home/ids/imarouf/VQACL/datasets/vqa/Partition_Q/karpathy_train_' + f'{self.task_list[task_idx - 1]}.json')
++                    data_info_path = (os.path.join(os.environ["QUAD_DATASETS"], "vqa/Partition_Q/karpathy_train_") + f'{self.task_list[task_idx - 1]}.json')
+                     with open(data_info_path) as f:
+@@ -727,3 +727,2 @@ class Trainer(TrainerBase):
+         for task_idx, task in enumerate(self.task_list):
+-            #checkpoints_path = "/home/ids/imarouf/VQACL/VL-T5/snap/checkpoint"
+             last_path = os.path.join(self.args.output, task + '_LAST')
+@@ -769,3 +768,2 @@ class Trainer(TrainerBase):
+             os.mkdir(self.args.output)
+-        #checkpoints_path = "/home/ids/imarouf/VQACL/VL-T5/snap/checkpoint"
+         last_path = os.path.join(self.args.output, task + '_LAST')
+diff --git a/VL-T5/src/models/vqacl.py b/VL-T5/src/models/vqacl.py
+index afe2611..27ee374 100644
+--- a/VL-T5/src/models/vqacl.py
++++ b/VL-T5/src/models/vqacl.py
+@@ -191,3 +191,3 @@ class Trainer(TrainerBase):
+                     each_memory = int(self.M / task_idx)
+-                    data_info_path = ('/home/ids/imarouf/VQACL/datasets/vqa/Partition_Q/karpathy_train_' + f'{self.task_list[task_idx - 1]}.json')
++                    data_info_path = (os.path.join(os.environ["QUAD_DATASETS"], "vqa/Partition_Q/karpathy_train_") + f'{self.task_list[task_idx - 1]}.json')
+                     with open(data_info_path) as f:
+@@ -613,3 +613,2 @@ class Trainer(TrainerBase):
+         for task_idx, task in enumerate(self.task_list):
+-            #checkpoints_path = "/home/ids/imarouf/VQACL/VL-T5/snap/checkpoint"
+             last_path = os.path.join(self.args.output, task + '_LAST')
+@@ -654,3 +653,2 @@ class Trainer(TrainerBase):
+             os.mkdir(self.args.output)
+-        #checkpoints_path = "/home/ids/imarouf/VQACL/VL-T5/snap/checkpoint"
+         last_path = os.path.join(self.args.output, task + '_LAST')
+diff --git a/VL-T5/src/vqa_data.py b/VL-T5/src/vqa_data.py
+index 2408349..ee31bd5 100644
+--- a/VL-T5/src/vqa_data.py
++++ b/VL-T5/src/vqa_data.py
+@@ -21,2 +21,3 @@ from tokenization import VLT5TokenizerFast
+ import sys
++import os
+ sys.path.append("..")
+@@ -531,6 +532,6 @@ class VQADataset:
+ 
+-        with open(dataset_dir.joinpath(f'/home/ids/imarouf/VQACL/datasets/vqa/v2_mscoco_train2014_annotations.json')) as f:
++        with open(dataset_dir.joinpath(os.path.join(os.environ["QUAD_DATASETS"], "vqa/v2_mscoco_train2014_annotations.json"))) as f:
+             train2014_data = json.load(f)
+ 
+-        with open(dataset_dir.joinpath(f'/home/ids/imarouf/VQACL/datasets/vqa/v2_mscoco_val2014_annotations.json')) as f:
++        with open(dataset_dir.joinpath(os.path.join(os.environ["QUAD_DATASETS"], "vqa/v2_mscoco_val2014_annotations.json"))) as f:
+             val2014_data = json.load(f)
+diff --git a/VL-T5/src/vqa_data_memory.py b/VL-T5/src/vqa_data_memory.py
+index 6b08fbf..01a86c6 100644
+--- a/VL-T5/src/vqa_data_memory.py
++++ b/VL-T5/src/vqa_data_memory.py
+@@ -1303,6 +1303,6 @@ class VQADataset:
+ 
+-        with open(dataset_dir.joinpath(f'/home/ids/imarouf/VQACL/datasets/vqa/v2_mscoco_train2014_annotations.json')) as f:
++        with open(dataset_dir.joinpath(os.path.join(os.environ["QUAD_DATASETS"], "vqa/v2_mscoco_train2014_annotations.json"))) as f:
+             train2014_data = json.load(f)
+ 
+-        with open(dataset_dir.joinpath(f'/home/ids/imarouf/VQACL/datasets/vqa/v2_mscoco_val2014_annotations.json')) as f:
++        with open(dataset_dir.joinpath(os.path.join(os.environ["QUAD_DATASETS"], "vqa/v2_mscoco_val2014_annotations.json"))) as f:
+             val2014_data = json.load(f)
+diff --git a/VL-T5/src/vqacl_comp.py b/VL-T5/src/vqacl_comp.py
+index 65b464c..1e34cc9 100644
+--- a/VL-T5/src/vqacl_comp.py
++++ b/VL-T5/src/vqacl_comp.py
+@@ -194,3 +194,3 @@ class Trainer(TrainerBase):
+                     data_info_path = (
+-                                '/home/ids/imarouf/VQACL/datasets/vqa/Partition_Q/karpathy_train_' + f'{self.task_list[task_idx - 1]}.json')
++                                os.path.join(os.environ["QUAD_DATASETS"], "vqa/Partition_Q/karpathy_train_") + f'{self.task_list[task_idx - 1]}.json')
+                     with open(data_info_path) as f:
+@@ -624,3 +624,2 @@ class Trainer(TrainerBase):
+             print("------- Evaluating o  Task: {} ------------------".format(task))
+-            #checkpoints_path = "/home/ids/imarouf/VQACL/VL-T5/snap/checkpoint"
+             last_path = os.path.join(self.args.output, task + '_LAST')
+diff --git a/feature_extraction/coco_gt.py b/feature_extraction/coco_gt.py
+index e0e9c02..0566264 100644
+--- a/feature_extraction/coco_gt.py
++++ b/feature_extraction/coco_gt.py
+@@ -9,2 +9,3 @@ from pathlib import Path
+ import argparse
++import os
+ 
+@@ -114,3 +115,3 @@ if __name__ == "__main__":
+     parser.add_argument('--batchsize', default=1, type=int, help='batch_size')
+-    parser.add_argument('--cocoroot', type=str, default='/home/ids/imarouf/VQACL/datasets/COCO/')
++    parser.add_argument('--cocoroot', type=str, default=os.path.join(os.environ["QUAD_DATASETS"], "COCO/"))
+     parser.add_argument('--split', type=str, default='valid', choices=['train', 'valid', 'test'])
+diff --git a/feature_extraction/coco_proposal.py b/feature_extraction/coco_proposal.py
+index b44c6c6..68050a0 100644
+--- a/feature_extraction/coco_proposal.py
++++ b/feature_extraction/coco_proposal.py
+@@ -8,2 +8,3 @@ from pathlib import Path
+ import argparse
++import os
+ 
+@@ -36,3 +37,3 @@ if __name__ == "__main__":
+     parser.add_argument('--batchsize', default=1, type=int, help='batch_size')
+-    parser.add_argument('--cocoroot', type=str, default='/home/ids/imarouf/VQACL/datasets/COCO/')
++    parser.add_argument('--cocoroot', type=str, default=os.path.join(os.environ["QUAD_DATASETS"], "COCO/"))
+     parser.add_argument('--split', type=str, default='valid', choices=['train', 'valid', 'test'])
+diff --git a/feature_extraction/coco_val_compact.py b/feature_extraction/coco_val_compact.py
+index 84ad2c4..d100fad 100644
+--- a/feature_extraction/coco_val_compact.py
++++ b/feature_extraction/coco_val_compact.py
+@@ -5,2 +5,3 @@ import pathlib
+ import argparse
++import os
+ 
+@@ -11,3 +12,3 @@ if __name__ == '__main__':
+     parser.add_argument('--data_dir', type=str,
+-                        default='/home/ids/imarouf/VQACL/datasets/')
++                        default=os.path.join(os.environ["QUAD_DATASETS"], ""))
+ 
+diff --git a/feature_extraction/flickr30k_proposal.py b/feature_extraction/flickr30k_proposal.py
+index 90bf609..4ff4432 100644
+--- a/feature_extraction/flickr30k_proposal.py
++++ b/feature_extraction/flickr30k_proposal.py
+@@ -8,2 +8,3 @@ from pathlib import Path
+ import argparse
++import os
+ 
+@@ -37,3 +38,3 @@ if __name__ == "__main__":
+     parser.add_argument('--flickrroot', type=str,
+-                        default='/home/ids/imarouf/VQACL/datasets/flickr30k/')
++                        default=os.path.join(os.environ["QUAD_DATASETS"], "flickr30k/"))
+     parser.add_argument('--split', type=str, default=None, choices=['trainval', 'test2017', 'test2018'])
+diff --git a/feature_extraction/refcocog_gt.py b/feature_extraction/refcocog_gt.py
+index 09ab3b5..1e0b6d8 100644
+--- a/feature_extraction/refcocog_gt.py
++++ b/feature_extraction/refcocog_gt.py
+@@ -4,2 +4,3 @@ from pathlib import Path
+ import argparse
++import os
+ import json
+@@ -135,4 +136,4 @@ if __name__ == "__main__":
+     parser.add_argument('--batchsize', default=1, type=int, help='batch_size')
+-    parser.add_argument('--refcocoroot', type=str, default='/home/ids/imarouf/VQACL/datasets/RefCOCO/')
+-    parser.add_argument('--cocoroot', type=str, default='/home/ids/imarouf/VQACL/datasets/COCO/')
++    parser.add_argument('--refcocoroot', type=str, default=os.path.join(os.environ["QUAD_DATASETS"], "RefCOCO/"))
++    parser.add_argument('--cocoroot', type=str, default=os.path.join(os.environ["QUAD_DATASETS"], "COCO/"))
+     parser.add_argument('--split', type=str, default='val', choices=['train', 'val', 'test'])
+diff --git a/feature_extraction/refcocog_mattnet.py b/feature_extraction/refcocog_mattnet.py
+index 89e1211..8d7a2aa 100644
+--- a/feature_extraction/refcocog_mattnet.py
++++ b/feature_extraction/refcocog_mattnet.py
+@@ -4,2 +4,3 @@ from pathlib import Path
+ import argparse
++import os
+ import json
+@@ -136,4 +137,4 @@ if __name__ == "__main__":
+     parser.add_argument('--batchsize', default=1, type=int, help='batch_size')
+-    parser.add_argument('--refcocoroot', type=str, default='/home/ids/imarouf/VQACL/datasets/RefCOCO/')
+-    parser.add_argument('--cocoroot', type=str, default='/home/ids/imarouf/VQACL/datasets/COCO/')
++    parser.add_argument('--refcocoroot', type=str, default=os.path.join(os.environ["QUAD_DATASETS"], "RefCOCO/"))
++    parser.add_argument('--cocoroot', type=str, default=os.path.join(os.environ["QUAD_DATASETS"], "COCO/"))
+     parser.add_argument('--split', type=str, default='val', choices=['train', 'val', 'test'])
+diff --git a/feature_extraction/vcr_gt.py b/feature_extraction/vcr_gt.py
+index 522d016..90fa724 100644
+--- a/feature_extraction/vcr_gt.py
++++ b/feature_extraction/vcr_gt.py
+@@ -4,2 +4,3 @@ from pathlib import Path
+ import argparse
++import os
+ import json
+@@ -106,3 +107,3 @@ if __name__ == "__main__":
+     parser.add_argument('--batchsize', default=1, type=int, help='batch_size')
+-    parser.add_argument('--vcrroot', type=str, default='/home/ids/imarouf/VQACL/datasets/VCR/')
++    parser.add_argument('--vcrroot', type=str, default=os.path.join(os.environ["QUAD_DATASETS"], "VCR/"))
+     parser.add_argument('--split', type=str, default='val', choices=['train', 'val', 'test'])
+diff --git a/feature_extraction/vcr_proposal.py b/feature_extraction/vcr_proposal.py
+index 434e3e0..81270de 100644
+--- a/feature_extraction/vcr_proposal.py
++++ b/feature_extraction/vcr_proposal.py
+@@ -10,2 +10,3 @@ from pathlib import Path
+ import argparse
++import os
+ import json
+@@ -59,3 +60,3 @@ if __name__ == "__main__":
+     parser.add_argument('--batchsize', default=1, type=int, help='batch_size')
+-    parser.add_argument('--vcrroot', type=str, default='/home/ids/imarouf/VQACL/datasets/VCR/')
++    parser.add_argument('--vcrroot', type=str, default=os.path.join(os.environ["QUAD_DATASETS"], "VCR/"))
+     parser.add_argument('--split', type=str, default='val', choices=['train', 'val', 'test'])

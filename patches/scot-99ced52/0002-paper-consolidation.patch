@@ -1,0 +1,150 @@
+diff --git a/VL-T5/src/task_vector.py b/VL-T5/src/task_vector.py
+--- a/VL-T5/src/task_vector.py
++++ b/VL-T5/src/task_vector.py
+@@ -28,38 +28,18 @@
+     return "shared"
+ 
+ 
+-def is_linear_param(name: str):
+-    """Return whether ``name`` identifies an affine VL-T5 weight."""
+-    if not name.endswith(".weight"):
+-        return False
+-    if "layer_norm" in name or "norm" in name:
+-        return False
+-    if "embed" in name or "embedding" in name:
+-        return False
+-    if "relative_attention_bias" in name:
+-        return False
+-    if "shared.weight" in name:
+-        return False
+-    return True
+-
+-
+-def depth_stability_cap(name, layer_id, alpha_min=0.08, alpha_max=0.45):
+-    """Return the maximum mixing weight allowed for a model block."""
++def depth_stability_cap(layer_id, alpha_min=0.08, alpha_max=0.45):
++    """Paper-port convention: cap every floating parameter in selected blocks."""
+     match = re.fullmatch(r"(encoder|decoder)_(\d+)", str(layer_id))
+     if match is None:
+         return alpha_max
+ 
+     module, block_idx = match.group(1), int(match.group(2))
+ 
+-    if module == "encoder" and "encoder.block" in name:
+-        if 8 <= block_idx <= 11:    # late encoder  (8 - 11)
+-            return alpha_min
+-        return alpha_max
+-
+-    if module == "decoder" and "EncDecAttention" in name:
+-        if block_idx <= 3:          # early decoder  (0 - 3)
+-            return min(alpha_min * 1.5, alpha_max)
+-        return alpha_max
++    if module == "encoder" and 8 <= block_idx <= 11:
++        return alpha_min
++    if module == "decoder" and 0 <= block_idx <= 3:
++        return min(alpha_min * 1.5, alpha_max)
+ 
+     return alpha_max
+ 
+@@ -239,74 +219,21 @@
+         return new_state
+ 
+ 
+-def resolve_linear_conflict(current, previous, has_conflict, eps=1e-8):
+-    """Return current linear parameters, projected only when they conflict."""
+-    current_linear = {
+-        key: value for key, value in current.vector.items()
+-        if is_linear_param(key)
+-    }
+-    if not has_conflict:
+-        return TaskVector(vector=current_linear)
+-
+-    overlapping_keys = [
+-        key for key in current_linear
+-        if key in previous.vector and is_linear_param(key)
+-    ]
+-    if not overlapping_keys:
+-        return TaskVector(vector=current_linear)
+-
+-    dot = sum(
+-        torch.sum(current_linear[key] * previous.vector[key])
+-        for key in overlapping_keys
+-    )
+-    norm2 = sum(
+-        torch.sum(previous.vector[key].float() ** 2)
+-        for key in overlapping_keys
+-    )
+-    coef = dot / (norm2 + eps)
+-
+-    projected = {}
+-    for key, value in current_linear.items():
+-        if key in previous.vector:
+-            projected[key] = value - coef * previous.vector[key]
+-        else:
+-            projected[key] = value
+-    return TaskVector(vector=projected)
+-
+-
+ def consolidate_layer(previous, current, layer_id, similarity,
+                       alpha_min=0.08, alpha_max=0.45):
+-    """Consolidate one layer while projecting only its linear parameters."""
++    """Apply paper equations (5)--(8) to the whole layer offset.
++
++    Non-block tensors retain the public ``shared`` grouping without a depth cap.
++    This is an explicit paper-based port, not the unchanged author helper.
++    """
+     alpha_l = alpha_min + (alpha_max - alpha_min) * (similarity + 1.0) / 2.0
+     alpha_l = min(max(float(alpha_l), alpha_min), alpha_max)
+-
+-    effective_linear = resolve_linear_conflict(
+-        current,
+-        previous,
+-        has_conflict=similarity < 0,
+-    )
+-
+-    consolidated = {}
+-    for key, current_value in current.vector.items():
+-        if is_linear_param(key):
+-            cap = depth_stability_cap(
+-                key, layer_id, alpha_min=alpha_min, alpha_max=alpha_max
+-            )
+-            alpha_eff = min(alpha_l, cap)
+-            previous_value = previous.vector.get(key, 0.0)
+-            consolidated[key] = (
+-                (1.0 - alpha_eff) * previous_value
+-                + alpha_eff * effective_linear.vector[key]
+-            )
+-        elif key in previous.vector:
+-            # Nonlinear/infrastructure parameters are never projected.
+-            consolidated[key] = 0.5 * (
+-                previous.vector[key] + current_value
+-            )
+-        else:
+-            consolidated[key] = current_value
+-
+-    return consolidated
++    alpha_l = min(alpha_l, depth_stability_cap(layer_id, alpha_min, alpha_max))
++    effective = current.project_away(previous) if similarity < 0 else current
++    return {
++        key: (1.0 - alpha_l) * previous.vector[key] + alpha_l * effective.vector[key]
++        for key in current.vector
++    }
+ 
+ 
+ def merge_max_abs(task_vectors):
+diff --git a/VL-T5/src/vqacl_tv.py b/VL-T5/src/vqacl_tv.py
+--- a/VL-T5/src/vqacl_tv.py
++++ b/VL-T5/src/vqacl_tv.py
+@@ -711,10 +711,8 @@
+                     norm_m = m_l.norm()
+                     norm_t = t_l.norm()
+ 
+-                    if norm_m > 0 and norm_t > 0:
+-                        s_l = (t_l.dot(m_l) / (norm_t * norm_m + 1e-8)).item()
+-                    else:
+-                        s_l = 1.0
++                    # Paper equation (4): a zero-norm offset has cosine zero.
++                    s_l = (t_l.dot(m_l) / (norm_t * norm_m + 1e-8)).item()
+ 
+                     alpha_min, alpha_max = 0.08, 0.45
+                     layer_vec = consolidate_layer(
