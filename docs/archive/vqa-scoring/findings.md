@@ -52,4 +52,4 @@ Each value is the median of seven full-corpus passes after warmup. Sequential ch
 | 9 | Fuse normalization and counting | 14.701181 | Discard |
 | 10 | Replicate retained implementation | 13.978255 | Keep |
 
-Harness: `autoresearch.sh`; production implementation: `sema_multimodal/metrics.py`; [visual report](to_human/vqa-scoring-progress.html). Raw canonical run output is retained by the autoresearch session manager.
+Harness: `autoresearch.sh`; production implementation: `sema_multimodal/metrics.py`; [visual report](vqa-scoring-progress.html). Raw canonical run output is retained by the autoresearch session manager.

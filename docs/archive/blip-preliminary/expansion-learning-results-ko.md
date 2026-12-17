@@ -176,11 +176,11 @@ Flickr로 학습한 expert는 캡션을 적절히 끝내지 못하고 생성 길
 
 ## 10. 근거 자료
 
-- [연구 개요 및 G4/G5 결과](../RESEARCH_OVERVIEW.md): 실험 구성, 최종 성능, 통계, 망각, 전이, routing, Flickr 진단.
-- [멀티모달 연구 상세 정리](../MULTIMODAL_RESEARCH_SUMMARY.md).
-- [멀티모달 실험 기록](../MULTIMODAL_EXPERIMENTS.md).
-- [Stage 1 period-strip 결과](../artifacts/stage1-period-strip.json).
-- [Stage 1 fidelity gate](../artifacts/stage1-fidelity.json).
-- [P0 사전등록 초안](../preregistration-p0-strip.md).
+- [연구 개요 및 G4/G5 결과](RESEARCH_OVERVIEW.md): 실험 구성, 최종 성능, 통계, 망각, 전이, routing, Flickr 진단.
+- [멀티모달 연구 상세 정리](MULTIMODAL_RESEARCH_SUMMARY.md).
+- [멀티모달 실험 기록](MULTIMODAL_EXPERIMENTS.md).
+- [Stage 1 period-strip 결과](../../../artifacts/stage1-period-strip.json).
+- [Stage 1 fidelity gate](../../../artifacts/stage1-fidelity.json).
+- [P0 사전등록 초안](preregistration-p0-strip.md).
 
 본 보고서는 기존 기록의 요약이며 새로운 학습·통계 분석 결과를 추가하지 않는다.

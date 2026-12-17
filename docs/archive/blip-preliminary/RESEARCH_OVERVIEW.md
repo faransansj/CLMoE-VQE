@@ -2,7 +2,7 @@
 
 기준일: 2026-10-21 · 브랜치: `research/multimodal-cl` · 상태: **확인 실험(G1–G5) 완료, Flickr 실패 원인 진단 및 P0 재검증 준비 중**
 
-이 문서는 연구 목표, 차별성, 실험 결과, 시각화·분석, 전체 계획과 진행 상황, 참고 문헌을 한 곳에 정리한 진입점이다. 세부 수치와 해석 근거는 [멀티모달 연구 정리](MULTIMODAL_RESEARCH_SUMMARY.md), [설계](MULTIMODAL_DESIGN.md), [실험 기록](MULTIMODAL_EXPERIMENTS.md), [논문화 실행 계획](멀티모달%20CL%20논문화%20실행%20계획.md)에 있다. 모든 그림은 커밋된 artifact에서 [`scripts/make_research_figures.py`](scripts/make_research_figures.py)로 다시 생성한다.
+이 문서는 연구 목표, 차별성, 실험 결과, 시각화·분석, 전체 계획과 진행 상황, 참고 문헌을 한 곳에 정리한 진입점이다. 세부 수치와 해석 근거는 [멀티모달 연구 정리](MULTIMODAL_RESEARCH_SUMMARY.md), [설계](MULTIMODAL_DESIGN.md), [실험 기록](MULTIMODAL_EXPERIMENTS.md), [논문화 실행 계획](%EB%A9%80%ED%8B%B0%EB%AA%A8%EB%8B%AC%20CL%20%EB%85%BC%EB%AC%B8%ED%99%94%20%EC%8B%A4%ED%96%89%20%EA%B3%84%ED%9A%8D.md)에 있다. 모든 그림은 커밋된 artifact에서 [`scripts/make_research_figures.py`](../../../scripts/make_research_figures.py)로 다시 생성한다.
 
 > **요약**
 > 1. 고정 BLIP 위의 task별 LoRA expert 확장·동결은 shared·capacity-matched adapter보다 **최종 성능이 높고 망각이 작다**. 8 seed, Holm 보정 후 4개 비교 모두 유의하다.
@@ -29,8 +29,8 @@
 
 | 단계 | 질문 | 결론 | 문서 |
 |---|---|---|---|
-| A. LLM-side SEMA 이식 | SEMA 확장을 LLaVA(Vicuna-7B) MLP에 이식하면 VQA CL이 개선되는가? | **미지지.** 자동 확장이 발생하지 않았고 AP는 sequential보다 낮았다(16 runs). | [RESULTS.md](RESULTS.md), [LEGACY_LLM.md](LEGACY_LLM.md) |
-| B. Vision-side SEMA | 원본 위치(ViT)에 맞춘 SEMA가 VQA에서 확장 고유의 이득을 내는가? | **미입증.** 학습량을 맞춘 no-expansion보다 우월하지 않았다(74 runs). | [README.md](README.md#최종-결과-vision-side-실험74개) |
+| A. LLM-side SEMA 이식 | SEMA 확장을 LLaVA(Vicuna-7B) MLP에 이식하면 VQA CL이 개선되는가? | **미지지.** 자동 확장이 발생하지 않았고 AP는 sequential보다 낮았다(16 runs). | [RESULTS.md](../legacy-llm/RESULTS.md), [LEGACY_LLM.md](../legacy-llm/LEGACY_LLM.md) |
+| B. Vision-side SEMA | 원본 위치(ViT)에 맞춘 SEMA가 VQA에서 확장 고유의 이득을 내는가? | **미입증.** 학습량을 맞춘 no-expansion보다 우월하지 않았다(74 runs). | [README.md](README-before-reorg.md#최종-결과-vision-side-실험74개) |
 | C. VQA readout expansion | BLIP 질문 encoder·답변 decoder에 task별 LoRA expert를 두면 VQA CL이 개선되는가? | **부분 지지.** Shared·capacity 대비 AP +6.5~+10.3pp였으나 CL4VQA에서는 tuned replay에 졌다(128 runs + 160 routing 조건). | [VQA_CLOSURE.md](VQA_CLOSURE.md) |
 | **D. 멀티모달 CL (현재)** | 같은 구조가 VQA + captioning이 섞인 heterogeneous stream에서도 유지되는가? | **보존은 성공, replay 대비 우위는 실패.** 원인 진단이 진행 중이다. | 이 문서 |
 
@@ -58,7 +58,7 @@
 
 ### 2.2 2번 방법 논문에서 노릴 차별점 (계획, 미검증)
 
-[논문화 계획](멀티모달%20CL%20논문화%20실행%20계획.md)의 후보는 다음과 같다.
+[논문화 계획](%EB%A9%80%ED%8B%B0%EB%AA%A8%EB%8B%AC%20CL%20%EB%85%BC%EB%AC%B8%ED%99%94%20%EC%8B%A4%ED%96%89%20%EA%B3%84%ED%9A%8D.md)의 후보는 다음과 같다.
 
 - **생성 품질 기반 재사용/확장 선택:** SEMA는 입력 분포 변화로 확장 여부를 정한다. 이 연구는 task identity가 아니라 생성 품질을 기준으로 기존 expert 재사용과 신규 확장을 고르는 방향을 검토한다. 근거는 caption에서 task-ID oracle보다 native routing이 나은 경우가 관찰된 것이다(§4.5).
 - **Heterogeneous 생성 task 환경**에서의 replay-free 경쟁력 또는 hybrid(expansion + replay).
@@ -135,7 +135,7 @@ flowchart LR
 
 ### 4.1 최종 성능
 
-![G4 final normalized scores](docs/figures/fig1_g4_final_scores.png)
+![G4 final normalized scores](figures/fig1_g4_final_scores.png)
 
 | 방법 | VQA | Caption | Balanced |
 |---|---:|---:|---:|
@@ -150,7 +150,7 @@ flowchart LR
 
 ### 4.2 사전 등록 비교
 
-![Main comparisons](docs/figures/fig2_main_comparisons.png)
+![Main comparisons](figures/fig2_main_comparisons.png)
 
 - Shared·capacity 대비 4개 비교는 모두 유의하게 우세하다(Holm p = 0.046875, 가능한 최솟값).
 - Common replay 대비 caption은 유의하게 열세다(−0.200). VQA는 bootstrap CI가 0을 넘지 않지만 exact test로는 유의하지 않다(p = 0.125). 비유의가 동등하다는 뜻은 아니다.
@@ -159,14 +159,14 @@ flowchart LR
 
 ### 4.3 망각과 신규 학습
 
-![Forgetting and gain](docs/figures/fig3_forgetting_and_gain.png)
+![Forgetting and gain](figures/fig3_forgetting_and_gain.png)
 
 - (a) Expansion의 평균 망각은 VQA 0.037, caption 0.009로 shared(0.437 / 0.639)의 10~70분의 1 수준이다. Replay는 caption에서 음의 AF(이전 task 성능 상승)를 보였다.
 - (b) 후속 task 학습 효과는 task마다 다르다. VQAv2·GQA·COCO는 모든 조건에서 개선됐지만 **Flickr30k는 16/16 조건 모두 음의 gain**이다. Family 평균만 보면 이 실패가 가려진다. GQA의 두 군집은 stream 위치에 따라 학습 전 점수가 달라서 생긴다.
 
 ### 4.4 전이 분해: routing인가, expert인가
 
-![Transfer decomposition](docs/figures/fig4_transfer_decomposition.png)
+![Transfer decomposition](figures/fig4_transfer_decomposition.png)
 
 각 task 학습 직후 점수를 `T = native − independent = R + K`로 분해했다.
 
@@ -177,14 +177,14 @@ VQA의 −0.043 중 약 48%가 routing(R), 나머지가 잔차(K)다. Week 1-B�
 
 ### 4.5 Routing 진단 (G5)
 
-![Routing variants](docs/figures/fig5_routing_variants.png)
+![Routing variants](figures/fig5_routing_variants.png)
 
 - Native router가 다른 family로 보내는 비율은 0.02%에 불과하다. 오routing(23.9%)은 거의 같은 family 안의 다른 task expert로 간다.
 - Family mask를 적용해도 성능 변화가 없다. **Family 구분은 병목이 아니다.**
 - Image-only router는 family를 39.7% 틀리고 성능이 절반으로 떨어진다. 질문/지시문 특징이 family 구분을 담당한다.
 - Task-ID oracle은 VQA를 개선(0.973 → 1.015)하지만 caption은 오히려 낮다(0.743 → 0.711).
 
-![Caption native vs oracle](docs/figures/fig6_caption_native_vs_oracle.png)
+![Caption native vs oracle](figures/fig6_caption_native_vs_oracle.png)
 
 Caption의 native > oracle은 task별로 부호가 반대다. COCO는 자기 expert가 낫고(Δ −0.06~−0.07), Flickr는 COCO expert로 보내는 편이 낫다(Δ +0.024~+0.026). 즉 **Flickr expert 자체가 COCO expert보다 Flickr를 못 한다.** 이 관찰이 "품질 기반 expert 재사용" 아이디어와 Flickr 진단의 출발점이 됐다.
 
@@ -222,21 +222,21 @@ flowchart TD
 
 | ID | 작업 | 결과 | Artifact |
 |---|---|---|---|
-| 1-A | Flickr sanity check | **데이터 버그 없음.** Reference 28,143개 파싱, CSV 내부 split, 사용 이미지 2,816장 SHA256, C/F scorer 구성이 모두 정상이다. 예측 50건을 전체 reference와 함께 검수했다. | [week1-flickr-sanity.json](artifacts/week1-flickr-sanity.json), [samples](artifacts/week1-flickr-samples.md) |
-| 1-B | Index-0 O = I | **성립.** 첫 task의 oracle과 independent가 32/32 셀에서 예측 문자열·점수·adapter tensor 모두 bitwise 동일하다. Oracle 점수는 stream 위치별로 정확히 묶인다. | [week1-index0-parity.json](artifacts/week1-index0-parity.json) |
-| 1-C | Per-example 재채점 | 212,992 occurrence를 재채점했고 저장값과 오차 0이다. 오routing 행의 N−O: VQAv2 −3.0pt, GQA −7.1pt, COCO −0.297, **Flickr +0.144**. Own 행의 차이는 약 0이다. | [report](artifacts/week1-per-example-report.md) |
-| 1-D | 문장 불일치 62행 batch-1 재생성 | Oracle 일치 30, native 일치 25, 둘 다 불일치 7. Batch 구성·padding 영향과 양립하지만 원인은 확정하지 않았다. | [week1-batch1-regeneration.json](artifacts/week1-batch1-regeneration.json) |
+| 1-A | Flickr sanity check | **데이터 버그 없음.** Reference 28,143개 파싱, CSV 내부 split, 사용 이미지 2,816장 SHA256, C/F scorer 구성이 모두 정상이다. 예측 50건을 전체 reference와 함께 검수했다. | [week1-flickr-sanity.json](../../../artifacts/week1-flickr-sanity.json), [samples](../../../artifacts/week1-flickr-samples.md) |
+| 1-B | Index-0 O = I | **성립.** 첫 task의 oracle과 independent가 32/32 셀에서 예측 문자열·점수·adapter tensor 모두 bitwise 동일하다. Oracle 점수는 stream 위치별로 정확히 묶인다. | [week1-index0-parity.json](../../../artifacts/week1-index0-parity.json) |
+| 1-C | Per-example 재채점 | 212,992 occurrence를 재채점했고 저장값과 오차 0이다. 오routing 행의 N−O: VQAv2 −3.0pt, GQA −7.1pt, COCO −0.297, **Flickr +0.144**. Own 행의 차이는 약 0이다. | [report](../../../artifacts/week1-per-example-report.md) |
+| 1-D | 문장 불일치 62행 batch-1 재생성 | Oracle 일치 30, native 일치 25, 둘 다 불일치 7. Batch 구성·padding 영향과 양립하지만 원인은 확정하지 않았다. | [week1-batch1-regeneration.json](../../../artifacts/week1-batch1-regeneration.json) |
 
 ### 5.3 핵심 발견: 마침표 타깃과 종료 실패
 
-![Flickr termination](docs/figures/fig7_flickr_termination.png)
+![Flickr termination](figures/fig7_flickr_termination.png)
 
-- **(a) 타깃 형식 차이.** Flickr reference의 95.2%가 마침표로 끝난다(COCO 75.1%). BERT tokenizer에서는 `"... street."`가 `... street . [SEP]` 토큰열이 된다. 실제 학습 batch 감사에서도 Flickr 타깃의 95.2%가 `[SEP]` 직전에 마침표 토큰을 가졌다([token audit](artifacts/stage05-target-token-audit.json)).
+- **(a) 타깃 형식 차이.** Flickr reference의 95.2%가 마침표로 끝난다(COCO 75.1%). BERT tokenizer에서는 `"... street."`가 `... street . [SEP]` 토큰열이 된다. 실제 학습 batch 감사에서도 Flickr 타깃의 95.2%가 `[SEP]` 직전에 마침표 토큰을 가졌다([token audit](../../../artifacts/stage05-target-token-audit.json)).
 - **(b) 종료 실패.** Flickr로 학습된 adapter는 G4 eval에서 EOS 도달률이 0.62~0.69이고 평균 33~38토큰을 생성한다. COCO 중심 상태는 EOS 1.00, 약 12토큰이다. Flickr를 늦게 배운 shared/capacity/replay도 EOS가 낮아진다.
 - **(c) 손실의 위치.** Flickr-last 16셀에서 새 Flickr expert가 EOS를 낸 행(5,104)은 이전 COCO expert와 거의 같다(Δ −0.003). 64토큰 한도에 도달한 행(3,088)에서는 새 expert 점수가 0.001로 무너지고 COCO expert가 3,029:59로 이긴다.
 - 저장된 C/F 예측 625,664행 어디에도 마침표가 없다. Greedy decoding 중 `'.'` 최고 확률의 중앙값은 1e-4다. 학습한 `'. [SEP]'` 종료 패턴이 생성 시 재현되지 않고 `[SEP]` 확률도 낮게 남는다. **이 메커니즘은 가설이다.** 아래 단일 요인 대조로 효과만 확인했다.
 
-![Decoding probe and period strip](docs/figures/fig8_decoding_probe_and_period_strip.png)
+![Decoding probe and period strip](figures/fig8_decoding_probe_and_period_strip.png)
 
 **(a) Stage 0.5 decoding probe** (Flickr validation, independent adapter 3 seeds, 진단 전용):
 
@@ -258,13 +258,13 @@ COCO adapter는 모든 변형에서 약 0.158로 거의 변하지 않는다. 문
 | 149 | 0.105 (0.61) | **0.260 (1.00)** | +0.155 | +0.109 |
 | 163 | 0.107 (0.53) | **0.306 (1.00)** | +0.199 | +0.149 |
 
-- 먼저 수정 없는 재학습이 G4 independent F와 bitwise 동일함을 확인했다([fidelity gate](artifacts/stage1-fidelity.json)). 그 위에서 타깃만 바꿨다.
+- 먼저 수정 없는 재학습이 G4 independent F와 bitwise 동일함을 확인했다([fidelity gate](../../../artifacts/stage1-fidelity.json)). 그 위에서 타깃만 바꿨다.
 - Strip 후 평균 생성 길이는 약 11.4토큰, 반복 trigram 0%다. Flickr adapter가 이제 COCO adapter보다 Flickr를 잘한다.
 - Validation split만 사용했다. Confirmation eval split은 생성·채점에 쓰지 않았다.
 
-![Truncation rescore](docs/figures/fig9_truncation_rescore.png)
+![Truncation rescore](figures/fig9_truncation_rescore.png)
 
-**사후 truncation 재채점**(저장된 eval 예측, 진단 전용)도 같은 방향이다. 비-EOS 출력을 12단어로 자르면 independent F가 0.100 → 0.175, Flickr-last F expert가 0.103 → 0.176이 된다. Old COCO expert 대비 paired Δ는 −0.054에서 +0.019로 부호가 바뀐다. 내용은 학습했지만 멈추지 못한 상태라는 해석과 일치한다([report](artifacts/stage05-truncation-rescore.md)).
+**사후 truncation 재채점**(저장된 eval 예측, 진단 전용)도 같은 방향이다. 비-EOS 출력을 12단어로 자르면 independent F가 0.100 → 0.175, Flickr-last F expert가 0.103 → 0.176이 된다. Old COCO expert 대비 paired Δ는 −0.054에서 +0.019로 부호가 바뀐다. 내용은 학습했지만 멈추지 못한 상태라는 해석과 일치한다([report](../../../artifacts/stage05-truncation-rescore.md)).
 
 ### 5.4 이 발견이 기존 결론에 미치는 영향
 

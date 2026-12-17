@@ -821,8 +821,8 @@ DATA_FILES = (
     ("artifacts/multimodal-g1-normalizers.json", "고정 G1 validation normalizer"),
     (CHECKPOINT_TAR, "보관 confirmation 체크포인트 (ZIP 멤버 storage)"),
     (CHECKPOINT_INDEX, "체크포인트 인벤토리 (bytes + sha256; 타르 멤버 검증에 사용)"),
-    ("MULTIMODAL_RESEARCH_SUMMARY.md", "문서 근거 (4.4/4.5 인용 상수)"),
-    ("멀티모달 CL 논문화 실행 계획.md", "과제 정의 (1-B)"),
+    ("docs/archive/blip-preliminary/MULTIMODAL_RESEARCH_SUMMARY.md", "문서 근거 (4.4/4.5 인용 상수)"),
+    ("docs/archive/blip-preliminary/멀티모달 CL 논문화 실행 계획.md", "과제 정의 (1-B)"),
 )
 REFERENCE_FILES = (
     ("artifacts/routing-review-routing-partition.json", "선행 리뷰 결과물: position-invariance/first-task/분해 참조 (재실행 없음)"),

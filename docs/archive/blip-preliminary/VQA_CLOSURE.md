@@ -13,7 +13,7 @@
 | CL4VQA | 21.95 / 18.53 | 30.92 / 1.33 | 20.59 |
 | Dataset stream | 14.91 / 13.82 | 23.99 / 1.02 | 17.47 |
 
-Shared 대비 AP 차이는 +8.97/+9.08pp, capacity-matched 대비 +10.33/+6.53pp. 네 비교 모두 주 AP family의 Holm p=0.046875. 후속 task 학습 전후 평균 gain은 +20.09/+6.85pp여서 낮은 망각만의 결과가 아니다. 정확한 CI와 모든 비교는 [README](README.md#새-공식-평가-고정된8-seed-confirmation)와 [비교 CSV](artifacts/readout_report/confirmation/comparisons.csv)를 따른다.
+Shared 대비 AP 차이는 +8.97/+9.08pp, capacity-matched 대비 +10.33/+6.53pp. 네 비교 모두 주 AP family의 Holm p=0.046875. 후속 task 학습 전후 평균 gain은 +20.09/+6.85pp여서 낮은 망각만의 결과가 아니다. 정확한 CI와 모든 비교는 [README](README-before-reorg.md#새-공식-평가-고정된8-seed-confirmation)와 [비교 CSV](../../../artifacts/readout_report/confirmation/comparisons.csv)를 따른다.
 
 ### 성공과 함께 보존할 부정적 결과
 
@@ -22,7 +22,7 @@ Shared 대비 AP 차이는 +8.97/+9.08pp, capacity-matched 대비 +10.33/+6.53pp
 - Adaptive growth는 expert 수를 줄였지만 주 확장보다 AP가 CL4VQA 1.96pp/stream 4.91pp 낮다. 효율 향상 성공으로 부르지 않는다.
 - 질문 routing의 효과는 관찰했지만 task 식별 shortcut을 제거하지 못했다. Oracle AF=0은 실제 router AF=0을 뜻하지 않는다.
 - TextVQA·recognition·causal 약점, ScienceQA 10-epoch 음의 gain을 숨기지 않는다.
-- 초기 vision-side 74개 실험은 학습량 일치 비확장군 대비 우위 미입증. [RESULTS.md](RESULTS.md)는 더 이전 LLM-side 실패 기록이다. Cohort를 합치거나 readout 위치만의 효과로 해석하지 않는다.
+- 초기 vision-side 74개 실험은 학습량 일치 비확장군 대비 우위 미입증. [RESULTS.md](../legacy-llm/RESULTS.md)는 더 이전 LLM-side 실패 기록이다. Cohort를 합치거나 readout 위치만의 효과로 해석하지 않는다.
 
 ## 완료 증거
 

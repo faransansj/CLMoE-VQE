@@ -1,6 +1,6 @@
 # 멀티모달 task 확장 실험계획
 
-작성: 2026-10-13. 최종 갱신: 2026-10-16. 상태: **G1~G5 완료: 개발92개·confirmation224개 학습, routing160조건. Replay 대비 종합 성공 기준 미충족**. [설계](MULTIMODAL_DESIGN.md)와 [기계 판독 계획](configs/multimodal_research.json)을 함께 따른다. 아래 본 실험 조건은 변경하지 않았다. Confirmation eval을 본 뒤 조건·지표·표본·seed를 바꾸지 않았다. 학습 완료 후 발견한 감사/출력 코드 결함과 교정은12절 및14절에 별도로 공개한다.
+작성: 2026-10-13. 최종 갱신: 2026-10-16. 상태: **G1~G5 완료: 개발92개·confirmation224개 학습, routing160조건. Replay 대비 종합 성공 기준 미충족**. [설계](MULTIMODAL_DESIGN.md)와 [기계 판독 계획](../../../configs/multimodal_research.json)을 함께 따른다. 아래 본 실험 조건은 변경하지 않았다. Confirmation eval을 본 뒤 조건·지표·표본·seed를 바꾸지 않았다. 학습 완료 후 발견한 감사/출력 코드 결함과 교정은12절 및14절에 별도로 공개한다.
 
 ## 1. 검증할 주장
 
@@ -144,11 +144,11 @@ G0 기술 smoke와 G1~G3 개발92개 학습을 완료했다. Tiny smoke의 메�
 
 ## 8. 실행 기록: G0
 
-- 공식 VQAv2 train/val questions·10인 annotation, COCO2014 captions, GQA v1.2 balanced train/val questions를 DC1 login node에서 확보했다. URL/원 ZIP·JSON SHA256과 실제 row 수는 [source-access 증거](artifacts/multimodal-source-access.json)에 보존한다.
-- V/C 개발 manifest는 task당 train2,048/validation256/eval512, 총5,632개 unique image SHA256이다. Cross-task/split 및 과거 이미지 제외 조건의 overlap은0이며 과거 manifest6개를 사용했다. [분할 audit](artifacts/multimodal-development-data-audit.json). 이 2-task manifest는 **confirmation_eligible=false**다. G1/본 평가의 4-task manifest로 대체하지 않는다.
+- 공식 VQAv2 train/val questions·10인 annotation, COCO2014 captions, GQA v1.2 balanced train/val questions를 DC1 login node에서 확보했다. URL/원 ZIP·JSON SHA256과 실제 row 수는 [source-access 증거](../../../artifacts/multimodal-source-access.json)에 보존한다.
+- V/C 개발 manifest는 task당 train2,048/validation256/eval512, 총5,632개 unique image SHA256이다. Cross-task/split 및 과거 이미지 제외 조건의 overlap은0이며 과거 manifest6개를 사용했다. [분할 audit](../../../artifacts/multimodal-development-data-audit.json). 이 2-task manifest는 **confirmation_eligible=false**다. G1/본 평가의 4-task manifest로 대체하지 않는다.
 - 통합 검증에서 같은 크기로 변경된 이미지의 stat 기반 cache가 오래된 hash를 반환하는 오류를 발견했다. Timestamp를 신뢰하는 cache를 제거하여 매번 실제 bytes를 hash/decode한다. 수정 후 `pytest tests -q`: **199 passed**.
-- SLURM **2477517**, RTX4090: 실제 VQA/caption expert 업데이트, backbone·old expert 불변, public-view routing 불변, EOS caption 생성, checkpoint roundtrip, **epoch 중간 중단/재개 후 가중치·예측·RNG 일치**, partial replay batch 보존을 확인했다. [GPU smoke 증거](artifacts/multimodal-g0-smoke.json).
-- 기존 VQA expand/replay smoke의 예측 각각5개 파일, 총10개가 이전 GPU smoke와 byte-identical했다. [VQA parity](artifacts/multimodal-vqa-parity.json). 기존 핵심7개 source SHA256도 confirmation lock과 일치한다.
+- SLURM **2477517**, RTX4090: 실제 VQA/caption expert 업데이트, backbone·old expert 불변, public-view routing 불변, EOS caption 생성, checkpoint roundtrip, **epoch 중간 중단/재개 후 가중치·예측·RNG 일치**, partial replay batch 보존을 확인했다. [GPU smoke 증거](../../../artifacts/multimodal-g0-smoke.json).
+- 기존 VQA expand/replay smoke의 예측 각각5개 파일, 총10개가 이전 GPU smoke와 byte-identical했다. [VQA parity](../../../artifacts/multimodal-vqa-parity.json). 기존 핵심7개 source SHA256도 confirmation lock과 일치한다.
 - 실제 새 replay uninterrupted/resumed 두 run의 원 예측 **20개를 독립 재채점**했다. 이는 tiny technical acceptance이며 정확도 향상 근거가 아니다.
 - Caption smoke의 두 train 이미지에서 같은 문장 `a woman in a black top and white pants`를 생성했다. Caption loss도 단조 감소하지 않았다. 새 expert update·생성 기능은 확인했지만 caption 품질/학습 성공이나 G1 통과를 주장하지 않는다.
 - 당시 Flickr30k 공식 신청 경로만 확인해 source 접근을 blocker로 기록했으나, 이후 사용자가 지정한 공개 [nlphuji/flickr30k](https://huggingface.co/datasets/nlphuji/flickr30k) mirror를 확보하여 **접근 차단을 해소했다**. 원본 이미지 이용 조건은 유지하며 CSV의 실제 split을 사용한다. 이전 실행 증거 JSON의 blocker는 당시 상태 기록이지 현재 blocker가 아니다.
@@ -172,24 +172,24 @@ Source config 예시는 `configs/multimodal_sources_dc1.json`(V/C), `configs/mul
 
 ### 나머지 방법의 실제 실행 검증
 
-SLURM **2477586**, RTX4090에서 shared/capacity-matched/expand/frozen-first/independent의 두 task 전이를 추가로 실행했다. 각 학습 방법의10 exposures/4 steps, frozen-first의5 exposures/2 steps, 독립 모델의 이전 task 점수 보존, native/oracle 분리, router/replay memory 계약을 확인했다. Capacity-matched와 expansion의 최종 총 adapter/model 파라미터도 일치했다. [방법별 smoke 증거](artifacts/multimodal-methods-smoke.json). 모두5개 train/2개 validation 이미지/task를 사용한 기술 검증이며, 점수로 방법 순위를 매기지 않는다.
+SLURM **2477586**, RTX4090에서 shared/capacity-matched/expand/frozen-first/independent의 두 task 전이를 추가로 실행했다. 각 학습 방법의10 exposures/4 steps, frozen-first의5 exposures/2 steps, 독립 모델의 이전 task 점수 보존, native/oracle 분리, router/replay memory 계약을 확인했다. Capacity-matched와 expansion의 최종 총 adapter/model 파라미터도 일치했다. [방법별 smoke 증거](../../../artifacts/multimodal-methods-smoke.json). 모두5개 train/2개 validation 이미지/task를 사용한 기술 검증이며, 점수로 방법 순위를 매기지 않는다.
 
-V/C/G의 실제3-source 준비도 완료했다. 세 task 모두2,048/256/512개이며 unique image SHA2568,448개, task/split 및 과거 이미지 제외 조건 overlap0이다. 두 개발 manifest는 모두 non-confirmation이다. 최종 독립 audit은 위 다섯 방법과 replay uninterrupted/resumed를 합친 **7개 run/76개 원 예측**을 검증했다. [전체 GPU smoke audit](artifacts/multimodal-g0-audit.json). 평가 단위는 원래 accuracy/CIDEr로 유지했으며 unlike-unit AP를 계산하지 않았다.
+V/C/G의 실제3-source 준비도 완료했다. 세 task 모두2,048/256/512개이며 unique image SHA2568,448개, task/split 및 과거 이미지 제외 조건 overlap0이다. 두 개발 manifest는 모두 non-confirmation이다. 최종 독립 audit은 위 다섯 방법과 replay uninterrupted/resumed를 합친 **7개 run/76개 원 예측**을 검증했다. [전체 GPU smoke audit](../../../artifacts/multimodal-g0-audit.json). 평가 단위는 원래 accuracy/CIDEr로 유지했으며 unlike-unit AP를 계산하지 않았다.
 
 ## 9. Flickr30k source 고정과 G1 실행
 
-사용자가 지정한 `nlphuji/flickr30k` revision `2b239befc81b6e3f035ce6bd52f5f4d60f5625f7`의 CSV와 ZIP을 login node에서 다운로드하고 Hub LFS SHA256과 일치를 확인했다. `scripts/prepare_flickr30k_hf.py`가31,014개 JPEG 전체를 decode/hash하고5개 raw caption을 모두 보존했다. Train29,000/val1,014/test1,000의 **CSV row split**을 유지한다. HF loader의 top-level `test`는 split으로 쓰지 않는다. Mirror는 원 collection31,783개의 부분집합이며 이를 전체 원본과 동일하다고 부르지 않는다. 출처·개별 이미지 hash는 [Flickr source 증거](artifacts/multimodal-flickr30k-sources.json)에 보존했다.
+사용자가 지정한 `nlphuji/flickr30k` revision `2b239befc81b6e3f035ce6bd52f5f4d60f5625f7`의 CSV와 ZIP을 login node에서 다운로드하고 Hub LFS SHA256과 일치를 확인했다. `scripts/prepare_flickr30k_hf.py`가31,014개 JPEG 전체를 decode/hash하고5개 raw caption을 모두 보존했다. Train29,000/val1,014/test1,000의 **CSV row split**을 유지한다. HF loader의 top-level `test`는 split으로 쓰지 않는다. Mirror는 원 collection31,783개의 부분집합이며 이를 전체 원본과 동일하다고 부르지 않는다. 출처·개별 이미지 hash는 [Flickr source 증거](../../../artifacts/multimodal-flickr30k-sources.json)에 보존했다.
 
 새 source config는 `configs/multimodal_sources_full_dc1.json`이다. Flickr train만 개발 train/validation 후보로 사용하고 test에서 eval을 고정하는 기존 recipe를 유지한다. G1 grid는 `configs/multimodal_g1_jobs.json`의16개 독립 학습이며 전부 validation-only다. G1을 통과할 때만 `configs/multimodal_g2_jobs.json`의8개 양방향 pilot을 제출한다.
 
 ### 학습 전 검증과 재현 계약
 
 - Source 변환·G1 adjudicator 추가 후 통합 테스트는 **279 passed**였다.
-- 최초4-task manifest에서 GQA eval2개가 이전2-task G0의 train/validation 이미지 bytes와 겹쳐, **어떤 G1 학습/평가도 시작하기 전에** 이전2/3-task manifest를 추가 제외했다. 기존 manifest는 보존하고 `manifest_v2.json`을 새로 만들었다. 예전 상대 image-root manifest4개는 원본 row를 바꾸지 않은 root-resolved 사본을 사용하며 [원본/사본 hash](artifacts/multimodal-history-roots.json)를 보존했다.
-- 최종4-task manifest는 task당2,048/256/512, unique image SHA256 **11,264개**, task/split/history overlap0이다. 과거 manifest8개를 제외했고 새 eval은 이전 멀티모달의 모든 split과도 disjoint다. [최종 분할 audit](artifacts/multimodal-full-data-audit.json).
-- Tokenizer preflight에서 모든 입력/target이512-position 이내였다. Flickr reference2개는64-token 생성 한도보다 길다. 학습 target은 잘라내지 않고 사전 고정한 생성 한도도 바꾸지 않았다. [Preflight](artifacts/multimodal-full-preflight.json).
+- 최초4-task manifest에서 GQA eval2개가 이전2-task G0의 train/validation 이미지 bytes와 겹쳐, **어떤 G1 학습/평가도 시작하기 전에** 이전2/3-task manifest를 추가 제외했다. 기존 manifest는 보존하고 `manifest_v2.json`을 새로 만들었다. 예전 상대 image-root manifest4개는 원본 row를 바꾸지 않은 root-resolved 사본을 사용하며 [원본/사본 hash](../../../artifacts/multimodal-history-roots.json)를 보존했다.
+- 최종4-task manifest는 task당2,048/256/512, unique image SHA256 **11,264개**, task/split/history overlap0이다. 과거 manifest8개를 제외했고 새 eval은 이전 멀티모달의 모든 split과도 disjoint다. [최종 분할 audit](../../../artifacts/multimodal-full-data-audit.json).
+- Tokenizer preflight에서 모든 입력/target이512-position 이내였다. Flickr reference2개는64-token 생성 한도보다 길다. 학습 target은 잘라내지 않고 사전 고정한 생성 한도도 바꾸지 않았다. [Preflight](../../../artifacts/multimodal-full-preflight.json).
 - COCO/Flickr train 이미지 각1개를 실제로 열어5개 reference와 내용 정합성을 확인했다. 이는 전수 semantic 검증이 아니다.
-- G1 실행 전 source/config/manifest와16-job grid, bootstrap seed20261013을 [G1 lock](artifacts/multimodal-g1-lock.json)에 고정했다. Future eval 예측은 만들지 않는다.
+- G1 실행 전 source/config/manifest와16-job grid, bootstrap seed20261013을 [G1 lock](../../../artifacts/multimodal-g1-lock.json)에 고정했다. Future eval 예측은 만들지 않는다.
 
 ```bash
 sbatch --wait --array=0-15%4 \
@@ -216,7 +216,7 @@ SLURM **2478261**의16개 독립 학습을 완료하고 frozen-base/native/image
 
 공통 조건의 빈 출력률은 모두0, 최빈 전체 출력 비율은 V21.48%/C5.47%/G19.92%/F2.34%였다. 이는 독립 학습 가능성의 증거이지 CL 이득·caption의 높은 절대 품질·여러 seed 재현성을 증명하지 않는다.
 
-정규화 reference는 네 task 모두 LR3e-4/10epochs가 선택됐다. **V35.9765625, C0.6802684683477754, G33.59375, F0.15263336791624926**을 고정했다. [전체 G1 판정](artifacts/multimodal-g1-report.json), [정규화 상수](artifacts/multimodal-g1-normalizers.json)(SHA256 `9db5200bdd988a13dc0811bf6c599db77a6ee41688b07f195f9a67fcf2eba928`).
+정규화 reference는 네 task 모두 LR3e-4/10epochs가 선택됐다. **V35.9765625, C0.6802684683477754, G33.59375, F0.15263336791624926**을 고정했다. [전체 G1 판정](../../../artifacts/multimodal-g1-report.json), [정규화 상수](../../../artifacts/multimodal-g1-normalizers.json)(SHA256 `9db5200bdd988a13dc0811bf6c599db77a6ee41688b07f195f9a67fcf2eba928`).
 
 원 예측/config/events는 DC1의 `artifacts/multimodal_runs/g1/`와 로컬/원격 `artifacts/multimodal-g1-raw.tar.gz`에 보존했다. Checkpoint는 DC1 home의 각 run에 유지하며 압축 증거에는 포함하지 않는다. 최종 및 사용하지 않은 최초 manifest와 역사적 root-resolved 사본은 `artifacts/multimodal-full-manifests.tar.gz`로 보존했다.
 
@@ -239,11 +239,11 @@ SLURM **2478596**에서7개 run을 완료했다. `V_C_replay_lora_seed17`은 모
 
 망각/gain은 해당 task의 원 단위다(V accuracy points, C CIDEr-D). 두 순서 모두 후속 gain>0, shared보다 작은 망각, 높은 최종 정규화 평균을 만족했다. 정규화 평균의 expansion−shared 차이는 V→C **+0.43703**, C→V **+0.30720**이다. Expansion은 이 pilot에서 replay/capacity 대조보다도 최종 점수가 높지만, seed17/두 family pilot이므로 일반적 CL 우월성·family 내 routing·positive transfer를 확정하지 않는다.
 
-[전체 G2 판정](artifacts/multimodal-g2-report.json), [실행/재시도 기록](artifacts/multimodal-g2-execution.json). 예측/config/events 및 원/재시도 job 로그는 로컬/원격 `artifacts/multimodal-g2-raw.tar.gz`에 보존했다. Checkpoint는 DC1 home의 원 run에 남겨둔다.
+[전체 G2 판정](../../../artifacts/multimodal-g2-report.json), [실행/재시도 기록](../../../artifacts/multimodal-g2-execution.json). 예측/config/events 및 원/재시도 job 로그는 로컬/원격 `artifacts/multimodal-g2-raw.tar.gz`에 보존했다. Checkpoint는 DC1 home의 원 run에 남겨둔다.
 
 ## 11. G3 실행 계약
 
-G2 통과 후 `configs/multimodal_g3_jobs.json`의64개 grid+4개 frozen-first를 제출했다. 기존 네 순서·LR/epoch grid·seed17·validation-only·공통 주 조건을 유지한다. [G3 lock](artifacts/multimodal-g3-lock.json)에 G1/G2 report, normalizers, source, jobs와 adjudicator hash를 실행 전에 고정했다.
+G2 통과 후 `configs/multimodal_g3_jobs.json`의64개 grid+4개 frozen-first를 제출했다. 기존 네 순서·LR/epoch grid·seed17·validation-only·공통 주 조건을 유지한다. [G3 lock](../../../artifacts/multimodal-g3-lock.json)에 G1/G2 report, normalizers, source, jobs와 adjudicator hash를 실행 전에 고정했다.
 
 `scripts/evaluate_multimodal_g3.py`는68개 전체 run을 독립 재채점하고, 네 순서 평균으로 replay 설정을 선택한다. G3 gate의 family 후속 gain은 **첫 task를 제외한 family별6개 전이의 원 단위 평균**으로 계산한다. 공통 조건 expansion의 모든 stage/task 생성 guard도 확인한다. Validation 결과만으로 confirmation 실행을 대체하지 않는다. G3 통과와 pre-eval hash lock 전에는 새 seed/eval을 실행하지 않는다.
 
@@ -265,7 +265,7 @@ G3 학습은 SLURM **2479153**에서68개 모두 완료했다. 원 matrix/config
 
 Validation-tuned replay는 LR3e-4/10epochs, 평균 **0.99755**가 선택됐다. Expansion의 주 조건은3e-4/5epochs 그대로다. **이 개발 결과에서 expansion은 common/tuned replay를 이기지 못했다.** G4는 이 실패를 숨기지 않고 사전 고정8개 새 seed로 검증하며, tuned replay32개를 포함한 총224개 조건을 사용한다.
 
-[G3 전체 판정](artifacts/multimodal-g3-report.json), [실행/부정적 전이](artifacts/multimodal-g3-execution.json). G1~G3의108개 checkpoint,11,264개 선택 이미지, 원 BLIP 초기화 자산도 DC1과 독립적인 로컬 백업을 만들어 SHA256 일치를 확인했다. [백업 위치·hash·보존 정책](artifacts/multimodal-backups.json). 대용량 데이터/모델 archive는 Git에 넣지 않으며 NAS는 읽기만으로 atime이 갱신되지 않는다는 서버 정책을 따른다.
+[G3 전체 판정](../../../artifacts/multimodal-g3-report.json), [실행/부정적 전이](../../../artifacts/multimodal-g3-execution.json). G1~G3의108개 checkpoint,11,264개 선택 이미지, 원 BLIP 초기화 자산도 DC1과 독립적인 로컬 백업을 만들어 SHA256 일치를 확인했다. [백업 위치·hash·보존 정책](../../../artifacts/multimodal-backups.json). 대용량 데이터/모델 archive는 Git에 넣지 않으며 NAS는 읽기만으로 atime이 갱신되지 않는다는 서버 정책을 따른다.
 
 G4의 paired-seed bootstrap RNG seed는 **20261014**로 eval 이전에 고정했다. 기존8 seed/4 order/20,000 resamples/6개 주 Holm 및 별도 tuned-replay2개 Holm 설계는 바꾸지 않는다. 분석·routing 도구 통합 후 `pytest tests -q`: **305 passed**. 실제 GPU routing smoke는 별도이며 테스트 수로 대체하지 않는다.
 
@@ -273,11 +273,11 @@ G4의 paired-seed bootstrap RNG seed는 **20261014**로 eval 이전에 고정했
 
 G3의 `V→C→G→F` native expansion bank로 전체256개 validation/task를 사용한 다섯 routing 조건을 실행했다. SLURM **2482136**에서 native의14개 pre/after 예측 파일이 부모와 byte-identical했고, router checkpoint tensor 및 expert bank 불변을 확인했다. **16,896개 예측을 독립 재채점**했다. Family-restricted는 별도 refit이 아니라 native per-stage 계수의 고정 사본에 후보 mask만 적용한다. 도입 전 같은 family expert가 없으면 base-only로 평가하고 명시적으로 unroutable로 기록한다. Oracle은 아직 없는 expert를 사용하지 않으며 pre-task 점수를 정의하지 않는다.
 
-첫 smoke **2482127**은 boolean generation flag를 잘못 거부하는 진단 reader 오류로 중단됐다. 이를 고쳤고, 독립 rescorer에서 발견한 final-stage confusion 집계, route-error 분모, AF 부호도 eval 이전에 수정했다. Confirmation lock preflight는 실제 structured scorer-lock을 수용하도록 교정했다. 원 실패 로그·부분 예측은 보존하며, 최종 테스트는 **307 passed**다. [실제 검증/수정 기록](artifacts/multimodal-routing-validation-execution.json), [독립 routing audit](artifacts/multimodal-routing-validation-audit.json).
+첫 smoke **2482127**은 boolean generation flag를 잘못 거부하는 진단 reader 오류로 중단됐다. 이를 고쳤고, 독립 rescorer에서 발견한 final-stage confusion 집계, route-error 분모, AF 부호도 eval 이전에 수정했다. Confirmation lock preflight는 실제 structured scorer-lock을 수용하도록 교정했다. 원 실패 로그·부분 예측은 보존하며, 최종 테스트는 **307 passed**다. [실제 검증/수정 기록](../../../artifacts/multimodal-routing-validation-execution.json), [독립 routing audit](../../../artifacts/multimodal-routing-validation-audit.json).
 
 이 validation bank에서 question-only caption 점수는 task-ID oracle보다 높았다. **Task-ID oracle은 expert/task 식별 정확도의 상한 진단이지 task 성능의 수학적 상한이 아니다.** 다른 task의 expert가 정답 expert보다 더 잘 답할 수 있다. 이 탐색 결과로 주 native joint router를 바꾸지 않는다.
 
-[Confirmation lock](artifacts/multimodal-confirmation-lock.json) SHA256: `4294af072de6385c28192829b60edab5f8d4d24fec1fd4c927b7c3ee1c1f2161`. 코드·자산·scorer·정규화·환경·bootstrap·G1/G2/G3 보고서와224개 training job 및32-bank/160-condition routing template을 고정했다. 최초 confirmation 예측이 없는 상태에서 remote bytes와 모든 lock 조건 일치를 확인한 뒤 제출했다. [정확한 source snapshot](artifacts/multimodal-confirmation-source.tar.gz), [의존성 inventory](artifacts/multimodal-confirmation-environment.json).
+[Confirmation lock](../../../artifacts/multimodal-confirmation-lock.json) SHA256: `4294af072de6385c28192829b60edab5f8d4d24fec1fd4c927b7c3ee1c1f2161`. 코드·자산·scorer·정규화·환경·bootstrap·G1/G2/G3 보고서와224개 training job 및32-bank/160-condition routing template을 고정했다. 최초 confirmation 예측이 없는 상태에서 remote bytes와 모든 lock 조건 일치를 확인한 뒤 제출했다. [정확한 source snapshot](../../../artifacts/multimodal-confirmation-source.tar.gz), [의존성 inventory](../../../artifacts/multimodal-confirmation-environment.json).
 
 G4는 `configs/multimodal_g4_jobs.json`/`scripts/multimodal_array.sbatch`로 실행한다. G5의 `configs/multimodal_g5_jobs.json`은 자기 해시 순환을 피하기 위해 lock 경로/SHA를 job template 안에 넣지 않는다. `scripts/multimodal_routing_array.sbatch`가 외부 `MULTIMODAL_CONFIRMATION_LOCK`/`MULTIMODAL_CONFIRMATION_LOCK_SHA256`에서 주입하며 evaluator가 부모 run과의 binding을 검증한다. 모델 재학습은 없다.
 
@@ -287,11 +287,11 @@ SLURM **2482344**의224개 학습이 모두 완료됐고 총532,480 optimizer st
 
 Confirmation 통계 열람 전 실제 산출물로 분석 도구의 bookkeeping 결함을 재현했다. 독립 C/G 기준선에는 대응하는 첫-task CL 그룹이 없는데 parity 검사에서 이를 요구했고, 같은 method의 두 order를 덮어썼다. 또 CSV가 shared audit API에 없는 total `resources`를 참조했고, 미검증 capacity/tuned 조건에 parity flag를 부여할 수 있었다. 원 CPU audit를 보고서 출력 전에 중단하고 해당 부분만 수정했다. 이제 모든 eligible order를 same-seed independent control과 비교하며, 실제 G4에서16개 그룹/144개 trial의 byte parity를 확인했다. 자원 합계는 원 `results.json`에서 읽는다.
 
-원 lock와 source archive는 변경하지 않았다. 수정 범위·이전/이후 SHA는 [analysis-only revision](artifacts/multimodal-confirmation-audit-revision.json)에 기록했다. 모델·원 예측·scoring·통계 함수·주 비교·bootstrap·multiplicity 기준은 그대로다. 따라서 최종 감사 코드는 원 pre-eval snapshot과 완전히 같다고 주장하지 않는다. 수정 후 repository-owned `pytest -q tests`: **308 passed**; 실제 resource export도640-step 산출물로 확인했다. 범위 없는 `pytest -q`는 third-party SMoLoRA의 Transformers `llava` config 충돌로 collection에 실패했으며, 이를 연구 테스트 통과로 계산하지 않는다.
+원 lock와 source archive는 변경하지 않았다. 수정 범위·이전/이후 SHA는 [analysis-only revision](../../../artifacts/multimodal-confirmation-audit-revision.json)에 기록했다. 모델·원 예측·scoring·통계 함수·주 비교·bootstrap·multiplicity 기준은 그대로다. 따라서 최종 감사 코드는 원 pre-eval snapshot과 완전히 같다고 주장하지 않는다. 수정 후 repository-owned `pytest -q tests`: **308 passed**; 실제 resource export도640-step 산출물로 확인했다. 범위 없는 `pytest -q`는 third-party SMoLoRA의 Transformers `llava` config 충돌로 collection에 실패했으며, 이를 연구 테스트 통과로 계산하지 않는다.
 
 ## 13. G4 confirmation 결과
 
-224개 조건의 **1,409,024개 원 예측을 독립 재채점**했다. Summary224행, task/resource 각각800행을 생성했다. [통계 원문](artifacts/multimodal-g4-statistics.json), [전체 audit·CSV archive](artifacts/multimodal-g4-report.tar.gz), [원 예측·실행 로그](artifacts/multimodal-g4-raw.tar.gz).
+224개 조건의 **1,409,024개 원 예측을 독립 재채점**했다. Summary224행, task/resource 각각800행을 생성했다. [통계 원문](../../../artifacts/multimodal-g4-statistics.json), [전체 audit·CSV archive](../../../artifacts/multimodal-g4-report.tar.gz), [원 예측·실행 로그](../../../artifacts/multimodal-g4-raw.tar.gz).
 
 각 seed 안에서 고정4 order를 평균한 뒤8 seed를 inference unit으로 사용했다. 아래 차이는 **expansion − baseline의 family-normalized final score**다. CI는 사전 고정20,000회 seed bootstrap의95% percentile이며, p는 exact two-sided sign-flip 후6개 주 비교에 대한 Holm 보정이다.
 
@@ -314,7 +314,7 @@ Expansion의 family-normalized AF는 VQA **0.036958**, caption **0.008942**로 s
 
 ## 14. G5 frozen-bank routing 결과와 최종 해석
 
-SLURM **2490941**에서32개 bank ×5개 variant를 완료했고, **1,081,344개 원 예측을 독립 재채점**했다. 모든 bank에서 native14개 파일의 부모 byte parity와 expert 재학습0회를 검증했다. 재채점 native 점수는32개 G4 expansion 결과와 모두 일치한다. [집계](artifacts/multimodal-g5-summary.json), [전체 audit·CSV](artifacts/multimodal-g5-report.tar.gz), [원 예측·로그](artifacts/multimodal-g5-raw.tar.gz).
+SLURM **2490941**에서32개 bank ×5개 variant를 완료했고, **1,081,344개 원 예측을 독립 재채점**했다. 모든 bank에서 native14개 파일의 부모 byte parity와 expert 재학습0회를 검증했다. 재채점 native 점수는32개 G4 expansion 결과와 모두 일치한다. [집계](../../../artifacts/multimodal-g5-summary.json), [전체 audit·CSV](../../../artifacts/multimodal-g5-report.tar.gz), [원 예측·로그](../../../artifacts/multimodal-g5-raw.tar.gz).
 
 | Router | VQA normalized final | Caption normalized final | Balanced |
 |---|---:|---:|---:|
@@ -328,6 +328,6 @@ SLURM **2490941**에서32개 bank ×5개 variant를 완료했고, **1,081,344개
 
 Task-ID oracle은 VQA에서는 native보다 높지만 caption에서는 낮다. **Task-ID를 맞히는 것과 task 점수를 최대화하는 것은 다르므로 이를 성능 상한으로 해석하지 않는다.** Routing 오차만 제거하면 replay 열세가 해결된다는 근거도 없다.
 
-G5 독립 감사의 첫 실행은 verifier가 반환하는 compact binding descriptor를 full lock으로 오인하여 manifest binding 오류로 중단됐다. Descriptor의 path/SHA를 기존 strict verifier로 재검증하도록 교정한 뒤 전체 audit가 완료됐다. Lock 검사를 생략하거나 모델/점수 계산을 바꾸지 않았으며 [동일 revision 기록](artifacts/multimodal-confirmation-audit-revision.json)에 두 source SHA를 보존했다. 최종 repository-owned 테스트 **308 passed**.
+G5 독립 감사의 첫 실행은 verifier가 반환하는 compact binding descriptor를 full lock으로 오인하여 manifest binding 오류로 중단됐다. Descriptor의 path/SHA를 기존 strict verifier로 재검증하도록 교정한 뒤 전체 audit가 완료됐다. Lock 검사를 생략하거나 모델/점수 계산을 바꾸지 않았으며 [동일 revision 기록](../../../artifacts/multimodal-confirmation-audit-revision.json)에 두 source SHA를 보존했다. 최종 repository-owned 테스트 **308 passed**.
 
 **결론:** 고정 BLIP·소규모4-task cohort에서 expansion은 shared/capacity보다 최종 성능이 높고 망각이 작지만, replay 대비 성공 주장은 지지되지 않는다. VQA positive transfer와 Flickr 후속 학습도 실패 신호를 보인다. G1~G3 gate 통과는 confirmation의 우월성 증명이 아니다. 데이터는 task당 train2048/eval512이며 고정4 order와8 seed만 평가했으므로 full-dataset·다른 backbone·audio/video·일반적 novelty로 확장 주장하지 않는다. 원 pre-eval source, 분석 교정 이력, 실패와 음의 결과, 원 예측 및 checkpoint를 함께 보존한다.

@@ -8,6 +8,13 @@ venv/
 *.pth
 *.safetensors
 *.pdf
+!/experiments/paper_results/reports/nextqa-results-paper.ko.pdf
+/vid_feat.zip
+# Local-only item-level predictions and reference answers (see item-evidence.sha256).
+/results/rebuttal_experiments/task1a_warm_comp/**/decisions-*.jsonl.gz
+/results/rebuttal_experiments/task1a_warm_comp/**/val-decisions.jsonl.gz
+/results/rebuttal_experiments/task1a_warm_comp/**/predictions-*.jsonl.gz
+/results/rebuttal_experiments/zero_expert/**/*-samples.jsonl.gz
 /third_party/
 /models/
 /images/

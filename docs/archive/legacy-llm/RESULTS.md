@@ -1,8 +1,8 @@
 # 보존 기록: 초기 LLM-side SEMA 변형의 VQA POC 결과
 
-**해석 정정:** 아래 수치와 원본 산출물은 그대로 보존하지만, 이 실험을 source-faithful SEMA 검증으로 해석하지 않는다. 적용 위치를 ViT에서 LLM으로 바꿨고, 원본이 확장 없이도 분류 head를 계속 학습하는 경로(`models/sema.py:81–83,205–207`)를 VQA에 대응시키지 않아 전체 readout까지 동결했다. 따라서 AF=0과 후속 학습 중단은 원래 SEMA의 필연적 동작이 아니다. 현재 vision-side 구현과 실험 절차는 [README.md](README.md)를 참조한다.
+**해석 정정:** 아래 수치와 원본 산출물은 그대로 보존하지만, 이 실험을 source-faithful SEMA 검증으로 해석하지 않는다. 적용 위치를 ViT에서 LLM으로 바꿨고, 원본이 확장 없이도 분류 head를 계속 학습하는 경로(`models/sema.py:81–83,205–207`)를 VQA에 대응시키지 않아 전체 readout까지 동결했다. 따라서 AF=0과 후속 학습 중단은 원래 SEMA의 필연적 동작이 아니다. 현재 vision-side 구현과 실험 절차는 [README.md](../blip-preliminary/README-before-reorg.md)를 참조한다.
 
-**최신 결과는 별도다:** Vision-side74개 실험과 후속 readout8-seed/128개 학습·160개 routing 조건의 결과는 [README.md](README.md), 최종 종료 판정은 [VQA_CLOSURE.md](VQA_CLOSURE.md)에 기록했다. 이 문서의16개 LLM-side 실험 수치를 새 결과와 합치거나 source SEMA의 결론으로 재사용하지 않는다.
+**최신 결과는 별도다:** Vision-side74개 실험과 후속 readout8-seed/128개 학습·160개 routing 조건의 결과는 [README.md](../blip-preliminary/README-before-reorg.md), 최종 종료 판정은 [VQA_CLOSURE.md](../blip-preliminary/VQA_CLOSURE.md)에 기록했다. 이 문서의16개 LLM-side 실험 수치를 새 결과와 합치거나 source SEMA의 결론으로 재사용하지 않는다.
 
 ## 결론
 
@@ -15,7 +15,7 @@
 - [SEMA 논문](https://arxiv.org/abs/2403.18886v3)과 [공식 코드](https://github.com/huiyiwang01/SEMA-CL)의 functional adapter, reconstruction descriptor(RD), frozen old experts, learned routing, shallow-to-deep expansion을 가져왔다. 원래 ViT에 넣던 모듈을 frozen Vicuna의 마지막 3개 MLP에 이식했다. 따라서 원논문 재현이 아니라 **SEMA-derived VQA adaptation**이다.
 - [CL-MoE 논문](https://arxiv.org/abs/2503.00413v1)과 [공식 코드](https://github.com/ECNU-ICALK/CL-MoE)의 VQAv2 task 분할·순서·exact-match 평가를 사용했다. CL-MoE의 dual-momentum 학습 자체를 구현하거나 비교한 실험은 아니다.
 - [SMoLoRA 논문](https://arxiv.org/abs/2411.13949v2)과 [공식 코드](https://github.com/Minato-Zackie/SMoLoRA)의 공개 stream 중 VQA task만 사용했다. Flickr30k/ImageNet과 instruction-following forgetting은 이번 실험 범위가 아니다. SMoLoRA 방법 자체와의 성능 비교도 아니다.
-- 논문 hash, 코드 commit, 데이터 revision: [`configs/sources.json`](configs/sources.json). 이 과거 이식안의 차이와 재실행 명령: [`LEGACY_LLM.md`](LEGACY_LLM.md).
+- 논문 hash, 코드 commit, 데이터 revision: [`configs/sources.json`](../../../configs/sources.json). 이 과거 이식안의 차이와 재실행 명령: [`LEGACY_LLM.md`](LEGACY_LLM.md).
 
 ### 고정 조건
 
@@ -118,7 +118,7 @@ VQAv2 sequential의 3-seed 평균이다. 평균 AF는 일부 task의 positive tr
 3. **Score 종류가 다르다.** VQAv2는 공개 benchmark 코드의 case-insensitive 단일 정답 exact match이며 official VQA consensus accuracy가 아니다. TextVQA는 10개 정답의 EvalAI consensus, GQA는 source exact match, ScienceQA는 source choice parsing을 사용했다. Dataset stream AP는 이 task score들의 macro average다.
 4. **학습 노출량을 완전히 맞춘 실험이 아니다.** SEMA는 확장 시 layer마다 추가 functional pass를 허용하므로 최대 3 passes/task, 다른 비교군은 1 pass/task다. 이번 자동 확장에서는 반대로 task 0 이후 pass가 0이었다. AP 차이를 expert 구조만의 인과 효과로 분리할 수 없다.
 5. **데이터 변환이 있다.** 공개 conversation의 모든 QA pair를 분해해 sampling하되 이전 turn context는 생략했다. 평가에도 square padding을 적용했고 생성 길이는 32로 제한했다. CL-MoE source evaluation의 center crop/더 긴 생성 설정과 다르다.
-6. **독립 이미지 분할을 주장하지 않는다.** 경로/ID overlap은 0이지만 byte SHA-256 기준 train/eval 동일 이미지는 VQAv2 1종(3 row pairs), dataset stream 8종(13 row pairs)이었다. 동일한 question 문자열은 이 pair에서 0개지만 semantic QA 독립성을 보장하지 않는다. 원본 공식 split과 고정 sample을 유지했다. [`image-overlap-audit.json`](artifacts/image-overlap-audit.json).
+6. **독립 이미지 분할을 주장하지 않는다.** 경로/ID overlap은 0이지만 byte SHA-256 기준 train/eval 동일 이미지는 VQAv2 1종(3 row pairs), dataset stream 8종(13 row pairs)이었다. 동일한 question 문자열은 이 pair에서 0개지만 semantic QA 독립성을 보장하지 않는다. 원본 공식 split과 고정 sample을 유지했다. [`image-overlap-audit.json`](../../../artifacts/image-overlap-audit.json).
 7. **Bitwise determinism은 강제하지 않았다.** seed를 고정했지만 방법 간 첫 task training loss에 작은 CUDA 수치 차이가 있었다. 같은 seed의 frozen 대조군과 SEMA 수치가 완전히 일치하지 않는 점을 숨기지 않는다.
 8. **현재 결과는 후속 multimodal/instruction-following 성능을 말해주지 않는다.** 해당 task나 지표를 실행하지 않았다.
 
@@ -134,11 +134,11 @@ VQAv2 sequential의 3-seed 평균이다. 평균 AF는 일부 task의 positive tr
 
 주요 산출물:
 
-- [`artifacts/report/summary.csv`](artifacts/report/summary.csv): 16개 run의 원 수치.
-- [`artifacts/report/summary.json`](artifacts/report/summary.json): 전체 matrix, paired-seed 차이, 사전 판정 결과.
-- [`artifacts/report/verification.json`](artifacts/report/verification.json): 완료·재채점·source 일치와 detector 통계.
+- [`artifacts/report/summary.csv`](../../../artifacts/report/summary.csv): 16개 run의 원 수치.
+- [`artifacts/report/summary.json`](../../../artifacts/report/summary.json): 전체 matrix, paired-seed 차이, 사전 판정 결과.
+- [`artifacts/report/verification.json`](../../../artifacts/report/verification.json): 완료·재채점·source 일치와 detector 통계.
 - `artifacts/runs/<protocol>/<method>/seed<seed>/`: `latest.pt`, `results.json`, `events.jsonl`, `predictions_after_*.jsonl`, `config.json`, `code_sha256.json`.
 - `artifacts/manifests/`: 선택한 실제 데이터 ID, 정답, source hash, 이미지 검증 결과.
-- [`artifacts/environment-freeze.txt`](artifacts/environment-freeze.txt): 실제 실행 환경.
+- [`artifacts/environment-freeze.txt`](../../../artifacts/environment-freeze.txt): 실제 실행 환경.
 
 **연구 판단:** 실행 가능한 VQA continual expert-expansion 실험과 대조군을 구축하고 실제 forgetting을 측정했지만, 이식한 SEMA 조건에서 성능이 좋다는 주장은 성립하지 않는다. 자동 detector의 비발화와 강제 확장의 낮은 신규 task 성능을 모두 해결·재검증하기 전에는 긍정적 성능 근거로 사용할 수 없다.

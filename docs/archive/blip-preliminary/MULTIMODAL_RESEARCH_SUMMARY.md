@@ -500,14 +500,14 @@ Feature/fit의 0.000은 소수 셋째 자리 반올림이며 해당 방법에 ro
 
 - [연구 설계](MULTIMODAL_DESIGN.md)
 - [실험계획·단계별 실행·최종 결과](MULTIMODAL_EXPERIMENTS.md)
-- [기계 판독 설정 및 완료 상태](configs/multimodal_research.json)
-- [G4 통계 원문](artifacts/multimodal-g4-statistics.json)
-- [G5 routing 집계](artifacts/multimodal-g5-summary.json)
-- [최종 실행·산출물 무결성 기록](artifacts/multimodal-confirmation-execution.json)
-- [학습 후 감사 코드 교정 이력](artifacts/multimodal-confirmation-audit-revision.json)
-- [원 pre-eval lock](artifacts/multimodal-confirmation-lock.json)
-- [G4 전체 audit·CSV archive](artifacts/multimodal-g4-report.tar.gz)
-- [G5 전체 audit·CSV archive](artifacts/multimodal-g5-report.tar.gz)
+- [기계 판독 설정 및 완료 상태](../../../configs/multimodal_research.json)
+- [G4 통계 원문](../../../artifacts/multimodal-g4-statistics.json)
+- [G5 routing 집계](../../../artifacts/multimodal-g5-summary.json)
+- [최종 실행·산출물 무결성 기록](../../../artifacts/multimodal-confirmation-execution.json)
+- [학습 후 감사 코드 교정 이력](../../../artifacts/multimodal-confirmation-audit-revision.json)
+- [원 pre-eval lock](../../../artifacts/multimodal-confirmation-lock.json)
+- [G4 전체 audit·CSV archive](../../../artifacts/multimodal-g4-report.tar.gz)
+- [G5 전체 audit·CSV archive](../../../artifacts/multimodal-g5-report.tar.gz)
 
 ### 6.1 이번 리뷰의 범위와 재현
 
@@ -519,8 +519,8 @@ Feature/fit의 0.000은 소수 셋째 자리 반올림이며 해당 방법에 ro
 python scripts/aggregate_multimodal_review_statistics.py
 ```
 
-- 스크립트: [aggregate_multimodal_review_statistics.py](scripts/aggregate_multimodal_review_statistics.py)
-- 출력: [multimodal-review-statistics.json](artifacts/multimodal-review-statistics.json)
+- 스크립트: [aggregate_multimodal_review_statistics.py](../../../scripts/aggregate_multimodal_review_statistics.py)
+- 출력: [multimodal-review-statistics.json](../../../artifacts/multimodal-review-statistics.json)
 - 입력: `artifacts/multimodal-g4-report.tar.gz`의 `g4/audit.json`, `artifacts/multimodal-g4-statistics.json`, `artifacts/multimodal-g1-normalizers.json`. 출력 JSON에 입력 SHA256을 기록했다.
 - 기존 가중치 확인: `scripts/evaluate_multimodal_confirmation.py:887–917`의 `subsequent_gain_statistics`. CIDEr 스케일 확인: `sema_multimodal/metrics.py:162,218,253–264` 및 audit의 `scorer_locks`.
 - 문헌 검증: 2026-10-16에 2절에 연결한 원 논문과 공식 CVF/ACL/NeurIPS·arXiv 기록을 확인했다. 문헌 수치로 본 실험 수치를 대체하지 않았고, 관련 방법을 새로 실행하지 않았다.
@@ -531,8 +531,8 @@ Routing/transfer 재집계:
 python scripts/routing_review_items27.py
 ```
 
-- 스크립트: [routing_review_items27.py](scripts/routing_review_items27.py)
-- 출력: [코드·학습 조건 확인](artifacts/routing-review-code-conditions.json), [routing 분해·식별 범위](artifacts/routing-review-routing-partition.json). 후자에 per-seed cell, task/order counts, 예측 문자열 일치 검사, 식별 가능 seed coverage, 입력 SHA256을 남겼다.
+- 스크립트: [routing_review_items27.py](../../../scripts/routing_review_items27.py)
+- 출력: [코드·학습 조건 확인](../../../artifacts/routing-review-code-conditions.json), [routing 분해·식별 범위](../../../artifacts/routing-review-routing-partition.json). 후자에 per-seed cell, task/order counts, 예측 문자열 일치 검사, 식별 가능 seed coverage, 입력 SHA256을 남겼다.
 - 점수 입력: `artifacts/multimodal-g4-report/audit.json`, `artifacts/multimodal-g4-report/statistics.json`, `artifacts/multimodal-g5-report/routing_audit.json`, `artifacts/multimodal-g5-summary.json`, `artifacts/multimodal-g1-normalizers.json`.
 - 예측 입력: `artifacts/multimodal-g4-raw.tar.gz`, `artifacts/multimodal-g5-raw.tar.gz`의 task별 `predictions_after_*.jsonl` 및 config/results. Diagonal은 task 학습 직후, caption final은 마지막 stage를 사용한다. 같은 ID끼리 비교하며 새 scorer는 호출하지 않는다.
 - 위 unpacked report 파일은 각각 `multimodal-g4-report.tar.gz`의 `g4/`, `multimodal-g5-report.tar.gz`의 `g5/`와 같은 내용이다. 재현 시 이 경로로 풀어 둔 사본을 사용한다.
@@ -544,8 +544,8 @@ python scripts/inspect_multimodal_checkpoint_zip.py
 python scripts/aggregate_multimodal_resource_review.py
 ```
 
-- 스크립트: [inspect_multimodal_checkpoint_zip.py](scripts/inspect_multimodal_checkpoint_zip.py), [aggregate_multimodal_resource_review.py](scripts/aggregate_multimodal_resource_review.py).
-- 출력: [checkpoint 실제 storage 구성](artifacts/multimodal-checkpoint-zip-inspection.json), [자원 재집계](artifacts/multimodal-resource-review.json).
+- 스크립트: [inspect_multimodal_checkpoint_zip.py](../../../scripts/inspect_multimodal_checkpoint_zip.py), [aggregate_multimodal_resource_review.py](../../../scripts/aggregate_multimodal_resource_review.py).
+- 출력: [checkpoint 실제 storage 구성](../../../artifacts/multimodal-checkpoint-zip-inspection.json), [자원 재집계](../../../artifacts/multimodal-resource-review.json).
 - 주요 입력: `artifacts/multimodal-g4-report/resources.csv`, `artifacts/multimodal-confirmation-checkpoints.tar`, `artifacts/multimodal-confirmation-checkpoints.json`. Tensor storage dtype/shape/bytes 및 ZIP member 크기를 읽으며 torch 모델 로드나 forward를 수행하지 않는다.
 - 보조 inventory 입력: `artifacts/multimodal-development-checkpoints.json`, `artifacts/multimodal-backups.json`, `artifacts/multimodal-confirmation-execution.json`, `artifacts/multimodal-g5-summary.json`. 파일별 출처와 counter 코드 위치는 출력의 `references`/`code_citations`에 기록했다. 보조 백업 총량을 방법별 학습 후 크기로 사용하지 않았다.
 - 시간 표는 `methods[*].sums`를 `n_runs`로 나눈 기존 기록 평균이다. 저장 표는 `checkpoint_probe_exact`와 replay final counters, 증가율 표는 `stage_growth`를 사용했다.
@@ -558,4 +558,4 @@ python scripts/aggregate_multimodal_resource_review.py
 2. Caption native 우위는 COCO/Flickr에서 부호가 반대다. 전체 subgroup 점수는 미기록이고 같은 expert의 예측도 일부 달라, 모든 차이를 other-expert 효과로 귀속할 수 없다.
 3. 비용은 정확한 tensor/file bytes와 기록된 wall time까지만 확인했다. Replay 이미지 참조량은 추가 복사량이 아니며, GPU 시간·latency·추론 routing overhead는 미기록이다.
 
-수정 전후 문서 diff는 [multimodal-summary-review.diff](artifacts/multimodal-summary-review.diff), 표기·링크·5.1절 보존 확인 및 계산 입력/스크립트 해시는 [리뷰 검증 기록](artifacts/multimodal-summary-review-verification.json)에 보존한다. 숫자 앞 공백 누락은 `[가-힣][0-9]`, `(?:native|first|independent|replay)[0-9]`, `,[0-9]+ seeds` 패턴으로 찾고 문서 diff에서 확인했다. 논문명 `MoE-Adapters4CL`과 식별자 `G4` 등은 공백 누락으로 처리하지 않았다. 이번 리뷰는 **커밋하지 않는다.**
+수정 전후 문서 diff는 [multimodal-summary-review.diff](../../../artifacts/multimodal-summary-review.diff), 표기·링크·5.1절 보존 확인 및 계산 입력/스크립트 해시는 [리뷰 검증 기록](../../../artifacts/multimodal-summary-review-verification.json)에 보존한다. 숫자 앞 공백 누락은 `[가-힣][0-9]`, `(?:native|first|independent|replay)[0-9]`, `,[0-9]+ seeds` 패턴으로 찾고 문서 diff에서 확인했다. 논문명 `MoE-Adapters4CL`과 식별자 `G4` 등은 공백 누락으로 처리하지 않았다. 이번 리뷰는 **커밋하지 않는다.**

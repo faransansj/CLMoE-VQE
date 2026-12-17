@@ -4,8 +4,8 @@
   "status": "g5_complete_confirmation_success_not_met",
   "branch": "research/multimodal-cl",
   "vqa_baseline_commit": "47efefe",
-  "design": "MULTIMODAL_DESIGN.md",
-  "experiment_plan": "MULTIMODAL_EXPERIMENTS.md",
+  "design": "docs/archive/blip-preliminary/MULTIMODAL_DESIGN.md",
+  "experiment_plan": "docs/archive/blip-preliminary/MULTIMODAL_EXPERIMENTS.md",
   "scope": "heterogeneous image-text task continual learning; not audio/video",
   "tasks": [
     {"id": "V", "dataset": "VQAv2", "family": "vqa", "metric": "official_consensus_accuracy"},

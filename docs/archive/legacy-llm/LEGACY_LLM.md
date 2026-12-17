@@ -1,6 +1,6 @@
 # 보존 기록: SEMA → LLM-side Continual VQA POC
 
-이 문서는 이전 구현의 재현 기록이다. VQA readout을 전부 동결한 설계는 원본 SEMA의 no-expansion 학습 경로와 다르며, 아래 결과를 원래 mechanism의 검증으로 사용하지 않는다. 현재 vision-side 구현은 [README.md](README.md)에 있다.
+이 문서는 이전 구현의 재현 기록이다. VQA readout을 전부 동결한 설계는 원본 SEMA의 no-expansion 학습 경로와 다르며, 아래 결과를 원래 mechanism의 검증으로 사용하지 않는다. 현재 vision-side 구현은 [README.md](../blip-preliminary/README-before-reorg.md)에 있다.
 
 ## 연구 질문과 범위
 
@@ -19,7 +19,7 @@ Image continual learning의 SEMA expert expansion이 VQA continual learning에�
 | VQAv2 10-task | 27.40 | 4.61 | 2.86 | 0.00 |
 | ScienceQA → TextVQA → GQA → VQAv2 | 29.84 | 14.70 | 4.07 | 0.00 |
 
-SEMA 6개 실행 모두 자동 확장이 없었다. **AF=0은 첫 task 이후 동결된 결과이며 성공적인 continual learning의 증거가 아니다.** 강제 task-boundary expansion도 AP가 각각 3.52%, 15.04%로 순차학습보다 낮았다. 전체 해석·표준편차·ablation·한계는 [RESULTS.md](RESULTS.md), 원 수치는 [summary.csv](artifacts/report/summary.csv)에 있다.
+SEMA 6개 실행 모두 자동 확장이 없었다. **AF=0은 첫 task 이후 동결된 결과이며 성공적인 continual learning의 증거가 아니다.** 강제 task-boundary expansion도 AP가 각각 3.52%, 15.04%로 순차학습보다 낮았다. 전체 해석·표준편차·ablation·한계는 [RESULTS.md](RESULTS.md), 원 수치는 [summary.csv](../../../artifacts/report/summary.csv)에 있다.
 
 ## 근거
 

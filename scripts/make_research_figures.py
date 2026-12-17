@@ -1,4 +1,4 @@
-"""Render the figures of RESEARCH_OVERVIEW.md from committed artifacts.
+"""Render the figures of docs/archive/blip-preliminary/RESEARCH_OVERVIEW.md from committed artifacts.
 
 Read-only: no training, inference or scorer call. Every value comes from a
 committed artifact under ``artifacts/``; the source path is printed next to
@@ -24,7 +24,7 @@ import numpy as np  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "artifacts"
-OUT = ROOT / "docs" / "figures"
+OUT = ROOT / "docs" / "archive" / "blip-preliminary" / "figures"
 
 METHOD_LABEL = {
     "shared_lora": "Shared LoRA",

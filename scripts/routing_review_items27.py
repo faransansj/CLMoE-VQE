@@ -1,4 +1,4 @@
-"""Reproducible routing-review analysis for MULTIMODAL_RESEARCH_SUMMARY.md items 2 and 7.
+"""Reproducible routing-review analysis for docs/archive/blip-preliminary/MULTIMODAL_RESEARCH_SUMMARY.md items 2 and 7.
 
 Scope (delegated sub-review; the parent aggregates findings into the document):
 

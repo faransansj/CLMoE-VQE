@@ -46,7 +46,7 @@ REPORT_ROOT = ROOT / "artifacts/p0_strip"
 STAGE1 = ROOT / "scripts/stage1_period_strip_train.py"
 STAGE1_SHA256 = "3cc2bbbc4b91045d2d9e695cb777145dbe2cce12924b111f9e36b1b3445c66db"
 STRIP_FUNCTION_SHA256 = "073229d3f22e2b2688943ef06a43609d6dc42991e51743aef76cfaf75c2daac7"
-PREREG = "preregistration-p0-strip.md"
+PREREG = "docs/archive/blip-preliminary/preregistration-p0-strip.md"
 EXECUTION_PATHS = (
     TOOL, "scripts/stage1_period_strip_train.py", "scripts/p0_strip.sbatch",
     "sema_multimodal", "sema_vqa", "third_party/BLIP/models",

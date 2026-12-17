@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aggregate recorded multimodal CL resource artifacts for MULTIMODAL_RESEARCH_SUMMARY.md item5.
+"""Aggregate recorded multimodal CL resource artifacts for docs/archive/blip-preliminary/MULTIMODAL_RESEARCH_SUMMARY.md item5.
 
 Executes no model code and measures nothing new; every number is either recorded
 in an artifact or read exactly from the serialized checkpoints via
