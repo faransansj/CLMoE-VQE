@@ -10,7 +10,13 @@ export OMP_NUM_THREADS="$SLURM_CPUS_PER_TASK" MKL_NUM_THREADS="$SLURM_CPUS_PER_T
 export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONHASHSEED=0 PYTHONUNBUFFERED=1
 unset PYTHONPATH PYTHONHOME LD_PRELOAD
 scontrol show job -dd "$SLURM_JOB_ID" > "logs/allocation-$SLURM_JOB_ID.txt"
-if [[ $1 == video ]]; then
+if [[ $1 == gain ]]; then
+    "$python" -B -m scripts.stage0_come.gain_study --root runs --assets "$assets" \
+        --baseline "${2:?region-ot required}"
+elif [[ $1 == region-ot || $1 == region-kl || $1 == compare ]]; then
+    "$python" -B -m scripts.stage0_come.region_study "$1" --root runs --assets "$assets" \
+        --baseline "${2:?S0-18 required}"
+elif [[ $1 == video ]]; then
     condition=${2:?video condition required}
     source_arm=${3:?S0-21 required}
     "$python" -B -m scripts.stage0_come.video_study --assets "$assets" --root runs --source "$source_arm" \

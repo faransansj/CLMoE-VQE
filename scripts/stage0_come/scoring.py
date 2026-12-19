@@ -57,9 +57,14 @@ def native_val_wups(evaluator, question_id, answer):
     datum = evaluator.dataset.id2datum[question_id]
     if datum['type'] not in TASKS or question_id != f"{datum['video']}_{datum['qid']}":
         raise ValueError(f'Not an official NExT-QA validation annotation: {question_id}')
+    return _answer_wups(evaluator, answer, datum['answer'])
+
+
+def _answer_wups(evaluator, answer, reference):
+    """Score one explicit annotation; repeated training IDs need not share a reference."""
     text = answer.replace('\n', ' ').replace('\t', ' ').strip()
     prediction = evaluator.remove_stop(evaluator.processDigitArticle(evaluator.processPunctuation(text)))
-    reference = evaluator.remove_stop(datum['answer'])
+    reference = evaluator.remove_stop(reference)
     return _wups(sys.modules[type(evaluator).__module__].get_wups, prediction, reference)
 
 
